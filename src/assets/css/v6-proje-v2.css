@@ -295,3 +295,11 @@
 
 /* yatay telefon: altyazı 16px */
 @media (max-width:64rem){.v2-figur figcaption{font-size:1rem}}
+
+
+/* MOBİL (Frontend-2, 2026-12-07): 3–4 görsellik gruplar 2 sütun; tek yanyana görsel ≤%80 genişlik */
+@media (max-width:47.99rem){
+  .v2-ikili--3,.v2-ikili--4{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+  .v2-ikili--3 .v2-figur figcaption,.v2-ikili--4 .v2-figur figcaption{margin-top:var(--sp-2);font-size:1rem}
+}
+@media (max-width:40rem){.v2-yanyana__gorsel{width:80%;margin-inline:auto}}
