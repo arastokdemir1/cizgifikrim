@@ -1,7 +1,7 @@
 ---
 layout: layouts/v5.njk
 title: "Ürünler · CizgiFikrim"
-description: "CizgiFikrim'in tüm ürün ve projeleri: Vesira, PolishReel, CarLog ve App Store'daki, geliştirilen ya da Ar-Ge aşamasındaki diğer çalışmalar."
+description: "CizgiFikrim ürünleri: yolculuk maliyeti için CarLog, oda tasarımı için Vesira, ürün içeriği için PolishReel. Her biri kendi sayfasında, ekranlarıyla."
 permalink: /tr/urunler/
 v5Sayfa: urunler
 v5MainSinif: v6k
@@ -12,14 +12,16 @@ og: /assets/v1/img/og/tr-products.png
 {%- from "v6/gorsel.njk" import ikon -%}
 <section class="wrap v6k-ust" aria-labelledby="v6k-h1">
   <h1 id="v6k-h1">Ürünler</h1>
-  <p class="v6k-giris">Kendi ürünlerimiz ve üzerinde çalıştığımız projeler. Her biri kendi sayfasında, gerçek ekranlarıyla.</p>
+  <p class="v6k-giris">Kendi ürünlerimiz. Her biri kendi sayfasında, gerçek ekranlarıyla.</p>
 </section>
 
 {%- if katalog.gruplar.length %}
 <div class="wrap v6k-tum">
   {%- for g in katalog.gruplar %}
-  <section class="v6k-grup" aria-labelledby="g{{ loop.index }}">
+  <section class="v6k-grup"{% if g.ad %} aria-labelledby="g{{ loop.index }}"{% else %} aria-label="Ürünler"{% endif %}>
+    {%- if g.ad %}
     <h2 id="g{{ loop.index }}" class="v6k-grup__h">{{ g.ad }}</h2>
+    {%- endif %}
     <ul class="v6k-liste">
       {%- for p in g.projeler %}
       <li><a class="v6k-satir" href="/tr/urunler/{{ p.slug }}/">
@@ -36,6 +38,6 @@ og: /assets/v1/img/og/tr-products.png
 {%- endif %}
 
 <section class="wrap v6k-son" aria-labelledby="v6k-il">
-  <h2 id="v6k-il">Aklınızdaki ürünü konuşalım.</h2>
-  <p class="aksiyon"><a class="btn" href="/tr/iletisim/">Projenizi konuşalım</a></p>
+  <h2 id="v6k-il">Birlikte çalışalım.</h2>
+  <p class="aksiyon"><a class="btn" href="/tr/iletisim/">İletişime geç</a></p>
 </section>

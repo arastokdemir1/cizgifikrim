@@ -1,0 +1,1424 @@
+{
+ "_not": "2026-12-06 vitrin sadeleştirmesinde (Aras/Yönetici kararı) sitede gösterilmeyen 13 projenin eski kayıtları, App Store ve diğer bağlantılar dahil. Siteye derlenmez; geri almak için kayıtları projeler.json'a ekleyin.",
+ "projeler": [
+  {
+   "slug": "piyasapp",
+   "ad": "PiyasApp",
+   "ne": "Araba tutkunu arkadaş grupları için sosyal uygulama: harita, piyasaya giriş, ortak rota, müzik ve sohbet.",
+   "platform": "iOS",
+   "durum": "App Store'da",
+   "yil": "2026",
+   "baglanti": {
+    "etiket": "App Store",
+    "url": "https://apps.apple.com/tr/app/piyasapp/id6786390358"
+   },
+   "ikon": "/assets/v1/img/proje/piyasapp/ikon.webp",
+   "kart_gorsel": "/assets/v1/img/proje/piyasapp/kart.webp",
+   "bolumler": [
+    {
+     "baslik": "Sokak seni bekliyor.",
+     "metin": "Arkadaşların, yolların, şarkıların. Hepsi tek yerde.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-acilis.webp",
+     "alt": "PiyasApp açılış ekranı: 'Sokak seni bekliyor' ve Hadi girelim düğmesi",
+     "tur": "telefon"
+    },
+    {
+     "baslik": "Ekibin haritada.",
+     "metin": "Kim nerede, hangi arabayla.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-harita.webp",
+     "alt": "PiyasApp harita ekranı: arkadaşlar ve araçları",
+     "tur": "telefon"
+    },
+    {
+     "baslik": "Piyasaya giriş.",
+     "metin": "Arkadaşın caddeye girince haberin olur; Selektör yak.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-piyasaya-giris.webp",
+     "alt": "PiyasApp: Kayra Aydın piyasaya girdi kartı ve Selektör yak düğmesi",
+     "tur": "telefon"
+    },
+    {
+     "baslik": "Aynı rota, aynı anda.",
+     "metin": "Hedefi paylaş, ekiple birlikte sür.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-ortak-rota.webp",
+     "alt": "PiyasApp ortak rota ve sürüş ekranı",
+     "tur": "telefon"
+    },
+    {
+     "baslik": "Müzik yolda seninle.",
+     "metin": "Çalma listeni aktar, sıradakini gör.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-muzik.webp",
+     "alt": "PiyasApp müzik ekranı: Ne dinleyelim? ve çalma sırası",
+     "tur": "telefon"
+    },
+    {
+     "baslik": "Rotanı paylaş.",
+     "metin": "Fotoğraf, çalma listesi ve rota ekiple tek sohbette.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-sohbet.webp",
+     "alt": "PiyasApp sohbet: fotoğraf, çalma listesi ve rota paylaşımı",
+     "tur": "telefon"
+    },
+    {
+     "baslik": "Dünya düğmesi.",
+     "metin": "4.1 ile haritayı 3D küreye uzaklaştırabilirsin; Beni bul seni küreden konumuna uçarak getirir.",
+     "gorsel": "/assets/v1/img/proje/piyasapp/g-kure.webp",
+     "alt": "PiyasApp'te 4.1 ile gelen 3D küre görünümü",
+     "tur": "telefon"
+    }
+   ],
+   "kaynaklar": [
+    "site-referans/urun-materyalleri/piyasapp/durum.md",
+    "https://apps.apple.com/tr/app/piyasapp/id6786390358",
+    "site-referans/urun-materyalleri/piyasapp/guncel_2026-11-20/NOT.md (ekranlar: düz simülatör, demo veri; 4.1 notları: App Store Connect What's New; iTunes lookup id 6786390358)",
+    "katalog ikonu: site-referans/urun-materyalleri/piyasapp/gorseller/ikon_1024.png (PiyasApp | Genel)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Araba tutkunu arkadaş grupları için iOS sosyal uygulaması: ekibin haritada nerede olduğunu, kimin piyasaya (caddeye) girdiğini, ortak rotayı, müziği ve sohbeti tek yerde toplar."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "Harita: ekip nerede, hangi arabayla",
+      "Piyasaya giriş: arkadaşın caddeye girince bildirim, Selektör yak",
+      "Ortak rota",
+      "Müzik ve sohbet",
+      "Haritada herkesin yalnız son günkü yolculukları görünür; Dünya düğmesi haritayı 3D küreye uzaklaştırır"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "iOS, en az iOS 17.6. App Store kategorisi: Sosyal Ağ."
+    },
+    {
+     "baslik": "Durum",
+     "metin": "Güncel sürüm 4.1 (8 Kasım 2026). İlk yayın 15 Temmuz 2026."
+    }
+   ],
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#f2cf00",
+    "zemin": "#0a0a0a",
+    "zemin_koyu": "#0a0a0a",
+    "metin_vurgu": "#f2cf00"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Piyasa cebinde.",
+     "metin": "Araba tutkunu arkadaş grupları için sosyal uygulama: ekip nerede, kim caddede, ne çalıyor, hepsi tek yerde."
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "gorseller": [
+      "/assets/v1/img/proje/piyasapp/g-acilis.webp",
+      "/assets/v1/img/proje/piyasapp/g-harita.webp",
+      "/assets/v1/img/proje/piyasapp/g-kure.webp"
+     ],
+     "altlar": [
+      "PiyasApp açılış ekranı: 'Sokak seni bekliyor' ve Hadi girelim düğmesi",
+      "PiyasApp harita ekranı: arkadaşlar ve araçları",
+      "PiyasApp'te 4.1 ile gelen 3D küre görünümü"
+     ]
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "baslik": "Arkadaşın caddeye girince haberin olur.",
+     "metin": "Kim nerede, hangi arabayla; canlı, bir bakışta. Piyasaya girene Selektör yak.",
+     "gorseller": [
+      "/assets/v1/img/proje/piyasapp/g-piyasaya-giris.webp"
+     ],
+     "altlar": [
+      "PiyasApp: Kayra Aydın piyasaya girdi kartı ve Selektör yak düğmesi"
+     ]
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "baslik": "Aynı rota, aynı anda.",
+     "metin": "Hedefi paylaş, ekiple birlikte sür. Listeni aktar, sıradakini gör, sürüşten kopma.",
+     "gorseller": [
+      "/assets/v1/img/proje/piyasapp/g-ortak-rota.webp",
+      "/assets/v1/img/proje/piyasapp/g-muzik.webp",
+      "/assets/v1/img/proje/piyasapp/g-sohbet.webp"
+     ],
+     "altlar": [
+      "PiyasApp ortak rota ve sürüş ekranı",
+      "PiyasApp müzik ekranı: Ne dinleyelim? ve çalma sırası",
+      "PiyasApp sohbet: fotoğraf, çalma listesi ve rota paylaşımı"
+     ]
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "Ekip için, tek yerde.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "Harita: ekip nerede, hangi arabayla."
+      },
+      {
+       "isaret": "02",
+       "metin": "Piyasaya giriş: arkadaşın caddeye girince bildirim, Selektör yak."
+      },
+      {
+       "isaret": "03",
+       "metin": "Ortak rota."
+      },
+      {
+       "isaret": "04",
+       "metin": "Müzik ve sohbet."
+      },
+      {
+       "isaret": "05",
+       "metin": "Haritada herkesin yalnız son günkü yolculukları görünür; Dünya düğmesi haritayı 3D küreye uzaklaştırır."
+      }
+     ]
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "app",
+    "dosya": "/assets/v1/img/proje/piyasapp/ikon.png"
+   },
+   "cikis": {
+    "tarih": "2026-07-15",
+    "etiket": "App Store'da",
+    "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6786390358&country=tr, 20 Kasım 2026); piyasapp/durum.md: ilk yayın 15 Tem 2026"
+   }
+  },
+  {
+   "slug": "focusgrid",
+   "ad": "FocusGrid",
+   "ne": "Görev, rutin ve odak oturumlarını tek yerde planlayan iPhone uygulaması.",
+   "platform": "iOS (iPhone)",
+   "durum": "App Store'da",
+   "yil": "2026",
+   "baglanti": {
+    "etiket": "App Store",
+    "url": "https://apps.apple.com/tr/app/focusgrid-task-routine/id6762910729"
+   },
+   "kart_gorsel": "/assets/v1/img/proje/focusgrid/kart.webp",
+   "bolumler": [
+    {
+     "baslik": "Günün tek ekranda.",
+     "metin": "Görevler, saatler ve ilerleme bir arada.",
+     "gorsel": "/assets/v1/img/proje/focusgrid/bugun.webp",
+     "alt": "FocusGrid mağaza görseli: 'Plan your day at a glance' başlığı ve Bugün ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Rutinleri alışkanlığa çevir.",
+     "metin": "Her gün tekrarladığın şeyleri takip et.",
+     "gorsel": "/assets/v1/img/proje/focusgrid/rutinler.webp",
+     "alt": "FocusGrid mağaza görseli: 'Turn routines into habits' başlığı ve Rutinler ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Dikkat dağıtanı engelle.",
+     "metin": "Odak oturumunu başlat, dikkat dağıtan uygulamaları kilitle.",
+     "gorsel": "/assets/v1/img/proje/focusgrid/odak.webp",
+     "alt": "FocusGrid mağaza görseli: 'Block distractions, stay focused' başlığı ve Odak ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Haftanın ilerlemesi.",
+     "metin": "Haftalık grafiklerle nereye geldiğini gör.",
+     "gorsel": "/assets/v1/img/proje/focusgrid/ilerleme.webp",
+     "alt": "FocusGrid mağaza görseli: 'See your progress every week' başlığı ve İlerleme ekranı",
+     "tur": "tanitim"
+    }
+   ],
+   "kaynaklar": [
+    "FocusGrid | Genel mesajı 2026-11-20 (Apple herkese açık kayıt + App Store Connect)",
+    "https://apps.apple.com/tr/app/focusgrid-task-routine/id6762910729",
+    "FocusGrid | Genel mesajı 2026-11-20 (Apple herkese açık arama kaydı + App Store Connect)",
+    "katalog ikonu: iTunes lookup artworkUrl (kendi uygulamamız, herkese açık): Purple221/v4/04/28/76/0428763d-7c4a-b421-97a8-8b703c5387fa… (id ile https://itunes.apple.com/lookup?id=…&country=tr); açık dış plaka ve gölge kırpıldı, ikonun kendi karesi 512 px'e kesildi"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Görev, rutin ve odak oturumlarını tek yerde planlayan iPhone uygulaması."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "Görev planlama",
+      "Rutinler",
+      "Odak oturumu ve dikkat dağıtan uygulamaları engelleme",
+      "Haftalık ilerleme grafikleri"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "iPhone, iOS 18.6 ve üstü. İndirmesi ücretsiz; uygulama içi abonelik var."
+    },
+    {
+     "baslik": "Durum",
+     "metin": "Mağazadaki güncel sürüm 2.0.6 (24 Ağustos 2026). İlk yayın 4 Mayıs 2026."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "app",
+    "dosya": "/assets/v1/img/proje/focusgrid/ikon.png"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#8f9bb3",
+    "zemin": "#1c1e26",
+    "zemin_koyu": "#1c1e26",
+    "metin_vurgu": "#b8c3dd"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Görev, rutin ve odak. Tek yerde.",
+     "metin": "Görev, rutin ve odak oturumlarını tek yerde planlayan iPhone uygulaması. Görevler, saatler ve ilerleme bir arada."
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/focusgrid/rutinler.webp",
+      "/assets/v1/img/proje/focusgrid/bugun.webp",
+      "/assets/v1/img/proje/focusgrid/odak.webp"
+     ],
+     "altlar": [
+      "FocusGrid mağaza görseli: 'Turn routines into habits' başlığı ve Rutinler ekranı",
+      "FocusGrid mağaza görseli: 'Plan your day at a glance' başlığı ve Bugün ekranı",
+      "FocusGrid mağaza görseli: 'Block distractions, stay focused' başlığı ve Odak ekranı"
+     ]
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/focusgrid/ilerleme.webp"
+     ],
+     "altlar": [
+      "FocusGrid mağaza görseli: 'See your progress every week' başlığı ve İlerleme ekranı"
+     ],
+     "baslik": "Haftanın ilerlemesi.",
+     "metin": "Haftalık grafiklerle nereye geldiğini gör. Odak oturumunu başlat, dikkat dağıtan uygulamaları kilitle; her gün tekrarladığın şeyleri rutin olarak takip et."
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "Planla, tekrarla, odaklan.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "Görev planlama."
+      },
+      {
+       "isaret": "02",
+       "metin": "Rutinler."
+      },
+      {
+       "isaret": "03",
+       "metin": "Odak oturumu ve dikkat dağıtan uygulamaları engelleme."
+      },
+      {
+       "isaret": "04",
+       "metin": "Haftalık ilerleme grafikleri."
+      }
+     ]
+    }
+   ],
+   "cikis": {
+    "tarih": "2026-05-04",
+    "etiket": "App Store'da",
+    "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6762910729&country=tr, 20 Kasım 2026); FocusGrid | Genel: ilk yayın 4 Mayıs 2026"
+   }
+  },
+  {
+   "slug": "flowgraph",
+   "ad": "FlowGraph",
+   "ne": "Gelir, gider ve düzenli ödemeleri tek akışta gösteren kişisel finans uygulaması.",
+   "platform": "iOS (iPhone)",
+   "durum": "App Store'da",
+   "baglanti": {
+    "etiket": "App Store",
+    "url": "https://apps.apple.com/tr/app/flowgraph/id6764540044"
+   },
+   "kart_gorsel": "/assets/v1/img/proje/flowgraph/kart.webp",
+   "bolumler": [
+    {
+     "baslik": "Her gider, her gün.",
+     "metin": "Bütün ay tek takvimde.",
+     "gorsel": "/assets/v1/img/proje/flowgraph/takvim.webp",
+     "alt": "FlowGraph mağaza görseli: 'Every expense, day by day' başlığı ve gider takvimi",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Paranın nereye gittiğini gör.",
+     "metin": "Kategoriye, haftaya ve aya göre dağılım.",
+     "gorsel": "/assets/v1/img/proje/flowgraph/icgoru.webp",
+     "alt": "FlowGraph mağaza görseli: 'Know where your money goes' başlığı ve kategori dağılımı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Hiçbir ödemeyi kaçırma.",
+     "metin": "Kira, faturalar ve gelirler tek takvimde.",
+     "gorsel": "/assets/v1/img/proje/flowgraph/odemeler.webp",
+     "alt": "FlowGraph mağaza görseli: 'Never miss a payment' başlığı ve ödemeler ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Saniyeler içinde kayıt.",
+     "metin": "Lira, dolar ya da euro ile.",
+     "gorsel": "/assets/v1/img/proje/flowgraph/ekle.webp",
+     "alt": "FlowGraph mağaza görseli: 'Add an entry in seconds' başlığı ve gider ekleme ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Para birimini sen seç.",
+     "metin": "Canlı kurlar toplamı güncel tutar. Veriler yalnızca cihazında kalır; hesap, reklam ve takip yok.",
+     "gorsel": "/assets/v1/img/proje/flowgraph/para-birimi.webp",
+     "alt": "FlowGraph mağaza görseli: 'Your currency, your way' başlığı ve ayarlar ekranı",
+     "tur": "tanitim"
+    }
+   ],
+   "kaynaklar": [
+    "site-referans/urun-materyalleri/flowgraph/durum.md",
+    "https://apps.apple.com/tr/app/flowgraph/id6764540044",
+    "katalog ikonu: iTunes lookup artworkUrl (kendi uygulamamız, herkese açık): Purple221/v4/1d/f7/c8/1df7c8d6-0123-2c23-8d6b-be009b469b3b… (id ile https://itunes.apple.com/lookup?id=…&country=tr); açık dış plaka ve gölge kırpıldı, ikonun kendi karesi 512 px'e kesildi",
+    "yıl: iTunes lookup releaseDate 2026-05-05 (https://itunes.apple.com/lookup?id=6764540044&country=tr, 20 Kasım 2026)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Gelir, gider ve düzenli ödemeleri tek akışta gösteren kişisel finans uygulaması."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "Gider takvimi: bütün ay tek ekranda",
+      "Kategoriye, haftaya ve aya göre dağılım",
+      "Düzenli ödemeler: kira, faturalar ve gelirler",
+      "Lira, dolar ya da euro ile kayıt",
+      "Canlı döviz kurları"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "iPhone. Türkçe, İngilizce ve Almanca. Veriler yalnızca cihazda tutulur; hesap, reklam ve takip yok, internete yalnızca döviz kurları için bağlanır. FlowGraph Pro aylık ve yıllık abonelikle sunulur."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "app",
+    "dosya": "/assets/v1/img/proje/flowgraph/ikon.png"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#5b8cff",
+    "zemin": "#0c1018",
+    "zemin_koyu": "#0c1018",
+    "metin_vurgu": "#8fb1ff"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Her gider, her gün.",
+     "metin": "Gelir, gider ve düzenli ödemeleri tek akışta gösteren kişisel finans uygulaması. Bütün ay tek takvimde."
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/flowgraph/icgoru.webp",
+      "/assets/v1/img/proje/flowgraph/takvim.webp",
+      "/assets/v1/img/proje/flowgraph/odemeler.webp"
+     ],
+     "altlar": [
+      "FlowGraph mağaza görseli: 'Know where your money goes' başlığı ve kategori dağılımı",
+      "FlowGraph mağaza görseli: 'Every expense, day by day' başlığı ve gider takvimi",
+      "FlowGraph mağaza görseli: 'Never miss a payment' başlığı ve ödemeler ekranı"
+     ]
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/flowgraph/ekle.webp",
+      "/assets/v1/img/proje/flowgraph/para-birimi.webp"
+     ],
+     "altlar": [
+      "FlowGraph mağaza görseli: 'Add an entry in seconds' başlığı ve gider ekleme ekranı",
+      "FlowGraph mağaza görseli: 'Your currency, your way' başlığı ve ayarlar ekranı"
+     ],
+     "baslik": "Saniyeler içinde kayıt.",
+     "metin": "Lira, dolar ya da euro ile. Canlı kurlar toplamı güncel tutar."
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "Veriler yalnızca cihazında kalır.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "Gider takvimi: bütün ay tek ekranda."
+      },
+      {
+       "isaret": "02",
+       "metin": "Kategoriye, haftaya ve aya göre dağılım."
+      },
+      {
+       "isaret": "03",
+       "metin": "Düzenli ödemeler: kira, faturalar ve gelirler."
+      },
+      {
+       "isaret": "04",
+       "metin": "Lira, dolar ya da euro ile kayıt."
+      },
+      {
+       "isaret": "05",
+       "metin": "Canlı döviz kurları."
+      }
+     ]
+    }
+   ],
+   "cikis": {
+    "tarih": "2026-05-05",
+    "etiket": "App Store'da",
+    "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6764540044&country=tr, 20 Kasım 2026)"
+   },
+   "yil": "2026"
+  },
+  {
+   "slug": "sano",
+   "ad": "Sano",
+   "ne": "Zihinsel yükünü sakin bir dille anlamana yardımcı olan 20 soruluk kişisel farkındalık özeti.",
+   "platform": "iOS",
+   "durum": "App Store'da",
+   "yil": "2026",
+   "baglanti": {
+    "etiket": "App Store",
+    "url": "https://apps.apple.com/tr/app/sano-mental-wellness-plan/id6784807414"
+   },
+   "kart_gorsel": "/assets/v1/img/proje/sano/kart.webp",
+   "bolumler": [
+    {
+     "baslik": "Yükünü sakin bir dille anla.",
+     "metin": "Gündelik yorgunluğu 20 soruda görünür kılan kişisel bir özet. Sano tıbbi ya da psikolojik tanı koymaz; yalnızca kişisel farkındalık içindir.",
+     "gorsel": "/assets/v1/img/proje/sano/giris.webp",
+     "alt": "Sano mağaza görseli: 'Understand your load, calmly' başlığı ve açılış ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Kısa, nazik sorular.",
+     "metin": "Kendi hızında, her soruda tek dokunuş.",
+     "gorsel": "/assets/v1/img/proje/sano/sorular.webp",
+     "alt": "Sano mağaza görseli: 'Short, gentle questions' başlığı ve soru ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Puanını ve düzeyini gör.",
+     "metin": "Kısa, sakin bir notla.",
+     "gorsel": "/assets/v1/img/proje/sano/puan.webp",
+     "alt": "Sano mağaza görseli: 'See your score and level' başlığı ve puan ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Haftalık planın hazır.",
+     "metin": "Her gün küçük, yapılabilir adımlar.",
+     "gorsel": "/assets/v1/img/proje/sano/plan.webp",
+     "alt": "Sano mağaza görseli: 'Your weekly plan is ready' başlığı ve haftalık plan",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Dört alanda tek bakış.",
+     "metin": "Duygusal, zihinsel, fiziksel ve sosyal.",
+     "gorsel": "/assets/v1/img/proje/sano/alanlar.webp",
+     "alt": "Sano mağaza görseli: 'One view across four areas' başlığı ve analiz ekranı",
+     "tur": "tanitim"
+    }
+   ],
+   "kaynaklar": [
+    "https://apps.apple.com/tr/app/sano-mental-wellness-plan/id6784807414 (iTunes lookup, herkese açık)",
+    "site-referans/urun-materyalleri/sano/itunes_lookup.json",
+    "sano/index.html",
+    "katalog ikonu: iTunes lookup artworkUrl (kendi uygulamamız, herkese açık): Purple211/v4/2c/05/7f/2c057fcc-651f-16b5-aa2e-ec9172103300… (id ile https://itunes.apple.com/lookup?id=…&country=tr)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Zihinsel yükünü sakin bir dille anlamana yardımcı olan 20 soruluk kişisel farkındalık özeti."
+    },
+    {
+     "baslik": "Nasıl çalışır",
+     "metin": "Enerjin, düşüncelerin, bedenin ve ilişkilerin üzerine 20 soruyu yanıtlarsın; yükünü duygusal tükenmişlik, zihinsel yük, fiziksel belirtiler ve sosyal kopukluk alanlarında görürsün. Sonuç, küçük günlük görevlerden oluşan kişisel bir 7 günlük plana dönüşür."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "20 soruluk kısa kontrol",
+      "Dört alanda puan ve özet",
+      "Kısa, uygulanabilir görevlerden 7 günlük plan",
+      "Her görev neye yaradığını ve hangi beceriyi geliştirdiğini gösterir",
+      "Dilediğinde kontrolü yeniden yapabilirsin"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "iOS 17.0 ve üstü. Yanıtlar cihazında kalır; hesap ve reklam yok. Premium, aylık ve yıllık abonelikle ayrıntılı raporu açar. Sano tıbbi bir cihaz değildir; tanı koymaz."
+    },
+    {
+     "baslik": "Durum",
+     "metin": "İlk yayın 2 Temmuz 2026."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "app",
+    "dosya": "/assets/v1/img/proje/sano/ikon.png"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#c9965c",
+    "zemin": "#0b0906",
+    "zemin_koyu": "#0b0906",
+    "metin_vurgu": "#dcb07a"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Yükünü sakin bir dille anla.",
+     "metin": "Gündelik yorgunluğu 20 soruda görünür kılan kişisel bir özet. Sano tıbbi ya da psikolojik tanı koymaz; yalnızca kişisel farkındalık içindir."
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/sano/sorular.webp",
+      "/assets/v1/img/proje/sano/giris.webp",
+      "/assets/v1/img/proje/sano/puan.webp"
+     ],
+     "altlar": [
+      "Sano mağaza görseli: 'Short, gentle questions' başlığı ve soru ekranı",
+      "Sano mağaza görseli: 'Understand your load, calmly' başlığı ve açılış ekranı",
+      "Sano mağaza görseli: 'See your score and level' başlığı ve puan ekranı"
+     ]
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/sano/alanlar.webp",
+      "/assets/v1/img/proje/sano/plan.webp"
+     ],
+     "altlar": [
+      "Sano mağaza görseli: 'One view across four areas' başlığı ve analiz ekranı",
+      "Sano mağaza görseli: 'Your weekly plan is ready' başlığı ve haftalık plan"
+     ],
+     "baslik": "Dört alanda tek bakış.",
+     "metin": "Yükünü duygusal tükenmişlik, zihinsel yük, fiziksel belirtiler ve sosyal kopukluk alanlarında görürsün. Sonuç, küçük günlük görevlerden oluşan kişisel bir 7 günlük plana dönüşür."
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "Yanıtlar cihazında kalır.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "20 soruluk kısa kontrol."
+      },
+      {
+       "isaret": "02",
+       "metin": "Dört alanda puan ve özet."
+      },
+      {
+       "isaret": "03",
+       "metin": "Kısa, uygulanabilir görevlerden 7 günlük plan."
+      },
+      {
+       "isaret": "04",
+       "metin": "Her görev neye yaradığını ve hangi beceriyi geliştirdiğini gösterir."
+      },
+      {
+       "isaret": "05",
+       "metin": "Dilediğinde kontrolü yeniden yapabilirsin."
+      }
+     ]
+    }
+   ],
+   "cikis": {
+    "tarih": "2026-07-02",
+    "etiket": "App Store'da",
+    "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6784807414&country=tr, 20 Kasım 2026)"
+   }
+  },
+  {
+   "slug": "pilotaj-sinav-simulatoru",
+   "ad": "Pilotaj Sınav Simülatörü",
+   "ne": "PPL teorik sınavına hazırlanmak için tarayıcıda çalışan uçuş simülatörü ve EASA soru bankası.",
+   "platform": "Web",
+   "durum": "Yayında",
+   "baglanti": {
+    "etiket": "Uygulamayı aç",
+    "url": "/baupilotaj/",
+    "dis": true
+   },
+   "kart_gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/giris.webp",
+   "bolumler": [
+    {
+     "baslik": "Uçuş simülatörü ve soru bankası.",
+     "metin": "Açılışta iki mod: Cessna 172 kokpitinde uçuş simülatörü ve EASA soru bankası.",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/giris.webp",
+     "alt": "Pilotaj Sınav Simülatörü açılış ekranı: Flight Simulator ve EASA Exam Bank seçenekleri",
+     "tur": "tarayici"
+    },
+    {
+     "baslik": "Uçarak çalış.",
+     "metin": "Cessna 172 ile 6 uçuş evresi boyunca 28 karışık EASA sorusu.",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/kokpit.webp",
+     "alt": "Simülatörde Cessna 172 kokpiti, gösterge paneli ve bir EASA sorusu",
+     "tur": "tarayici"
+    },
+    {
+     "baslik": "Telsiz ve arıza.",
+     "metin": "Kuleden canlı ATIS ve telsiz konuşmaları, uçuş sırasında motor arızası gibi acil durumlar. Telsiz metninin Türkçe çevirisi de görünür.",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/telsiz-ariza.webp",
+     "alt": "Simülatörde kule ATIS mesajı, Türkçe çevirisi ve motor arızası dumanı",
+     "tur": "tarayici"
+    },
+    {
+     "baslik": "Yanıtı açıklamasıyla gör.",
+     "metin": "Doğru ve yanlış seçenek işaretlenir; EASA mevzuat atfı açıklamayla birlikte gelir.",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/aciklama.webp",
+     "alt": "Yanıtlanmış bir soru: doğru seçenek yeşil, yanlış seçenek kırmızı; EASA mevzuat açıklaması",
+     "tur": "tarayici"
+    },
+    {
+     "baslik": "280 soruluk soru bankası.",
+     "metin": "Dokuz EASA konusuna göre filtrele.",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/soru-bankasi.webp",
+     "alt": "EASA soru bankası ekranı: dokuz konu filtresi ve bir soru",
+     "tur": "tarayici"
+    }
+   ],
+   "kaynaklar": [
+    "baupilotaj/index.html (herkese açık sayfa metni ve ekranları; Playwright ekran görüntüleri 1440x900, 2026-11-20)",
+    "katalog ikonu: monogram (/baupilotaj/ sayfasında favicon/ikon yok)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "PPL teorik sınavına hazırlanmak için tarayıcıda çalışan uçuş simülatörü ve EASA soru bankası."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "Cessna 172 ile 6 uçuş evresi ve 28 karışık EASA sorusu",
+      "Canlı ICAO kule telsizi ve uçuş içi arıza senaryoları; telsiz metninin Türkçe çevirisi",
+      "280 soruluk soru bankası",
+      "Dokuz EASA konusuna göre filtre; mevzuat atfı anında görünür"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "Web; tarayıcıda çalışır, telefonda da kullanılabilir. Arayüz İngilizce."
+    }
+   ],
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#4f7cff",
+    "zemin": "#060c1c",
+    "zemin_koyu": "#060c1c",
+    "metin_vurgu": "#93b4ff"
+   },
+   "cta": {
+    "etiket": "Simülatörü aç",
+    "url": "/baupilotaj/",
+    "dis": true
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "PPL sınavına uçarak hazırlan.",
+     "metin": "PPL teorik sınavına hazırlanmak için tarayıcıda çalışan uçuş simülatörü ve EASA soru bankası."
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "genis",
+     "cerceve": "tarayici",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/kokpit.webp",
+     "alt": "Simülatörde Cessna 172 kokpiti, gösterge paneli ve bir EASA sorusu"
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "genis",
+     "cerceve": "tarayici",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/giris.webp",
+     "alt": "Pilotaj Sınav Simülatörü açılış ekranı: Flight Simulator ve EASA Exam Bank seçenekleri",
+     "baslik": "Uçuş simülatörü ve soru bankası.",
+     "metin": "Açılışta iki mod: Cessna 172 kokpitinde uçuş simülatörü ve EASA soru bankası. Simülatörde 6 uçuş evresi boyunca 28 karışık EASA sorusu."
+    },
+    {
+     "tur": "manset",
+     "baslik": "Telsiz, arıza ve açıklama.",
+     "metin": "Kuleden canlı ATIS ve telsiz konuşmaları, uçuş sırasında motor arızası gibi acil durumlar; telsiz metninin Türkçe çevirisi de görünür. Yanıtlanan soruda doğru ve yanlış seçenek işaretlenir, EASA mevzuat atfı açıklamayla gelir."
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "yarim",
+     "cerceve": "tarayici",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/telsiz-ariza.webp",
+     "alt": "Simülatörde kule ATIS mesajı, Türkçe çevirisi ve motor arızası dumanı",
+     "baslik": "Kule telsizi, Türkçe çevirisi ve motor arızası."
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "yarim",
+     "cerceve": "tarayici",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/aciklama.webp",
+     "alt": "Yanıtlanmış bir soru: doğru seçenek yeşil, yanlış seçenek kırmızı; EASA mevzuat açıklaması",
+     "baslik": "Yanıt ve EASA mevzuat açıklaması."
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "Sınavın konuları, uçuşun içinde.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "Cessna 172 ile 6 uçuş evresi ve 28 karışık EASA sorusu."
+      },
+      {
+       "isaret": "02",
+       "metin": "Canlı ICAO kule telsizi ve uçuş içi arıza senaryoları; telsiz metninin Türkçe çevirisi."
+      },
+      {
+       "isaret": "03",
+       "metin": "280 soruluk soru bankası."
+      },
+      {
+       "isaret": "04",
+       "metin": "Dokuz EASA konusuna göre filtre; mevzuat atfı anında görünür."
+      }
+     ]
+    },
+    {
+     "tur": "baglanti",
+     "baslik": "280 soruluk soru bankası.",
+     "metin": "Dokuz EASA konusuna göre filtrele. Tarayıcıda çalışır, telefonda da kullanılabilir.",
+     "gorsel": "/assets/v1/img/proje/pilotaj-sinav-simulatoru/soru-bankasi.webp",
+     "etiket": "Simülatörü aç",
+     "url": "/baupilotaj/",
+     "dis": true
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#1f4fb0"
+   }
+  },
+  {
+   "slug": "zihin-ustasi",
+   "ad": "ZihinUstası",
+   "ne": "Çocuklar ve aileler için görsel hafıza ve dikkat oyunu.",
+   "platform": "iOS (iPhone)",
+   "durum": "App Store'da",
+   "baglanti": {
+    "etiket": "App Store",
+    "url": "https://apps.apple.com/tr/app/zihinustas%C4%B1/id6800084874"
+   },
+   "bolumler": [
+    {
+     "baslik": "Sahneyi 10 saniye incele.",
+     "metin": "5 kategori, 200 kart. Her turda karşına yeni bir sahne çıkar.",
+     "gorsel": "/assets/v1/img/proje/zihin-ustasi/kategoriler.webp",
+     "alt": "ZihinUstası mağaza görseli: '10 saniye bak. Zarı at. Hatırla.' başlığı ve kategori ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Küçük detayları yakala.",
+     "metin": "Fotogerçekçi sahnelerde hafızanı test et.",
+     "gorsel": "/assets/v1/img/proje/zihin-ustasi/sahne.webp",
+     "alt": "ZihinUstası mağaza görseli: 'Fotogerçekçi sahnelerde detay avı' başlığı ve bir sınıf sahnesi",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Zarı at, soruyu keşfet.",
+     "metin": "Gelen sayı, sana sorulacak soruyu belirler.",
+     "gorsel": "/assets/v1/img/proje/zihin-ustasi/zar.webp",
+     "alt": "ZihinUstası mağaza görseli: 'Zarı at, soruyu keşfet' başlığı ve zar ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Ne kadar dikkatliydin?",
+     "metin": "Dört seçenekten doğrusunu bul, puanını ve coin'ini topla.",
+     "gorsel": "/assets/v1/img/proje/zihin-ustasi/soru.webp",
+     "alt": "ZihinUstası mağaza görseli: 'Ne kadar dikkatliydin?' başlığı ve soru ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Doğru cevapla ödülünü kazan.",
+     "metin": "Kazandıkça Market'ten yeni zar, tema ve çerçeve açılır.",
+     "gorsel": "/assets/v1/img/proje/zihin-ustasi/dogru.webp",
+     "alt": "ZihinUstası mağaza görseli: 'Doğru cevapla ödülünü kazan' başlığı ve sonuç ekranı",
+     "tur": "tanitim"
+    },
+    {
+     "baslik": "Ücretsiz, reklamsız.",
+     "metin": "Uygulama içi satın alma ve abonelik yok. Herkes kendi puanını biriktirerek sırayla oynayabilir.",
+     "gorsel": "/assets/v1/img/proje/zihin-ustasi/market.webp",
+     "alt": "ZihinUstası mağaza görseli: 'Kendi tarzını seç' başlığı ve Market ekranı",
+     "tur": "tanitim"
+    }
+   ],
+   "kaynaklar": [
+    "https://apps.apple.com/tr/app/zihinustas%C4%B1/id6800084874 (iTunes lookup, herkese açık)",
+    "site-referans/urun-materyalleri/zihin-ustasi/itunes_lookup.json",
+    "zihinustasi/support.html",
+    "iTunes lookup description: 'sahneyi 10 saniye boyunca dikkatle incele', '5 farklı kategori, 200 kart'; zihinustasi/support.html: 10 saniye",
+    "https://apps.apple.com/tr/app/zihinustas%C4%B1/id6800084874 (iTunes lookup)",
+    "zihinustasi/support.html, terms.html, privacy.html",
+    "katalog ikonu: iTunes lookup artworkUrl (kendi uygulamamız, herkese açık): Purple221/v4/8d/75/2c/8d752c42-703d-c856-73c4-5bbae55ac31d… (id ile https://itunes.apple.com/lookup?id=…&country=tr)"
+   ],
+   "yil": "2026",
+   "kart_gorsel": "/assets/v1/img/proje/zihin-ustasi/kart.webp",
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Çocuklar ve aileler için hazırlanmış görsel hafıza ve dikkat oyunu."
+    },
+    {
+     "baslik": "Nasıl çalışır",
+     "metin": "Ekrana gelen renkli sahneyi 10 saniye incelersin. Zarı atarsın: gelen sayı sorulacak soruyu belirler. Doğru hatırladıysan puan ve coin kazanırsın."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "5 kategori, 200 kart",
+      "Tek başına ya da aileyle sırayla oyun; herkes kendi puanını biriktirir",
+      "Market'ten yeni zar, tema ve çerçeve",
+      "Koleksiyonda kazanılan kartlar saklanır"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "iOS 17.0 ve üstü. Tamamen cihazda, internetsiz çalışır; reklam, uygulama içi satın alma ve abonelik yok."
+    },
+    {
+     "baslik": "Durum",
+     "metin": "İlk yayın 15 Ağustos 2026."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "app",
+    "dosya": "/assets/v1/img/proje/zihin-ustasi/ikon.png"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#e5476b",
+    "zemin": "#fff1c2",
+    "zemin_koyu": "#24161c",
+    "metin_vurgu": "#b0173f",
+    "metin_vurgu_koyu": "#ff8fab"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "10 saniye bak. Zarı at. Hatırla.",
+     "metin": "Çocuklar ve aileler için görsel hafıza ve dikkat oyunu. Ekrana gelen renkli sahneyi 10 saniye incelersin; zarda gelen sayı sorulacak soruyu belirler."
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/zihin-ustasi/kategoriler.webp",
+      "/assets/v1/img/proje/zihin-ustasi/sahne.webp",
+      "/assets/v1/img/proje/zihin-ustasi/zar.webp"
+     ],
+     "altlar": [
+      "ZihinUstası mağaza görseli: '10 saniye bak. Zarı at. Hatırla.' başlığı ve kategori ekranı",
+      "ZihinUstası mağaza görseli: 'Fotogerçekçi sahnelerde detay avı' başlığı ve bir sınıf sahnesi",
+      "ZihinUstası mağaza görseli: 'Zarı at, soruyu keşfet' başlığı ve zar ekranı"
+     ]
+    },
+    {
+     "tur": "telefonlar",
+     "dizilim": "yan",
+     "cerceve": false,
+     "gorseller": [
+      "/assets/v1/img/proje/zihin-ustasi/soru.webp",
+      "/assets/v1/img/proje/zihin-ustasi/dogru.webp",
+      "/assets/v1/img/proje/zihin-ustasi/market.webp"
+     ],
+     "altlar": [
+      "ZihinUstası mağaza görseli: 'Ne kadar dikkatliydin?' başlığı ve soru ekranı",
+      "ZihinUstası mağaza görseli: 'Doğru cevapla ödülünü kazan' başlığı ve sonuç ekranı",
+      "ZihinUstası mağaza görseli: 'Kendi tarzını seç' başlığı ve Market ekranı"
+     ],
+     "baslik": "Ne kadar dikkatliydin?",
+     "metin": "Dört seçenekten doğrusunu bul, puanını ve coin'ini topla. Kazandıkça Market'ten yeni zar, tema ve çerçeve açılır."
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "Ücretsiz, reklamsız.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "5 kategori, 200 kart."
+      },
+      {
+       "isaret": "02",
+       "metin": "Tek başına ya da aileyle sırayla oyun; herkes kendi puanını biriktirir."
+      },
+      {
+       "isaret": "03",
+       "metin": "Market'ten yeni zar, tema ve çerçeve."
+      },
+      {
+       "isaret": "04",
+       "metin": "Koleksiyonda kazanılan kartlar saklanır."
+      }
+     ]
+    }
+   ],
+   "cikis": {
+    "tarih": "2026-08-15",
+    "etiket": "App Store'da",
+    "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6800084874&country=tr, 20 Kasım 2026)"
+   }
+  },
+  {
+   "slug": "parcafiyat",
+   "ad": "ParçaFiyat",
+   "ne": "Oto yedek parça dükkânları için tek aramada birçok tedarikçinin fiyat ve stok bilgisini toplayan Chrome eklentisi.",
+   "platform": "Chrome eklentisi",
+   "durum": "Geliştiriliyor",
+   "bolumler": [
+    {
+     "baslik": "Oto yedek parça dükkânları için tek aramada birçok tedarikçinin fiyat ve stok bilgisini toplayan Chrome eklentisi.",
+     "metin": "Tek dükkânda saha denemesinde.",
+     "tur": "plaka"
+    }
+   ],
+   "kaynaklar": [
+    "ParçaFiyat proje oturumu mesajı 2026-11-20 (metin ve durum satırı Aras'ın onayıyla; Yönetici Aras'tan 'Evet, ekle' diye doğruladı). Tedarikçi adı, fiyat, indirme şifresi ve adres yazılmaz; ekran görüntüsü kullanılmaz."
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Oto yedek parça dükkânları için tek aramada birçok tedarikçinin fiyat ve stok bilgisini toplayan Chrome eklentisi."
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "Chrome eklentisi."
+    },
+    {
+     "baslik": "Durum",
+     "metin": "Tek dükkânda saha denemesinde."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#3d2b57"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#a48cc4",
+    "zemin": "#3d2b57",
+    "zemin_koyu": "#1b1226",
+    "metin_vurgu": "#d3c6e4",
+    "metin_vurgu_koyu": "#bba6d6"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Tek aramada birçok tedarikçi."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Ne",
+     "baslik": "Oto yedek parça dükkânları için tek aramada birçok tedarikçinin fiyat ve stok bilgisini toplayan Chrome eklentisi."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Durum",
+     "baslik": "Tek dükkânda saha denemesinde."
+    }
+   ],
+   "kitle": "isletme"
+  },
+  {
+   "slug": "ersoy",
+   "ad": "Ersoy",
+   "ne": "Kendi aklı ve iradesi olan, sürekli düşünen kişisel yapay zekâ.",
+   "durum": "Geliştiriliyor",
+   "bolumler": [
+    {
+     "baslik": "Kendi aklı ve iradesi olan, sürekli düşünen kişisel yapay zekâ.",
+     "metin": "Durum: Geliştiriliyor. Kişisel bir sistem; herkese açık bir ürün değil.",
+     "tur": "plaka"
+    }
+   ],
+   "kaynaklar": [
+    "Ersoy | Genel mesajı 2026-11-20 (Aras kararıyla): ekran görüntüsü yok, 'asistan' yazılmaz, platform/yıl yazılmaz",
+    "Ersoy | Genel mesajı 2026-11-20 (Aras kararıyla)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Kendi aklı ve iradesi olan, sürekli düşünen kişisel yapay zekâ."
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "Kişisel bir sistem."
+    },
+    {
+     "baslik": "Durum",
+     "metin": "Herkese açık bir ürün değil."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#0f4c4a"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#7b9d9b",
+    "zemin": "#0f4c4a",
+    "zemin_koyu": "#072221",
+    "metin_vurgu": "#bccdcc",
+    "metin_vurgu_koyu": "#9fb7b7"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Kendi aklı ve iradesi olan, sürekli düşünen kişisel yapay zekâ."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Durum",
+     "baslik": "Kişisel bir sistem.",
+     "metin": "Herkese açık bir ürün değil; geliştiriliyor."
+    }
+   ]
+  },
+  {
+   "slug": "alp",
+   "ad": "ALP",
+   "ne": "Yerel yapay zekâ asistanı",
+   "durum": "Geliştiriliyor",
+   "bolumler": [
+    {
+     "baslik": "Yerel yapay zekâ asistanı",
+     "metin": "Durum: Geliştiriliyor.",
+     "tur": "plaka"
+    }
+   ],
+   "kaynaklar": [
+    "src/_data/modern.js (eski site verisi, herkese açık)",
+    "assets/js/render.js (eski vitrin kataloğu, origin/main, herkese açık)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Tamamen yerel çalışan, gizlilik odaklı yapay zekâ asistanı."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#1f5a3a"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#84a493",
+    "zemin": "#1f5a3a",
+    "zemin_koyu": "#0e281a",
+    "metin_vurgu": "#c0d1c8",
+    "metin_vurgu_koyu": "#a5bdb0"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Yerel yapay zekâ asistanı."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Ne",
+     "baslik": "Tamamen yerel çalışan, gizlilik odaklı yapay zekâ asistanı."
+    }
+   ]
+  },
+  {
+   "slug": "gnomon",
+   "ad": "Gnomon",
+   "ne": "macOS proje yönetimi",
+   "durum": "Geliştiriliyor",
+   "bolumler": [
+    {
+     "baslik": "Liste.",
+     "metin": "Görevler, alt görevler ve odak sayacı bir arada.",
+     "gorsel": "/assets/v1/img/proje/gnomon/liste.webp",
+     "alt": "Gnomon liste görünümü: örnek proje, görevler ve alt görevler, odak sayacı",
+     "tur": "foto"
+    },
+    {
+     "baslik": "Pano.",
+     "metin": "Açık, devam eden ve tamamlanan görevler üç sütunda.",
+     "gorsel": "/assets/v1/img/proje/gnomon/pano.webp",
+     "alt": "Gnomon pano görünümü: Open, In progress, Done sütunları",
+     "tur": "foto"
+    },
+    {
+     "baslik": "Zaman çizelgesi.",
+     "metin": "Görevleri günlere yayarak gör.",
+     "gorsel": "/assets/v1/img/proje/gnomon/zaman-cizelgesi.webp",
+     "alt": "Gnomon zaman çizelgesi görünümü",
+     "tur": "foto"
+    },
+    {
+     "baslik": "Bağımlılık grafiği.",
+     "metin": "Bir görevin hangi görevden sonra gelebileceğini bağlantılarla gör.",
+     "gorsel": "/assets/v1/img/proje/gnomon/graf.webp",
+     "alt": "Gnomon bağımlılık grafiği: görev düğümleri ve aralarındaki bağlantı",
+     "tur": "foto"
+    }
+   ],
+   "kaynaklar": [
+    "src/_data/modern.js (eski site verisi, herkese açık)",
+    "assets/js/render.js (eski vitrin kataloğu, origin/main, herkese açık)",
+    "yerel proje klasörü: gnomon/GNOMON_SPEC.md (proje klasörü, §1)",
+    "Gnomon kendi Xcode projesi (yerel proje klasörü: gnomon) yerelde derlendi ve projenin kendi SeedData biçiminde genişletilmiş genel örnek veriyle (10 görev, bağımlılıklar, tarihler; bellek içi, gerçek veri yok) çalıştırıldı; ekran görüntüleri 2026-11-20, imzasız yerel derleme",
+    "platform: macOS (eski katalog 'macOS proje yönetimi' + proje spec'i)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "macOS için sade, dikkat dağıtmayan proje yönetimi; bağımlılık kilitleme motoruyla çalışır."
+    },
+    {
+     "baslik": "Özellikler",
+     "liste": [
+      "Yerel öncelikli: veriler cihazda yerel olarak saklanır",
+      "Karmaşık görevler sade, analitik görünümlerle sunulur",
+      "İsteğe bağlı ağ görünümü sistem bağımlılıklarını gösterir"
+     ]
+    },
+    {
+     "baslik": "Platform ve teknoloji",
+     "metin": "macOS; yerel depolama için Core Data."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#4a3b2a"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#9b938a",
+    "zemin": "#4a3b2a",
+    "zemin_koyu": "#211b13",
+    "metin_vurgu": "#ccc8c3",
+    "metin_vurgu_koyu": "#b7b1aa"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Sade, dikkat dağıtmayan proje yönetimi.",
+     "metin": "macOS için; bağımlılık kilitleme motoruyla çalışır."
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "genis",
+     "gorsel": "/assets/v1/img/proje/gnomon/pano.webp",
+     "alt": "Gnomon pano görünümü: Open, In progress, Done sütunları",
+     "baslik": "Pano: açık, devam eden ve tamamlanan görevler üç sütunda.",
+     "gorsel_mobil": "/assets/v1/img/proje/gnomon/pano-yakin.webp"
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "genis",
+     "gorsel": "/assets/v1/img/proje/gnomon/liste.webp",
+     "alt": "Gnomon liste görünümü: örnek proje, görevler ve alt görevler, odak sayacı",
+     "baslik": "Liste.",
+     "metin": "Görevler, alt görevler ve odak sayacı bir arada.",
+     "gorsel_mobil": "/assets/v1/img/proje/gnomon/liste-yakin.webp"
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "genis",
+     "gorsel": "/assets/v1/img/proje/gnomon/graf.webp",
+     "alt": "Gnomon bağımlılık grafiği: görev düğümleri ve aralarındaki bağlantı",
+     "baslik": "Bağımlılık grafiği.",
+     "metin": "Bir görevin hangi görevden sonra gelebileceğini bağlantılarla gör.",
+     "gorsel_mobil": "/assets/v1/img/proje/gnomon/graf-yakin.webp"
+    },
+    {
+     "tur": "gorsel",
+     "genislik": "genis",
+     "gorsel": "/assets/v1/img/proje/gnomon/zaman-cizelgesi.webp",
+     "alt": "Gnomon zaman çizelgesi görünümü",
+     "baslik": "Zaman çizelgesi.",
+     "metin": "Görevleri günlere yayarak gör.",
+     "gorsel_mobil": "/assets/v1/img/proje/gnomon/zaman-cizelgesi-yakin.webp"
+    },
+    {
+     "tur": "ozellikler",
+     "baslik": "macOS; yerel depolama için Core Data.",
+     "maddeler": [
+      {
+       "isaret": "01",
+       "metin": "Yerel öncelikli: veriler cihazda yerel olarak saklanır."
+      },
+      {
+       "isaret": "02",
+       "metin": "Karmaşık görevler sade, analitik görünümlerle sunulur."
+      },
+      {
+       "isaret": "03",
+       "metin": "İsteğe bağlı ağ görünümü sistem bağımlılıklarını gösterir."
+      }
+     ]
+    }
+   ],
+   "kart_gorsel": "/assets/v1/img/proje/gnomon/pano.webp",
+   "platform": "macOS"
+  },
+  {
+   "slug": "better-motors",
+   "ad": "Better Motors",
+   "ne": "Araç içi yazılım çalışmaları",
+   "durum": "Geliştiriliyor",
+   "bolumler": [
+    {
+     "baslik": "Araç içi yazılım çalışmaları",
+     "metin": "Durum: Geliştiriliyor.",
+     "tur": "plaka"
+    }
+   ],
+   "kaynaklar": [
+    "src/_data/modern.js (eski site verisi, herkese açık)",
+    "assets/js/render.js (eski vitrin kataloğu, origin/main, herkese açık)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "ECU yazılımları ve araç içi dijital sistemlere yönelik çözüm."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#8a1c1c"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#bf8282",
+    "zemin": "#8a1c1c",
+    "zemin_koyu": "#3e0d0d",
+    "metin_vurgu": "#debfbf",
+    "metin_vurgu_koyu": "#d0a4a4"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Araç içi yazılım çalışmaları."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Ne",
+     "baslik": "ECU yazılımları ve araç içi dijital sistemlere yönelik çözüm."
+    }
+   ]
+  },
+  {
+   "slug": "emre",
+   "ad": "Emre",
+   "ne": "Otonom yapay zekâ araştırmaları",
+   "durum": "Ar-Ge",
+   "bolumler": [
+    {
+     "baslik": "Otonom yapay zekâ araştırmaları",
+     "metin": "Durum: Ar-Ge.",
+     "tur": "plaka"
+    }
+   ],
+   "kaynaklar": [
+    "src/_data/modern.js (eski site verisi, herkese açık)",
+    "assets/js/render.js (eski vitrin kataloğu, origin/main, herkese açık)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "LLM'den bağımsız bilişsel karar çekirdeği üzerine otonom yapay zekâ araştırması."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#2f4a6b"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#8d9bae",
+    "zemin": "#2f4a6b",
+    "zemin_koyu": "#152130",
+    "metin_vurgu": "#c5ccd6",
+    "metin_vurgu_koyu": "#acb7c4"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "Otonom yapay zekâ araştırmaları."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Ne",
+     "baslik": "LLM'den bağımsız bilişsel karar çekirdeği.",
+     "metin": "Otonom bir bilişsel sistem; Ar-Ge aşamasında."
+    }
+   ]
+  },
+  {
+   "slug": "radar",
+   "ad": "Radar",
+   "ne": "BIST hisse tarama çalışması",
+   "durum": "Bakımda",
+   "bolumler": [
+    {
+     "baslik": "BIST hisse tarama çalışması",
+     "metin": "Durum: Bakımda.",
+     "tur": "plaka"
+    }
+   ],
+   "kaynaklar": [
+    "src/_data/modern.js (eski site verisi, herkese açık)",
+    "assets/js/render.js (eski vitrin kataloğu, origin/main, herkese açık)"
+   ],
+   "detay": [
+    {
+     "baslik": "Ne",
+     "metin": "Filtre tabanlı BIST hisse tarama uygulaması."
+    }
+   ],
+   "katalog_ikon": {
+    "tur": "monogram",
+    "zemin": "#7a3b12"
+   },
+   "sablon": "v2",
+   "renk": {
+    "vurgu": "#b6937d",
+    "zemin": "#7a3b12",
+    "zemin_koyu": "#371b08",
+    "metin_vurgu": "#dac8bd",
+    "metin_vurgu_koyu": "#cab1a0"
+   },
+   "anlati": [
+    {
+     "tur": "manset",
+     "baslik": "BIST hisse tarama çalışması."
+    },
+    {
+     "tur": "manset",
+     "etiket": "Ne",
+     "baslik": "Filtre tabanlı BIST hisse tarama uygulaması."
+    }
+   ]
+  }
+ ]
+}

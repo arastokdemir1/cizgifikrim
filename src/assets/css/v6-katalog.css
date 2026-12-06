@@ -59,3 +59,7 @@
 .v6-ikon--renkli span{color:#fff} /* ürün renginde karo: beyaz baş harf, hepsi AA (≥8:1) */
 /* kendi zemini olan logo (ör. lacivert plaka üstünde yazı logosu): karo o renkle dolar, logo genişliğe göre ~%80 */
 .v6-ikon--zeminli img{width:88%;height:auto;max-height:80%}
+
+/* vitrin sadeleşmesi (2026-12-06): tek liste, grup başlığı yok — v45 aralıkları yeniden dengelendi */
+@media (min-width:56rem){.v6k-son{margin-top:calc(var(--bolum-y) - var(--sp-5) - 1.375rem + .6875rem)}}
+@media (max-width:55.99rem){.v6k-tum{margin-top:calc(var(--bolum-y) - 1.125rem)}.v6k-son{margin-top:calc(var(--bolum-y) - var(--sp-4) - .75rem + .8125rem)}}

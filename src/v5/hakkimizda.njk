@@ -1,61 +1,38 @@
 ---
 layout: layouts/v5.njk
 title: "Hakkımızda · CizgiFikrim"
-description: "CizgiFikrim, kendi ürünlerini geliştiren küçük bir teknoloji girişimi: App Store ve web'deki ürünler, gelişen çalışmalar, çalışma biçimimiz."
+description: "CizgiFikrim, kendi ürünlerini geliştiren küçük bir teknoloji stüdyosu. Nasıl çalıştığımızı ve ürünlerimizi burada görebilirsiniz."
 permalink: /tr/hakkimizda/
 v5Sayfa: hakkimizda
 v5Css: ['v6-katalog','v6-hakkimizda']
-v5Js: ['v6-hakkimizda']
 v5MainSinif: v6a
 og: /assets/v1/img/og/tr-about.png
 ---
-{%- from "v6/gorsel.njk" import ikon -%}
-{%- set veri = hakkimizda -%}
+{#- Vitrin sadeleşti (2026-12-06, Frontend-2): kısa, dürüst, rakamsız. Sayı bandı, ürün rafı ve yol haritası yok. -#}
 <section class="wrap v6a-s v6a-hero" aria-labelledby="v6a-h1">
   <p class="v6a-et">Hakkımızda</p>
-  <h1 id="v6a-h1">Fikir bizde başlamıyor, ürün olunca bitmiyor.</h1>
-  <p class="v6a-alt">CizgiFikrim, fikirleri günlük hayatta kullanılan dijital ürünlere dönüştüren küçük bir teknoloji girişimi. Kendi ürünlerimizi geliştiriyoruz.</p>
+  <h1 id="v6a-h1">Kendi ürünlerini geliştiren küçük bir teknoloji stüdyosu.</h1>
+  <p class="v6a-alt">CizgiFikrim olarak fikirleri günlük hayatta kullanılan dijital ürünlere dönüştürüyoruz.</p>
 </section>
-
-<section class="wrap v6a-s v6a-sayilar" aria-label="Rakamlarla CizgiFikrim">
-  <dl>
-  {%- for s in veri.sayilar %}
-    <div><dt>{{ s.etiket }}</dt><dd>{{ s.deger }}</dd></div>
-  {%- endfor %}
-  </dl>
-</section>
-
-<section class="wrap v6a-s v6a-raf" aria-labelledby="v6a-raf-h">
-  <h2 id="v6a-raf-h">Ürünlerimiz</h2>
-  <ul class="v6a-raf__liste" role="list" data-raf>
-  {%- for p in projeler %}
-    <li><a class="v6a-raf__oge" href="/tr/urunler/{{ p.slug }}/" data-ne="{{ p.ne }}" data-ad="{{ p.ad }}"><span class="v6a-raf__ikon">{{ ikon(p, gorselBoyut) }}</span><span class="v6a-raf__ad">{{ p.ad }}</span></a></li>
-  {%- endfor %}
-  </ul>
-  <p class="v6a-raf__yazi" data-raf-yazi aria-live="polite">Her biri kendi sayfasında.</p>
-</section>
-
-{%- if veri.zaman and veri.zaman.length %}
-<section class="wrap v6a-s v6a-zaman" aria-labelledby="v6a-zaman-h">
-  <h2 id="v6a-zaman-h">Yol haritamız</h2>
-  <ol class="v6a-zaman__liste">
-  {%- for z in veri.zaman %}
-    {%- set zp = null %}{% for p in projeler %}{% if p.slug == z.slug %}{% set zp = p %}{% endif %}{% endfor %}
-    <li><a href="/tr/urunler/{{ z.slug }}/"><span class="v6a-zaman__ikon">{{ ikon(zp, gorselBoyut) if zp }}</span><span class="v6a-zaman__tarih">{{ z.tarih }}</span><span class="v6a-zaman__metin">{{ z.metin }}</span></a></li>
-  {%- endfor %}
-  </ol>
-</section>
-{%- endif %}
 
 <section class="wrap v6a-s v6a-yol" aria-label="Nasıl çalışırız">
   <ul role="list">
-    <li>Kimin kullanacağını, hangi sorunu çözeceğini ve kapsamı birlikte belirleriz.</li>
+    <li>Kimin kullanacağını, hangi sorunu çözeceğini ve kapsamı baştan belirleriz.</li>
     <li>Araştırma, tasarım ve yazılımı aynı masada yürütürüz.</li>
-    <li>Geri bildirimleri değerlendirir, deneyimi gerçek ihtiyaçlara göre geliştiririz.</li>
+    <li>Geri bildirimleri değerlendirir, ürünü gerçek ihtiyaçlara göre geliştiririz.</li>
+  </ul>
+</section>
+
+<section class="wrap v6a-s v6a-urun" aria-labelledby="v6a-urun-h">
+  <h2 id="v6a-urun-h">Ürünlerimiz</h2>
+  <ul role="list">
+  {%- for p in projeler %}
+    <li><a href="/tr/urunler/{{ p.slug }}/"><span class="v6a-urun__ad">{{ p.ad }}</span><span class="v6a-urun__ne">{{ p.ne }}</span></a></li>
+  {%- endfor %}
   </ul>
 </section>
 
 <section class="wrap v6a-s v6a-son">
-  <p>Kendi ürünlerimizi geliştiriyor, işletmelere özel yazılım çözümleri sunuyoruz.</p>
-  <p class="v6a-eylem"><a class="btn" href="/tr/iletisim/">Projenizi konuşalım</a><a class="btn btn--line" href="/tr/hizmetler/">Hizmetler <span aria-hidden="true">→</span></a></p>
+  <p>Birlikte çalışmak isterseniz bize yazın.</p>
+  <p class="v6a-eylem"><a class="btn" href="/tr/iletisim/">İletişime geç</a></p>
 </section>

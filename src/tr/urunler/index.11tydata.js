@@ -1,5 +1,5 @@
-// V6.1 /tr/urunler/ katalog verisi (Frontend-2): tüm projeler tek düzende, duruma göre gruplar (one_cikan düzende kullanılmaz). Kaynak: src/_data/projeler.json.
-const SIRA = ['Yayında', "App Store'da", 'Geliştiriliyor', 'Ar-Ge', 'Bakımda'];
+// /tr/urunler/ katalog verisi (Frontend-2): tüm projeler tek düzende, tek liste. Kaynak: src/_data/projeler.json.
+const SLUG_SIRA = ['carlog', 'vesira', 'polishreel'];
 const liste = (d) => (Array.isArray(d) ? d : []).filter((x) => x && x.slug && x.ad);
 // Kart görselinin nasıl gösterileceği: App Store mağaza görseli çerçevesiz (tanitim), gerçek uygulama ekranı telefon çerçevesinde, diğeri fotoğraf, yoksa levha.
 function kartTur(p, boyut) {
@@ -17,16 +17,10 @@ function kartTur(p, boyut) {
 export default {
   eleventyComputed: {
     katalog: (d) => {
+      // Vitrin sadeleşti (2026-12-06): tek liste, sabit sıra (CarLog, Vesira, PolishReel), durum satırda gösterilir; durum grupları yok.
       const l = liste(d.projeler).map((p) => ({ ...p, kartTur: kartTur(p, d.gorselBoyut) }));
-      // V7: işletmelere yönelik ürünler (proje.kitle === 'isletme'; veri gelene kadar parcafiyat) en üstte tek grup, durum satırda gösterilir
-      const isletme = l.filter((p) => p.kitle === 'isletme' || (!l.some((x) => x.kitle) && p.slug === 'parcafiyat'));
-      const kalan = l.filter((p) => !isletme.includes(p));
-      const adlar = [...SIRA, ...kalan.map((p) => p.durum).filter((x) => x && !SIRA.includes(x))];
-      const gruplar = [...new Set(adlar)].map((ad) => ({ ad, projeler: kalan.filter((p) => p.durum === ad) })).filter((g) => g.projeler.length);
-      const durumsuz = kalan.filter((p) => !p.durum);
-      if (durumsuz.length) gruplar.push({ ad: 'Diğer', projeler: durumsuz });
-      if (isletme.length) gruplar.unshift({ ad: 'İşletmeler için', projeler: isletme, durumGoster: true });
-      return { gruplar };
+      const sirada = (p) => { const i = SLUG_SIRA.indexOf(p.slug); return i < 0 ? SLUG_SIRA.length : i; };
+      return { gruplar: [{ ad: '', projeler: [...l].sort((a, b) => sirada(a) - sirada(b)), durumGoster: true }] };
     },
   },
 };
