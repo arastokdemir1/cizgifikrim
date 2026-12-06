@@ -292,3 +292,6 @@
   .v2-telbolum--bol:has(.v2-tels--1) .v2-telbolum__metin h2{font-size:1.5rem;line-height:1.1}
   .v2-telbolum--bol:has(.v2-tels--1) .v2-telbolum__metin p{margin-top:var(--sp-3);font-size:1rem}
 }
+
+/* yatay telefon: altyazı 16px */
+@media (max-width:64rem){.v2-figur figcaption{font-size:1rem}}

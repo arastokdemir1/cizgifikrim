@@ -12,3 +12,4 @@ main.v6i{margin-bottom:-.125rem}
 .v6i-sahne{padding-top:calc(var(--bolum-y,7rem) - 3rem)}
 .v6i-not{margin:var(--sp-5) 0 0;font-size:.8125rem;line-height:1.5;color:var(--muted);text-align:center}
 .v6i-eposta__a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+@media (pointer:coarse){.v6i-eposta__a{display:inline-flex;align-items:center;min-height:2.75rem}}

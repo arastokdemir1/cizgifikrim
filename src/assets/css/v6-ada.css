@@ -81,3 +81,10 @@
 @media (prefers-reduced-motion:reduce){
   .nav .nav__halka,.nav .nav__dolgu,.nav .brand,.nav .links,.nav .links>a,.nav .links>.ada-urun::after,.nav .nav__sag,.nav .nav__panel,.nav .nav__panel-ic,.nav__izgara a{transition:none!important}
 }
+
+/* MOBİL (Frontend-2, 2026-12-07): Menü düğmesi ≥44px; yatay telefonda sabit başlık alçalır (80px → ~64px) */
+.nav .nav__menu{min-height:2.75rem}
+@media (orientation:landscape) and (max-height:32rem){
+  .nav{--ada-bar:3rem;padding-block:var(--sp-2)}
+}
+@media (pointer:coarse){.nav .links>a,.nav .links>.ada-urun{min-height:2.75rem;display:inline-flex;align-items:center}}
