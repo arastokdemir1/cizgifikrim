@@ -66,3 +66,4 @@
 
 /* mobil gövde metni ≥16px (Frontend-2, 2026-12-07) */
 @media (max-width:55.99rem){.v6k-satir__ne{font-size:1rem}}
+@media (max-width:64rem){.v6k-satir__ne{font-size:1rem}}

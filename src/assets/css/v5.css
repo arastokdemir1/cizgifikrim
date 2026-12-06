@@ -318,3 +318,10 @@ main[hidden]{display:none!important}
   main dd>a,.v6i-eposta__a,.v5-yasal__govde a{display:inline-flex;align-items:center;min-height:2.75rem}
   .v5-yasal__govde p a,.v5-yasal__govde li a{display:inline;min-height:0}
 }
+
+/* dokunmatik + ≤64rem (yatay büyük telefonlar 896/932px): marka ve altbilgi bağlantıları ≥44px */
+@media (pointer:coarse) and (max-width:64rem){
+  .brand{display:inline-flex;align-items:center;min-height:2.75rem}
+  .t1-foot a{display:inline-flex;align-items:center;min-height:2.75rem}
+  .t1-foot-bot a{min-width:2.75rem;justify-content:center}
+}
