@@ -1,4 +1,4 @@
-// V5: sitede iletişim formu YOK (iletişim yalnız mailto + harici cal.com bağlantısı). Gizlilik/koşullar metni bununla tutarlı olmalı.
+// V5: sitede iletişim formu YOK (iletişim yalnız e-posta; takvim/Cal.com yok). Gizlilik/koşullar metni bununla tutarlı olmalı.
 // Denetler: korunan olmayan hiçbir sayfada <form> ya da lead-form.js yok; gizlilik/koşullar form, rıza sürümü, cf_language anlatmıyor.
 import fs from 'node:fs';
 import path from 'node:path';

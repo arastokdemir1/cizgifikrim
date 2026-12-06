@@ -1,5 +1,5 @@
 {
-  "_not": "Vitrin sadeleşti (2026-12-06): yalnız CarLog, Vesira ve PolishReel sayfaları var; diğer 13 ürün sayfası (ParçaFiyat dahil) ve /tr/hizmetler/ 301 ile /tr/urunler/ ya da /tr/iletisim/ adresine yönlenir. Hedefler hash'li olabilir (#iletisim). yonlendirmeler.js, canlı bir sayfanın üstüne düşen kuralı süzer.",
+  "_not": "Vitrin sadeleşti (2026-12-06): yalnız CarLog, Vesira ve PolishReel ürün sayfaları var; diğer 13 ürün sayfası (ParçaFiyat dahil) ve /tr/hizmetler/ 301 ile /tr/urunler/ ya da /tr/iletisim/ adresine yönlenir. Hedefler hash'li olabilir (#iletisim). yonlendirmeler.js, canlı bir sayfanın üstüne düşen kuralı süzer.",
   "redirects": [
     {
       "from": "/tr/projeler.html",
