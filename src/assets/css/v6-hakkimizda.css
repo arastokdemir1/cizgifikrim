@@ -1,5 +1,5 @@
-/* /tr/hakkimizda/ (Frontend-1; 2026-12-06 vitrin sadeleşmesinde Frontend-2 kısalttı: sayı bandı, ürün rafı ve yol haritası kaldırıldı). Sade. Sayfa boyunca ince, durağan çizgi (logodaki çizgi motifi) bölümleri bağlar. Frontend-1 */
-main.v6a{--v6a-y:var(--bolum-y,clamp(4rem,2rem + 6vw,7rem));--ray:2.5rem;margin-bottom:-.875rem}
+/* /tr/hakkimizda/ (Frontend-1; 2026-12-06 vitrin sadeleşmesinde Frontend-2 kısalttı: sayı bandı, ürün rafı ve yol haritası kaldırıldı). Sade. Frontend-1 */
+main.v6a{--v6a-y:var(--bolum-y,clamp(4rem,2rem + 6vw,7rem));margin-bottom:-.875rem}
 .v6a-s{position:relative;padding-block:var(--v6a-y) 0;display:grid;gap:var(--sp-5);align-content:start}
 .v6a-hero{padding-block-start:clamp(2rem,1rem + 4vw,4.5rem);justify-items:center;text-align:center}
 .v6a-hero .v6a-alt{margin-inline:auto}
@@ -7,16 +7,6 @@ main.v6a{--v6a-y:var(--bolum-y,clamp(4rem,2rem + 6vw,7rem));--ray:2.5rem;margin-
 .v6a-hero h1{margin:0;font-size:clamp(2.25rem,1.1rem + 4.8vw,4.75rem);line-height:1.04;letter-spacing:-.035em;font-weight:var(--fw-head);max-width:18ch;text-wrap:balance}
 .v6a-alt{margin:0;max-width:36rem;font-size:var(--fs-lg);color:var(--muted)}
 .v6a-s h2{margin:0;font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;font-weight:var(--fw-body);color:var(--muted)}
-/* ince çizgi: her bölümün solunda, bölümler arasında kesintisiz; düğüm noktası bölüm başında */
-@media (min-width:861px){
-  .v6a-s{padding-left:var(--ray)}
-  .v6a-hero{padding-left:0}
-  .v6a-s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);transform-origin:top}
-  .v6a-hero::before{left:0}
-  .v6a-s::after{content:"";position:absolute;left:-3px;top:calc(var(--v6a-y) + .35rem);width:7px;height:7px;border-radius:50%;background:var(--ink)}
-  .v6a-hero::after{top:calc(clamp(2rem,1rem + 4vw,4.5rem) + .35rem)}
-  .v6a-son::after{display:none}
-}
 /* nasıl çalışırız */
 .v6a-yol ul{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
 .v6a-yol li{padding:var(--sp-5) 0;border-bottom:1px solid var(--line);font-size:clamp(1.25rem,1rem + 1.2vw,1.75rem);line-height:1.25;letter-spacing:-.02em;max-width:40rem}
@@ -38,6 +28,7 @@ main.v6a{--v6a-y:var(--bolum-y,clamp(4rem,2rem + 6vw,7rem));--ray:2.5rem;margin-
 @media (min-width:861px){
   .v6a-yol ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--sp-8);border-top:0}
   .v6a-yol li{max-width:none;border-bottom:0;border-top:1px solid var(--line);padding-block:var(--sp-5) 0}
+  main.v6a section.v6a-yol>ul>li:first-child{border-top-color:var(--line)} /* v5.css ilk satır çizgisini gizler; üç sütunda her sütunun üst çizgisi görünür */
   .v6a-urun{padding-top:var(--v6a-y)}
   .v6a-son{padding-top:calc(var(--v6a-y) - 1.6rem)}
 }
