@@ -10,7 +10,9 @@
   .hero .tablet{position:static;width:100%;padding:.625rem;border-radius:1.5rem}
   .hero .tablet__bar{height:1.75rem;font-size:.8125rem}
   .hero .tablet__ekran{border-radius:1rem}
-  .hero .et{font-size:.8125rem}
+  /* tek görsel: kaydırıcı yalnız Vesira bloğunda; hero'da sabit "sonra" görseli */
+  .hero .yar--once,.hero .ayrac,.hero .et{display:none}
+  .hero .tablet__ekran{cursor:auto;touch-action:auto}
   .ur5 #ur5-vesira .ur5-ikili .ur5-tel{display:none}
   .ur5 .ur5-tels{display:flex;gap:var(--sp-4);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--sp-4) * -1);padding:0 var(--sp-4) var(--sp-3);scroll-padding-inline:var(--sp-4);-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .ur5 .ur5-tels::-webkit-scrollbar{display:none}
