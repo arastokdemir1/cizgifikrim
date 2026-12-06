@@ -308,3 +308,12 @@ main[hidden]{display:none!important}
 /* masaüstü: satır yüksekliğini METİN belirler; sahne ona uyar (boş üst/alt kalmaz). contain:size ile sahnenin kendi yüksekliği satırı büyütmez. */
 /* bölüm aralığı (Teknik-2 ölçümü, mürekkepten mürekkebe): son ürün → footer arasını footer'ın kendi üst boşluğu (--bolum-y) verir.
    Dar ekranda düğme metni kutusunun 12px üstünde biter; satır altı o kadar kısaltılır. */
+
+/* MOBİL dokunma alanları ≥44px (Frontend-2, 2026-12-07): altbilgi, logo, ürün künyesindeki dış bağlantılar, e-posta bağlantıları */
+@media (max-width:55.99rem){
+  .brand{display:inline-flex;align-items:center;min-height:2.75rem}
+  .t1-foot a,.nav__hepsi{display:inline-flex;align-items:center;min-height:2.75rem}
+  .t1-foot{padding-block-start:calc(var(--bolum-y) - .75rem)}
+  main dd>a,.v6i-eposta__a,.v5-yasal__govde a{display:inline-flex;align-items:center;min-height:2.75rem}
+  .v5-yasal__govde p a,.v5-yasal__govde li a{display:inline;min-height:0}
+}

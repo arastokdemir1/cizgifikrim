@@ -2,3 +2,19 @@
 /* Vesira: ilk ve en güçlü blok, sahne daha geniş ve başlık daha büyük */
 @media (min-width:63.8125rem){.ur5 #ur5-vesira{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.ur5 #ur5-vesira.ur5-urun:first-child{padding-top:calc(var(--ur-y) - .3rem)}}
 .ur5 #ur5-vesira .ur5-baslik h2{font-size:clamp(2.5rem,1.6rem + 3vw,4rem);line-height:1.02;letter-spacing:-.035em}
+
+/* MOBİL (Frontend-2, 2026-12-07): hero tek net görsel; Vesira'da tek görsel; CarLog ekranları kenardan komşusu görünen kaydırmalı şerit */
+@media (max-width:40rem){
+  .hero .sahne{aspect-ratio:auto;container-type:normal}
+  .hero .tarayici,.hero .telefon{display:none}
+  .hero .tablet{position:static;width:100%;padding:.625rem;border-radius:1.5rem}
+  .hero .tablet__bar{height:1.75rem;font-size:.8125rem}
+  .hero .tablet__ekran{border-radius:1rem}
+  .hero .et{font-size:.8125rem}
+  .ur5 #ur5-vesira .ur5-ikili .ur5-tel{display:none}
+  .ur5 .ur5-tels{display:flex;gap:var(--sp-4);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--sp-4) * -1);padding:0 var(--sp-4) var(--sp-3);scroll-padding-inline:var(--sp-4);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ur5 .ur5-tels::-webkit-scrollbar{display:none}
+  .ur5 .ur5-tels li{flex:0 0 68%;scroll-snap-align:start}
+  .ur5 .ur5-ikili .ur5-tel{width:min(15rem,100%)}
+  .ur5 .ur5-sahne--cl .ur5-not::before{content:"Kaydırarak üç ekranı görün · ";color:var(--muted)}
+}
