@@ -2,9 +2,14 @@
 eleventyExcludeFromCollections: true
 sitemap: false
 ---
+{#- Cloudflare Pages tam yola bakar: her kural için sonu "/" olmayan ve ".html" olmayan varyantı da yazılır (yinelenenler tekilleştirilir). -#}
+{%- set yazildi = [] -%}
 {%- for r in yonlendirmeler %}
-{{ r.from }} {{ r.to }} {{ r.status }}
-{%- if r.from.endsWith('.html') %}
-{{ r.from.slice(0, -5) }} {{ r.to }} {{ r.status }}
-{%- endif %}
+{%- set adaylar = [r.from] -%}
+{%- if r.from.endsWith('.html') %}{% set adaylar = (adaylar.push(r.from.slice(0, -5)), adaylar) %}{% endif -%}
+{%- if r.from.endsWith('/') and r.from != '/' %}{% set adaylar = (adaylar.push(r.from.slice(0, -1)), adaylar) %}{% endif -%}
+{%- for a in adaylar %}{% if a not in yazildi %}
+{{ a }} {{ r.to }} {{ r.status }}
+{%- set yazildi = (yazildi.push(a), yazildi) -%}
+{%- endif %}{% endfor %}
 {%- endfor %}
