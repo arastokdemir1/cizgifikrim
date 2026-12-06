@@ -1,5 +1,5 @@
 {
-  "_not": "V6: /tr/hizmetler/ ve /tr/hakkimizda/ ayrı sayfa; eski ve EN yollar bunlara ya da /tr/urunler/<slug>/ sayfalarına yönlenir. Hedefler hash'li olabilir (#iletisim).",
+  "_not": "Vitrin sadeleşti (2026-12-06): yalnız CarLog, Vesira ve PolishReel sayfaları var; diğer 13 ürün sayfası (ParçaFiyat dahil) ve /tr/hizmetler/ 301 ile /tr/urunler/ ya da /tr/iletisim/ adresine yönlenir. Hedefler hash'li olabilir (#iletisim). yonlendirmeler.js, canlı bir sayfanın üstüne düşen kuralı süzer.",
   "redirects": [
     {
       "from": "/tr/projeler.html",
@@ -23,12 +23,12 @@
     },
     {
       "from": "/tr/projects/piyasa.html",
-      "to": "/tr/urunler/piyasapp/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
       "from": "/tr/projects/sano.html",
-      "to": "/tr/urunler/sano/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
@@ -38,12 +38,12 @@
     },
     {
       "from": "/tr/projects/focusgrid.html",
-      "to": "/tr/urunler/focusgrid/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
       "from": "/tr/projects/flowgraph.html",
-      "to": "/tr/urunler/flowgraph/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
@@ -58,22 +58,22 @@
     },
     {
       "from": "/tr/projects/better_motors.html",
-      "to": "/tr/urunler/better-motors/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
       "from": "/tr/projects/ersoy.html",
-      "to": "/tr/urunler/ersoy/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
       "from": "/tr/projects/gnomon.html",
-      "to": "/tr/urunler/gnomon/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
       "from": "/tr/projects/radar.html",
-      "to": "/tr/urunler/radar/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
@@ -98,12 +98,12 @@
     },
     {
       "from": "/tr/eticaret-paketi.html",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/hizmetler.html",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
@@ -158,12 +158,12 @@
     },
     {
       "from": "/hizmetler/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/hizmetler/web-sitesi-ve-e-ticaret/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
@@ -183,12 +183,12 @@
     },
     {
       "from": "/hizmetler/mobil-uygulama/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/hizmetler/yapay-zeka-ve-otomasyon/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
@@ -208,22 +208,22 @@
     },
     {
       "from": "/tr/cozumler/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/cozumler/yapay-zeka-otomasyon/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/cozumler/mobil-uygulama/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/cozumler/web-yazilimi/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
@@ -263,22 +263,22 @@
     },
     {
       "from": "/en/solutions/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/en/solutions/ai-automation/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/en/solutions/mobile-apps/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
       "from": "/en/solutions/web-development/",
-      "to": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     },
     {
@@ -333,12 +333,82 @@
     },
     {
       "from": "/tr/urunler/baupilotaj/",
-      "to": "/tr/urunler/pilotaj-sinav-simulatoru/",
+      "to": "/tr/urunler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/sanayi/",
-      "to": "/tr/urunler/parcafiyat/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/piyasapp/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/focusgrid/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/flowgraph/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/sano/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/pilotaj-sinav-simulatoru/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/zihin-ustasi/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/parcafiyat/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/ersoy/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/alp/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/gnomon/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/better-motors/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/emre/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/radar/",
+      "to": "/tr/urunler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/hizmetler/",
+      "to": "/tr/iletisim/",
       "status": 301
     }
   ]
