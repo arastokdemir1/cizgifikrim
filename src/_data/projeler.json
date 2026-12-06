@@ -280,7 +280,7 @@
   },
   "katalog_ikon": {
    "tur": "app",
-   "dosya": "/assets/v1/img/proje/vesira/ikon.png"
+   "dosya": "/assets/v1/img/proje/vesira/ikon-96.png"
   },
   "cikis": {
    "tarih": "2026-10-20",
@@ -385,7 +385,7 @@
   ],
   "katalog_ikon": {
    "tur": "logo",
-   "dosya": "/assets/v1/img/proje/polishreel/ikon.png",
+   "dosya": "/assets/v1/img/proje/polishreel/ikon-96.png",
    "zemin": "#14213e"
   },
   "sablon": "v2",
@@ -696,7 +696,7 @@
   ],
   "katalog_ikon": {
    "tur": "app",
-   "dosya": "/assets/v1/img/proje/carlog/ikon.png"
+   "dosya": "/assets/v1/img/proje/carlog/ikon-96.png"
   },
   "cikis": {
    "tarih": "2026-07-01",

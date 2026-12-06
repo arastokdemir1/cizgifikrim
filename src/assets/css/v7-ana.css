@@ -20,3 +20,10 @@
   .ur5 .ur5-ikili .ur5-tel{width:min(15rem,100%)}
   .ur5 .ur5-sahne--cl .ur5-not::before{content:"Kaydırarak üç ekranı görün · ";color:var(--muted)}
 }
+
+/* yatay telefon (≤55.99rem genişlik, ≤32rem yükseklik): hero metin solda, görsel sağda; ilk ekranda görsel görünür */
+@media (max-width:55.99rem) and (orientation:landscape) and (max-height:32rem){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-6);align-items:center;padding-top:clamp(4.5rem,18vh,5.5rem);padding-bottom:var(--sp-8)}
+  .hero h1{font-size:clamp(1.5rem,1rem + 2.4vw,2rem)}
+  .hero .lead{font-size:1rem}
+}
