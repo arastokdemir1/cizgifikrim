@@ -1,5 +1,5 @@
 // /tr/urunler/ katalog verisi (Frontend-2): tüm projeler tek düzende, tek liste. Kaynak: src/_data/projeler.json.
-const SLUG_SIRA = ['carlog', 'vesira', 'polishreel'];
+const SLUG_SIRA = ['vesira', 'polishreel', 'carlog'];
 const liste = (d) => (Array.isArray(d) ? d : []).filter((x) => x && x.slug && x.ad);
 // Kart görselinin nasıl gösterileceği: App Store mağaza görseli çerçevesiz (tanitim), gerçek uygulama ekranı telefon çerçevesinde, diğeri fotoğraf, yoksa levha.
 function kartTur(p, boyut) {
@@ -17,7 +17,7 @@ function kartTur(p, boyut) {
 export default {
   eleventyComputed: {
     katalog: (d) => {
-      // Vitrin sadeleşti (2026-12-06): tek liste, sabit sıra (CarLog, Vesira, PolishReel), durum satırda gösterilir; durum grupları yok.
+      // Vitrin sadeleşti (2026-12-06): tek liste, sabit sıra (Vesira, PolishReel, CarLog), durum satırda gösterilir; durum grupları yok.
       const l = liste(d.projeler).map((p) => ({ ...p, kartTur: kartTur(p, d.gorselBoyut) }));
       const sirada = (p) => { const i = SLUG_SIRA.indexOf(p.slug); return i < 0 ? SLUG_SIRA.length : i; };
       return { gruplar: [{ ad: '', projeler: [...l].sort((a, b) => sirada(a) - sirada(b)), durumGoster: true }] };

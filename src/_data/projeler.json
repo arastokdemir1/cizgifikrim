@@ -1,214 +1,5 @@
 [
  {
-  "slug": "carlog",
-  "ad": "CarLog",
-  "ne": "Yolculuğu kendiliğinden algılayıp yakıt, gişe ve köprü masrafını hesaplayan iOS uygulaması.",
-  "platform": "iOS · sürüm 5.3.1",
-  "durum": "App Store'da",
-  "yil": "2026",
-  "one_cikan": true,
-  "baglanti": {
-   "etiket": "App Store",
-   "url": "https://apps.apple.com/tr/app/id6779625494"
-  },
-  "ikon": "/assets/v1/img/proje/carlog/ikon.webp",
-  "kart_gorsel": "/assets/v1/img/proje/carlog/kart.webp",
-  "bolumler": [
-   {
-    "baslik": "Bir bakışta toplam gider.",
-    "metin": "Tüm araçların masrafı, gün, hafta ya da ay olarak tek ekranda.",
-    "gorsel": "/assets/v1/img/proje/carlog/ozet.webp",
-    "alt": "CarLog Özet ekranı: tüm araçlar, toplam gider, harcama seyri",
-    "tur": "telefon"
-   },
-   {
-    "baslik": "Yola çıkmadan maliyet.",
-    "metin": "Nereden nereye gideceğini seç; yakıt, gişe ve köprü masrafı birlikte hesaplanır.",
-    "gorsel": "/assets/v1/img/proje/carlog/hesapla.webp",
-    "alt": "CarLog Hesapla ekranı: başlangıç ve varış seçimi, tahmini toplam maliyet",
-    "tur": "telefon"
-   },
-   {
-    "baslik": "Yolculuklar kendiliğinden kaydedilir.",
-    "metin": "Uygulama yolculuğu algılar; listede aylara göre görürsün.",
-    "gorsel": "/assets/v1/img/proje/carlog/yolculuk.webp",
-    "alt": "CarLog Yolculuklar ekranı: aylara göre örnek yolculuk listesi",
-    "tur": "telefon"
-   },
-   {
-    "baslik": "Yolculuk özeti.",
-    "metin": "Rota, mesafe, hız ve tahmini maliyet (yakıt ve gişe) tek ekranda.",
-    "gorsel": "/assets/v1/img/proje/carlog/yolculuk-ozeti.webp",
-    "alt": "CarLog Yolculuk Özeti ekranı: harita üzerinde rota, mesafe, hız, araç ve rol, tahmini maliyet",
-    "tur": "telefon"
-   },
-   {
-    "baslik": "Canlı sürüş ekranı.",
-    "metin": "Yolculuk sürerken hız ve o ana kadarki maliyet.",
-    "gorsel": "/assets/v1/img/proje/carlog/canli.webp",
-    "alt": "CarLog canlı sürüş ekranı: harita üzerinde anlık rota ve hız",
-    "tur": "telefon"
-   },
-   {
-    "baslik": "Giderin nereye gittiği.",
-    "metin": "Yakıt, gişe ve diğer giderlerin dağılımı.",
-    "gorsel": "/assets/v1/img/proje/carlog/analiz.webp",
-    "alt": "CarLog Analiz ekranı: gider dağılımı ve grafik",
-    "tur": "telefon"
-   },
-   {
-    "baslik": "Birden fazla araç.",
-    "metin": "Çok araçlı aileler için garaj; her aracın kendi tüketim değerleri.",
-    "gorsel": "/assets/v1/img/proje/carlog/garaj.webp",
-    "alt": "CarLog Garaj ekranı: iki araç",
-    "tur": "telefon"
-   }
-  ],
-  "kaynaklar": [
-   "site-referans/urun-materyalleri/carlog/durum.md",
-   "https://apps.apple.com/tr/app/id6779625494",
-   "src/_data/modern.js (eski site verisi, herkese açık)",
-   "katalog ikonu: site-referans/urun-materyalleri/carlog/gorseller/ikon_1024.png (5.3.1 uygulama ikonu, CarLog | Genel)",
-   "site-referans/urun-materyalleri/carlog/simulator/ana-sayfa-aday-1.png (17 Kasım, 5.3.1 kodu, simülatör; Yolculuk Özeti)"
-  ],
-  "detay": [
-   {
-    "baslik": "Ne",
-    "metin": "Türkiye'deki sürücüler için yolculuğu kendiliğinden algılayıp yakıt, gişe ve köprü masrafını hesaplayan iOS uygulaması."
-   },
-   {
-    "baslik": "Sorun",
-    "metin": "Mesafe tek başına yolculuğun maliyetini anlatmaz. CarLog aracı ve rotayı birlikte değerlendirip masrafı görünür kılar."
-   },
-   {
-    "baslik": "Nasıl çalışır",
-    "metin": "Yola çıkmadan rotanın maliyeti hesaplanır, yolculuk kendiliğinden kaydedilir; sonrasında özet ve analiz ekranlarında görürsün."
-   },
-   {
-    "baslik": "Özellikler",
-    "liste": [
-     "Bluetooth ile sürücü/yolcu ayrımı: taksi, servis, dolmuş ya da başkasının arabası masrafa eklenmez",
-     "Araç tüketim değerleri her gün katalogla kontrol edilir",
-     "CarPlay navigasyonu",
-     "Kilit ekranı ve ana ekran widget'ı",
-     "Canlı sürüş ekranı"
-    ]
-   },
-   {
-    "baslik": "Platform ve teknoloji",
-    "metin": "iOS 17.0 ve üstü. Mağaza adı: CarLog - Yakıt ve Gişe Hesabı (Navigasyon). Pro abonelikle canlı yakıt haritası açılır."
-   },
-   {
-    "baslik": "Durum",
-    "metin": "Güncel sürüm 5.3.1 (8 Kasım 2026)."
-   }
-  ],
-  "sablon": "v2",
-  "renk": {
-   "vurgu": "#3b82f6",
-   "zemin": "#07112e",
-   "zemin_koyu": "#07112e",
-   "metin_vurgu": "#7fb0ff"
-  },
-  "anlati": [
-   {
-    "tur": "manset",
-    "baslik": "Yolculuğun maliyeti, görünür.",
-    "metin": "Yolculuğu kendiliğinden algılar; yakıt, gişe ve köprü masrafını hesaplar."
-   },
-   {
-    "tur": "telefonlar",
-    "dizilim": "ust_uste",
-    "gorseller": [
-     "/assets/v1/img/proje/carlog/analiz.webp",
-     "/assets/v1/img/proje/carlog/ozet.webp",
-     "/assets/v1/img/proje/carlog/garaj.webp"
-    ],
-    "altlar": [
-     "CarLog Analiz ekranı: gider dağılımı ve grafik",
-     "CarLog Özet ekranı: tüm araçlar, toplam gider, harcama seyri",
-     "CarLog Garaj ekranı: iki araç"
-    ]
-   },
-   {
-    "tur": "telefonlar",
-    "dizilim": "yan",
-    "baslik": "Yolculuk özeti.",
-    "metin": "Rota, mesafe, hız ve tahmini maliyet (yakıt ve gişe) tek ekranda; aracını ve rolünü seçersin.",
-    "gorseller": [
-     "/assets/v1/img/proje/carlog/yolculuk-ozeti.webp"
-    ],
-    "altlar": [
-     "CarLog Yolculuk Özeti ekranı: harita üzerinde rota, mesafe, hız, araç ve rol, tahmini maliyet"
-    ]
-   },
-   {
-    "tur": "telefonlar",
-    "dizilim": "yan",
-    "baslik": "Yola çıkmadan maliyet.",
-    "metin": "Nereden nereye gideceğini seç; yakıt, gişe ve köprü masrafı birlikte hesaplanır.",
-    "gorseller": [
-     "/assets/v1/img/proje/carlog/hesapla.webp"
-    ],
-    "altlar": [
-     "CarLog Hesapla ekranı: başlangıç ve varış seçimi, tahmini toplam maliyet"
-    ]
-   },
-   {
-    "tur": "manset",
-    "baslik": "Yolculuklar kendiliğinden kaydedilir.",
-    "metin": "Uygulama yolculuğu algılar; listede aylara göre görürsün. Yolculuk sürerken canlı sürüş ekranında hız ve yolculuğun o ana kadarki maliyeti."
-   },
-   {
-    "tur": "telefonlar",
-    "dizilim": "yan",
-    "gorseller": [
-     "/assets/v1/img/proje/carlog/yolculuk.webp",
-     "/assets/v1/img/proje/carlog/canli.webp"
-    ],
-    "altlar": [
-     "CarLog Yolculuklar ekranı: aylara göre örnek yolculuk listesi",
-     "CarLog canlı sürüş ekranı: harita üzerinde anlık rota ve hız"
-    ]
-   },
-   {
-    "tur": "ozellikler",
-    "baslik": "Yolcu olduğun yolculuk masrafa eklenmez.",
-    "maddeler": [
-     {
-      "isaret": "01",
-      "metin": "Bluetooth ile sürücü/yolcu ayrımı: taksi, servis, dolmuş ya da başkasının arabası masrafa eklenmez."
-     },
-     {
-      "isaret": "02",
-      "metin": "Araç tüketim değerleri her gün katalogla kontrol edilir."
-     },
-     {
-      "isaret": "03",
-      "metin": "Çok araçlı aileler için garaj; her aracın kendi tüketim değerleri."
-     },
-     {
-      "isaret": "04",
-      "metin": "CarPlay navigasyonu."
-     },
-     {
-      "isaret": "05",
-      "metin": "Kilit ekranı ve ana ekran widget'ı."
-     }
-    ]
-   }
-  ],
-  "katalog_ikon": {
-   "tur": "app",
-   "dosya": "/assets/v1/img/proje/carlog/ikon.png"
-  },
-  "cikis": {
-   "tarih": "2026-07-01",
-   "etiket": "App Store'da",
-   "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6779625494&country=tr, 20 Kasım 2026)"
-  }
- },
- {
   "slug": "vesira",
   "ad": "Vesira",
   "ne": "Kendi odanın tek fotoğrafından, aynı odanın yeniden tasarlanmış halini gösteren iç tasarım uygulaması; İngilizce öncelikli, ABD odaklı.",
@@ -501,14 +292,13 @@
   "slug": "polishreel",
   "ad": "PolishReel",
   "ne": "Takı ve aksesuar mağazaları için ürün fotoğrafından fotoğraf setleri ve kısa dikey videolar hazırlayan yönetilen içerik hizmeti.",
-  "platform": "Yönetilen hizmet · tanıtım sitesi yayında",
-  "durum": "Geliştiriliyor",
+  "platform": "Yönetilen hizmet",
+  "durum": "Yayında",
   "one_cikan": true,
   "baglanti": {
    "etiket": "polishreel.com",
    "url": "https://polishreel.com"
   },
-  "cip": "Örnek çıktı",
   "kart_gorsel": "/assets/v1/img/proje/polishreel/kart.webp",
   "bolumler": [
    {
@@ -590,7 +380,7 @@
    },
    {
     "baslik": "Durum",
-    "metin": "Satış öncesi aşamada; tanıtım sitesi yayında."
+    "metin": "Tanıtım sitesi yayında, İngilizce."
    }
   ],
   "katalog_ikon": {
@@ -627,7 +417,7 @@
    {
     "tur": "manset",
     "baslik": "Tek ürün, dört sahne.",
-    "metin": "Mağazanın elindeki ürün fotoğrafından stüdyo, yaşam, takılı ve yakın çekim görselleri hazırlanır."
+    "metin": "Mağazanın elindeki ürün fotoğrafından stüdyo, yaşam, takılı ve yakın çekim görselleri hazırlanır. Ekibin kendi test bilekliğinden hazırlanmış örnek çıktılardır."
    },
    {
     "tur": "gorsel",
@@ -704,5 +494,214 @@
     "dis": true
    }
   ]
+ },
+ {
+  "slug": "carlog",
+  "ad": "CarLog",
+  "ne": "Yolculuğu kendiliğinden algılayıp yakıt, gişe ve köprü masrafını hesaplayan iOS uygulaması.",
+  "platform": "iOS · sürüm 5.3.1",
+  "durum": "App Store'da",
+  "yil": "2026",
+  "one_cikan": true,
+  "baglanti": {
+   "etiket": "App Store",
+   "url": "https://apps.apple.com/tr/app/id6779625494"
+  },
+  "ikon": "/assets/v1/img/proje/carlog/ikon.webp",
+  "kart_gorsel": "/assets/v1/img/proje/carlog/kart.webp",
+  "bolumler": [
+   {
+    "baslik": "Bir bakışta toplam gider.",
+    "metin": "Tüm araçların masrafı, gün, hafta ya da ay olarak tek ekranda.",
+    "gorsel": "/assets/v1/img/proje/carlog/ozet.webp",
+    "alt": "CarLog Özet ekranı: tüm araçlar, toplam gider, harcama seyri",
+    "tur": "telefon"
+   },
+   {
+    "baslik": "Yola çıkmadan maliyet.",
+    "metin": "Nereden nereye gideceğini seç; yakıt, gişe ve köprü masrafı birlikte hesaplanır.",
+    "gorsel": "/assets/v1/img/proje/carlog/hesapla.webp",
+    "alt": "CarLog Hesapla ekranı: başlangıç ve varış seçimi, tahmini toplam maliyet",
+    "tur": "telefon"
+   },
+   {
+    "baslik": "Yolculuklar kendiliğinden kaydedilir.",
+    "metin": "Uygulama yolculuğu algılar; listede aylara göre görürsün.",
+    "gorsel": "/assets/v1/img/proje/carlog/yolculuk.webp",
+    "alt": "CarLog Yolculuklar ekranı: aylara göre örnek yolculuk listesi",
+    "tur": "telefon"
+   },
+   {
+    "baslik": "Yolculuk özeti.",
+    "metin": "Rota, mesafe, hız ve tahmini maliyet (yakıt ve gişe) tek ekranda.",
+    "gorsel": "/assets/v1/img/proje/carlog/yolculuk-ozeti.webp",
+    "alt": "CarLog Yolculuk Özeti ekranı: harita üzerinde rota, mesafe, hız, araç ve rol, tahmini maliyet",
+    "tur": "telefon"
+   },
+   {
+    "baslik": "Canlı sürüş ekranı.",
+    "metin": "Yolculuk sürerken hız ve o ana kadarki maliyet.",
+    "gorsel": "/assets/v1/img/proje/carlog/canli.webp",
+    "alt": "CarLog canlı sürüş ekranı: harita üzerinde anlık rota ve hız",
+    "tur": "telefon"
+   },
+   {
+    "baslik": "Giderin nereye gittiği.",
+    "metin": "Yakıt, gişe ve diğer giderlerin dağılımı.",
+    "gorsel": "/assets/v1/img/proje/carlog/analiz.webp",
+    "alt": "CarLog Analiz ekranı: gider dağılımı ve grafik",
+    "tur": "telefon"
+   },
+   {
+    "baslik": "Birden fazla araç.",
+    "metin": "Çok araçlı aileler için garaj; her aracın kendi tüketim değerleri.",
+    "gorsel": "/assets/v1/img/proje/carlog/garaj.webp",
+    "alt": "CarLog Garaj ekranı: iki araç",
+    "tur": "telefon"
+   }
+  ],
+  "kaynaklar": [
+   "site-referans/urun-materyalleri/carlog/durum.md",
+   "https://apps.apple.com/tr/app/id6779625494",
+   "src/_data/modern.js (eski site verisi, herkese açık)",
+   "katalog ikonu: site-referans/urun-materyalleri/carlog/gorseller/ikon_1024.png (5.3.1 uygulama ikonu, CarLog | Genel)",
+   "site-referans/urun-materyalleri/carlog/simulator/ana-sayfa-aday-1.png (17 Kasım, 5.3.1 kodu, simülatör; Yolculuk Özeti)"
+  ],
+  "detay": [
+   {
+    "baslik": "Ne",
+    "metin": "Türkiye'deki sürücüler için yolculuğu kendiliğinden algılayıp yakıt, gişe ve köprü masrafını hesaplayan iOS uygulaması."
+   },
+   {
+    "baslik": "Sorun",
+    "metin": "Mesafe tek başına yolculuğun maliyetini anlatmaz. CarLog aracı ve rotayı birlikte değerlendirip masrafı görünür kılar."
+   },
+   {
+    "baslik": "Nasıl çalışır",
+    "metin": "Yola çıkmadan rotanın maliyeti hesaplanır, yolculuk kendiliğinden kaydedilir; sonrasında özet ve analiz ekranlarında görürsün."
+   },
+   {
+    "baslik": "Özellikler",
+    "liste": [
+     "Bluetooth ile sürücü/yolcu ayrımı: taksi, servis, dolmuş ya da başkasının arabası masrafa eklenmez",
+     "Araç tüketim değerleri her gün katalogla kontrol edilir",
+     "CarPlay navigasyonu",
+     "Kilit ekranı ve ana ekran widget'ı",
+     "Canlı sürüş ekranı"
+    ]
+   },
+   {
+    "baslik": "Platform ve teknoloji",
+    "metin": "iOS 17.0 ve üstü. Mağaza adı: CarLog - Yakıt ve Gişe Hesabı (Navigasyon). Pro abonelikle canlı yakıt haritası açılır."
+   },
+   {
+    "baslik": "Durum",
+    "metin": "Güncel sürüm 5.3.1 (8 Kasım 2026)."
+   }
+  ],
+  "sablon": "v2",
+  "renk": {
+   "vurgu": "#3b82f6",
+   "zemin": "#07112e",
+   "zemin_koyu": "#07112e",
+   "metin_vurgu": "#7fb0ff"
+  },
+  "anlati": [
+   {
+    "tur": "manset",
+    "baslik": "Yolculuğun maliyeti, görünür.",
+    "metin": "Yolculuğu kendiliğinden algılar; yakıt, gişe ve köprü masrafını hesaplar."
+   },
+   {
+    "tur": "telefonlar",
+    "dizilim": "ust_uste",
+    "gorseller": [
+     "/assets/v1/img/proje/carlog/analiz.webp",
+     "/assets/v1/img/proje/carlog/ozet.webp",
+     "/assets/v1/img/proje/carlog/garaj.webp"
+    ],
+    "altlar": [
+     "CarLog Analiz ekranı: gider dağılımı ve grafik",
+     "CarLog Özet ekranı: tüm araçlar, toplam gider, harcama seyri",
+     "CarLog Garaj ekranı: iki araç"
+    ]
+   },
+   {
+    "tur": "telefonlar",
+    "dizilim": "yan",
+    "baslik": "Yolculuk özeti.",
+    "metin": "Rota, mesafe, hız ve tahmini maliyet (yakıt ve gişe) tek ekranda; aracını ve rolünü seçersin.",
+    "gorseller": [
+     "/assets/v1/img/proje/carlog/yolculuk-ozeti.webp"
+    ],
+    "altlar": [
+     "CarLog Yolculuk Özeti ekranı: harita üzerinde rota, mesafe, hız, araç ve rol, tahmini maliyet"
+    ]
+   },
+   {
+    "tur": "telefonlar",
+    "dizilim": "yan",
+    "baslik": "Yola çıkmadan maliyet.",
+    "metin": "Nereden nereye gideceğini seç; yakıt, gişe ve köprü masrafı birlikte hesaplanır.",
+    "gorseller": [
+     "/assets/v1/img/proje/carlog/hesapla.webp"
+    ],
+    "altlar": [
+     "CarLog Hesapla ekranı: başlangıç ve varış seçimi, tahmini toplam maliyet"
+    ]
+   },
+   {
+    "tur": "manset",
+    "baslik": "Yolculuklar kendiliğinden kaydedilir.",
+    "metin": "Uygulama yolculuğu algılar; listede aylara göre görürsün. Yolculuk sürerken canlı sürüş ekranında hız ve yolculuğun o ana kadarki maliyeti."
+   },
+   {
+    "tur": "telefonlar",
+    "dizilim": "yan",
+    "gorseller": [
+     "/assets/v1/img/proje/carlog/yolculuk.webp",
+     "/assets/v1/img/proje/carlog/canli.webp"
+    ],
+    "altlar": [
+     "CarLog Yolculuklar ekranı: aylara göre örnek yolculuk listesi",
+     "CarLog canlı sürüş ekranı: harita üzerinde anlık rota ve hız"
+    ]
+   },
+   {
+    "tur": "ozellikler",
+    "baslik": "Yolcu olduğun yolculuk masrafa eklenmez.",
+    "maddeler": [
+     {
+      "isaret": "01",
+      "metin": "Bluetooth ile sürücü/yolcu ayrımı: taksi, servis, dolmuş ya da başkasının arabası masrafa eklenmez."
+     },
+     {
+      "isaret": "02",
+      "metin": "Araç tüketim değerleri her gün katalogla kontrol edilir."
+     },
+     {
+      "isaret": "03",
+      "metin": "Çok araçlı aileler için garaj; her aracın kendi tüketim değerleri."
+     },
+     {
+      "isaret": "04",
+      "metin": "CarPlay navigasyonu."
+     },
+     {
+      "isaret": "05",
+      "metin": "Kilit ekranı ve ana ekran widget'ı."
+     }
+    ]
+   }
+  ],
+  "katalog_ikon": {
+   "tur": "app",
+   "dosya": "/assets/v1/img/proje/carlog/ikon.png"
+  },
+  "cikis": {
+   "tarih": "2026-07-01",
+   "etiket": "App Store'da",
+   "kaynak": "iTunes lookup releaseDate (https://itunes.apple.com/lookup?id=6779625494&country=tr, 20 Kasım 2026)"
+  }
  }
 ]
