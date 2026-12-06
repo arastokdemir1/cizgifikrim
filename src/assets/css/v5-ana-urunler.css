@@ -48,3 +48,5 @@
 .ur5 .ur5-urun:first-child:where([data-sayfa="ana"],[data-sayfa="ana"] *){padding-top:calc(var(--ur-y) - 1rem)}
 .v6-serit:where([data-sayfa="ana"],[data-sayfa="ana"] *){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-5) var(--sp-8);padding:var(--sp-8) clamp(1.25rem,.5rem + 3vw,2.5rem);border-radius:var(--r-panel);background:var(--surface)}
 .v6-serit p:where([data-sayfa="ana"],[data-sayfa="ana"] *){margin:0;max-width:32rem;font-size:var(--fs-lg)}
+
+@media (max-width:40rem){.ur5 .ur5-dl dd:where([data-sayfa="ana"],[data-sayfa="ana"] *){font-size:1rem}.ur5 .ur5-not:where([data-sayfa="ana"],[data-sayfa="ana"] *){font-size:1rem}}

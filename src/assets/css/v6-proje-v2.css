@@ -125,7 +125,7 @@
 
 /* ---- dar ekran: telefonlar ≥240px; yan yana olanlar yatay kaydırılır (sayfa yatay kaymaz) ---- */
 @media (max-width:55.99rem){
-  .v2{--tel-w:max(16.5rem,70vw);--yan-olcek:.98} /* ekran (çerçeve içi) ≥240px */
+  .v2{--tel-w:max(13.5rem,56vw);--yan-olcek:.98} /* Frontend-2 2026-12-07: tek telefon 70vw yerine 56vw (CarLog sayfası kısalır); ekran (çerçeve içi) ≥200px */
   .v2-geri{justify-self:start}
   .v2-tels--yan:not(.v2-tels--1){justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--sp-6));padding:0 var(--sp-6) var(--sp-4);scroll-padding-inline:var(--sp-6)}
   .v2-tels--yan:not(.v2-tels--1)::-webkit-scrollbar{display:none}
@@ -134,6 +134,10 @@
   .v2-tels--ust_uste.v2-tels--3 .v2-tel:nth-child(1){margin-right:calc(var(--tel-w) * -.62)}
   .v2-tels--ust_uste.v2-tels--3 .v2-tel:nth-child(3){margin-left:calc(var(--tel-w) * -.62)}
   .v2-hero__gorsel .v2-tels--yan{max-height:none}
+  /* hero'da üst üste 3'lü küme mobilde okunmaz: yalnız orta telefon */
+  .v2-hero .v2-tels--ust_uste.v2-tels--3 .v2-tel:nth-child(1),.v2-hero .v2-tels--ust_uste.v2-tels--3 .v2-tel:nth-child(3){display:none}
+  .v2-hero .v2-tels--ust_uste.v2-tels--3 .v2-tel:nth-child(2){margin:0}
+  .v2-figur figcaption{font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce){.v2-tels{scroll-behavior:auto}}
 
