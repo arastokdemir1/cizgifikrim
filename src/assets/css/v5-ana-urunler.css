@@ -50,3 +50,6 @@
 .v6-serit p:where([data-sayfa="ana"],[data-sayfa="ana"] *){margin:0;max-width:32rem;font-size:var(--fs-lg)}
 
 @media (max-width:64rem){.ur5 .ur5-dl dd:where([data-sayfa="ana"],[data-sayfa="ana"] *){font-size:1rem}.ur5 .ur5-not:where([data-sayfa="ana"],[data-sayfa="ana"] *){font-size:1rem}}
+
+/* mobil: künye satırları sıkı (Frontend-2, 2026-12-07); metin ve 16px gövde aynı */
+@media (max-width:30rem){.ur5 .ur5-dl>div:where([data-sayfa="ana"],[data-sayfa="ana"] *){padding-block:var(--sp-3);gap:0}.ur5 .ur5-dl dt:where([data-sayfa="ana"],[data-sayfa="ana"] *){padding-top:0;line-height:1.3}.ur5 .ur5-dl dd:where([data-sayfa="ana"],[data-sayfa="ana"] *){line-height:1.45}}
