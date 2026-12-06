@@ -1,6 +1,6 @@
 /* V7 "Dynamic Island" üst menü davranışı (Frontend-1).
    (1) Kaydırınca kompakt ada: ~48/80px eşiği + yön algısı + histerezis (eşikte titreme yok).
-   (2) Ürünler (masaüstü): üzerine gelince / odakla / tıklayınca ada aşağı genişler; mobilde Menü düğmesi tüm menüyü açar.
+   (2) Ürünler (masaüstü): üzerine gelince / odakla / tıklayınca ada aşağı genişler (panel açıkken tıklama /tr/urunler/'e gider); mobilde Menü düğmesi tüm menüyü açar.
    (3) Erişilebilirlik: aria-expanded, Esc, dışarı tıklama, mobil menüde odak tuzağı, kapalıyken panel inert. reduced-motion CSS'te. */
 (function(){
   var nav=document.querySelector('[data-ada]'); if(!nav) return;
@@ -34,6 +34,7 @@
   function panele(){ayarla('urunler',true)}
   urun.addEventListener('click',function(e){
     if(!masaustu()) return;
+    if(acik==='urunler'&&e.detail>0) return; /* panel zaten açıkken (fare üstünde ya da ilk dokunuş) tıklama bağlantıyı izler: /tr/urunler/'e gider; klavye (detail 0) aşağıdaki akışta */
     e.preventDefault();
     if(acik==='urunler'){ if(odakAcildi){odakAcildi=false;panele()} else kapat() }
     else {odakAcildi=false;ayarla('urunler',e.detail===0)}
