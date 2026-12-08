@@ -1,0 +1,166 @@
+/* Erken kayıt formu + canlı kontenjan + aydınlatma metni penceresi.
+   Ayar build.py tarafından kaynak/ayar.json'dan gömülür. Anahtar "publishable": tarayıcıya açık tasarım; yalnız iki RPC'ye yetkili. */
+(function(){
+  var CFG={"url": "https://iekdktdhhryqewvcrnmr.supabase.co", "key": "sb_publishable_EzSoWFjrbPiwoBsK2h33vg_hzRGDy6a", "rpcKontenjan": "radar_kontenjan", "rpcKayit": "radar_kayit"};
+  var $=function(id){return document.getElementById(id);};
+  var form=$('kayit-formu'), success=$('basari'), alertBox=$('form-alert'), submitBtn=$('gonder'), nameInput=$('ad');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KONTENJAN=30, quotaFull=false, busy=false;
+
+  function rpc(name, body, timeoutMs){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var t=ctrl?setTimeout(function(){ctrl.abort();},timeoutMs||15000):null;
+    return fetch(CFG.url+'/rest/v1/rpc/'+name,{
+      method:'POST',
+      headers:{'apikey':CFG.key,'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(body||{}),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(res){
+      if(t) clearTimeout(t);
+      return res.json().catch(function(){return null;}).then(function(data){
+        if(!res.ok){ var e=new Error((data&&data.message)||('http_'+res.status)); e.code=(data&&data.message)||''; throw e; }
+        return data;
+      });
+    });
+  }
+
+  /* ── Kontenjan çubukları ── */
+  var bars=[].slice.call(document.querySelectorAll('[data-kota]'));
+  var erkenCopyDefault=[].map.call(document.querySelectorAll('[data-erken-copy]'),function(el){return el.innerHTML;});
+  function setQuota(dolu, kalan, kontenjan){
+    kontenjan=kontenjan||KONTENJAN; KONTENJAN=kontenjan;
+    dolu=Math.max(0,Math.min(kontenjan,dolu|0)); kalan=Math.max(0,kalan|0);
+    var full=kalan===0, ratio=dolu/kontenjan;
+    bars.forEach(function(b){
+      b.querySelector('[data-kota-text]').innerHTML=full
+        ? '<b>Kontenjan doldu</b> · erken kayıt fiyatı sona erdi'
+        : 'Erken kayıt kontenjanı: <b>'+dolu+' / '+kontenjan+'</b> doldu · <b>'+kalan+'</b> yer kaldı';
+      var tr=b.querySelector('.kota-track');
+      tr.setAttribute('aria-valuemax',String(kontenjan)); tr.setAttribute('aria-valuenow',String(dolu));
+      tr.setAttribute('aria-valuetext',full?'Kontenjan doldu':dolu+' / '+kontenjan+' doldu, '+kalan+' yer kaldı');
+      b.style.setProperty('--oran',String(ratio));
+      b.hidden=false;
+      b.classList.toggle('is-full',full);
+    });
+    applyFull(full);
+    observeBars();
+  }
+  function applyFull(full){
+    if(full===quotaFull) return; quotaFull=full;
+    [].forEach.call(document.querySelectorAll('[data-erken-copy]'),function(el,i){
+      el.innerHTML=full?'<strong>Erken kayıt kontenjanı doldu; kayıtlar 750 TL/ay\'dan.</strong>':erkenCopyDefault[i];
+    });
+    [].forEach.call(document.querySelectorAll('[data-erken-cta]'),function(a){ a.textContent=full?'Kayıt ol · 750 TL/ay':'Erken kayıt · ilk 12 ay 490 TL'; });
+    var fy=document.querySelector('[data-fiyat]'), fn=document.querySelector('[data-fiyat-not]');
+    if(fy&&fn){ fy.textContent=full?'750 TL':'490 TL'; fn.textContent=full?'Erken kayıt kontenjanı doldu.':'İlk 30 kayda özel, ilk 12 ay. Sonra 750 TL / ay.'; }
+    var b=document.querySelector('[data-radio-b]'), sm=document.querySelector('[data-radio-s]');
+    if(b&&sm){ b.textContent=full?'Kayıt':'Erken kayıt'; sm.textContent=full?'750 TL/ay, ödeme açılışta':'İlk 30 kişiye ilk 12 ay 490 TL; ödeme açılışta'; }
+  }
+  /* Dolum animasyonu: çubuk görünür olunca bir kez. */
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-filled'); io.unobserve(e.target);} });
+  },{threshold:.4}):null;
+  function observeBars(){ bars.forEach(function(b){ if(io&&!reduce&&!b.classList.contains('is-filled')) io.observe(b); else b.classList.add('is-filled'); }); }
+  rpc(CFG.rpcKontenjan,{},8000).then(function(d){
+    if(d&&typeof d.dolu==='number'&&typeof d.kalan==='number') setQuota(d.dolu,d.kalan,d.kontenjan);
+  }).catch(function(){ /* fail-soft: çubuklar gizli kalır */ });
+
+  /* ── CTA: seçeneği işaretle, forma kaydır, ilk alana odaklan ── */
+  [].forEach.call(document.querySelectorAll('a[data-plan]'),function(a){
+    a.addEventListener('click',function(){
+      var r=form.querySelector('input[name="plan"][value="'+a.getAttribute('data-plan')+'"]');
+      if(r) r.checked=true;
+      setTimeout(function(){ if(!success.classList.contains('show')) nameInput.focus({preventScroll:true}); },450);
+    });
+  });
+
+  /* ── Doğrulama ── */
+  var emailRe=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+  var emailErr=$('eposta-err'), emailErrDefault=emailErr.textContent;
+  var checks=[
+    {el:$('ad'),err:'ad-err',ok:function(v){return v.trim().length>=2;}},
+    {el:$('sirket'),err:'sirket-err',ok:function(v){return v.trim().length>=2;}},
+    {el:$('eposta'),err:'eposta-err',ok:function(v){return emailRe.test(v.trim());}},
+    {el:$('onay'),err:'onay-err',ok:function(){return $('onay').checked;}}
+  ];
+  function setState(c,valid){ c.el.setAttribute('aria-invalid',valid?'false':'true'); $(c.err).classList.toggle('show',!valid); }
+  checks.forEach(function(c){
+    var ev=c.el.type==='checkbox'?'change':'input';
+    c.el.addEventListener(ev,function(){ if(c.el===checks[2].el) emailErr.textContent=emailErrDefault; if(c.el.getAttribute('aria-invalid')==='true') setState(c,c.ok(c.el.value)); });
+    if(c.el.type!=='checkbox') c.el.addEventListener('blur',function(){ if(c.el.value) setState(c,c.ok(c.el.value)); });
+  });
+  function showAlert(msg){ alertBox.textContent=msg; alertBox.classList.add('show'); }
+  function setBusy(on){
+    busy=on;
+    submitBtn.classList.toggle('is-busy',on);
+    if(on){ submitBtn.setAttribute('aria-disabled','true'); submitBtn.querySelector('.btn-label').textContent='Gönderiliyor…'; }
+    else { submitBtn.removeAttribute('aria-disabled'); submitBtn.querySelector('.btn-label').textContent='Kaydımı oluştur'; }
+  }
+  var ERR={
+    zaten_kayitli:'Bu e-posta zaten kayıtlı.',
+    kvkk_gerekli:'Devam etmek için aydınlatma metnini okuduğunuzu onaylayın.',
+    gecersiz:'Bilgileri kontrol edin.',
+    cok_istek:'Çok fazla istek, birkaç dakika sonra deneyin.',
+    is_epostasi_gerekli:'Ücretsiz örnek için iş e-postanızı kullanın (gmail, hotmail vb. kabul edilmiyor).',
+    ornek_var:'Şirketiniz için ücretsiz örnek daha önce istendi. Erken kayıt olabilirsiniz.'
+  };
+  function showSuccess(tur, sira, email){
+    var title='Teşekkürler!', text, label;
+    if(tur==='erken'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. İlk 12 ay ayda 490 TL. Sistem açılınca e-postayla haber vereceğiz.'; label='Erken kayıt · sıra '+sira; }
+    else if(tur==='erken'){ text='Kontenjan dolduğu için kaydınız 750 TL/ay\'dan alındı. Sistem açılınca e-postayla haber vereceğiz.'; label='Kayıt · 750 TL/ay'; }
+    else { text='Sistem açılınca 10 mağazalık ücretsiz örneğiniz e-postanıza gönderilecek.'; label='Ücretsiz örnek (10 mağaza)'; }
+    $('basari-baslik').textContent=title; $('basari-metin').textContent=text;
+    $('basari-plan').textContent=label; $('basari-eposta').textContent=email;
+    form.hidden=true; success.classList.add('show'); success.focus();
+  }
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(busy) return;
+    alertBox.classList.remove('show');
+    var firstBad=null, bad=0;
+    checks.forEach(function(c){ var v=c.ok(c.el.value); setState(c,v); if(!v){bad++; if(!firstBad) firstBad=c.el;} });
+    if(firstBad){ showAlert(bad===1?'Bir alanı düzeltmeniz gerekiyor.':bad+' alanı düzeltmeniz gerekiyor.'); firstBad.focus(); return; }
+    var tur=(form.querySelector('input[name="plan"]:checked')||{}).value||'erken';
+    var email=$('eposta').value.trim();
+    /* Bal küpü: bot doldurduysa istek atma, başarı göster. */
+    if($('web').value){ setBusy(true); setTimeout(function(){ setBusy(false); showSuccess('ornek',null,email); },600); return; }
+    var kaynak=null; try{ kaynak=(new URLSearchParams(location.search).get('kaynak')||'').trim().slice(0,60)||null; }catch(e){}
+    setBusy(true);
+    rpc(CFG.rpcKayit,{p_ad:$('ad').value.trim(),p_sirket:$('sirket').value.trim(),p_eposta:email,p_ilgi:$('ilgi').value.trim()||null,p_tur:tur,p_kvkk:true,p_ileti:$('ileti').checked,p_kaynak:kaynak})
+      .then(function(d){
+        setBusy(false);
+        if(d&&typeof d.kalan==='number') setQuota(KONTENJAN-d.kalan,d.kalan,KONTENJAN);
+        showSuccess((d&&d.tur)||tur,d&&d.sira,email);
+      })
+      .catch(function(err){
+        setBusy(false);
+        var code=err&&err.code;
+        if(code==='zaten_kayitli'||code==='is_epostasi_gerekli'){ emailErr.textContent=ERR[code]; setState(checks[2],false); showAlert(ERR[code]); $('eposta').focus(); return; }
+        if(code==='kvkk_gerekli'){ setState(checks[3],false); showAlert(ERR.kvkk_gerekli); return; }
+        if(ERR[code]){ showAlert(ERR[code]); return; }
+        showAlert('Kaydınız şu an alınamadı. Bağlantınızı kontrol edip tekrar deneyin; sorun sürerse hello@cizgifikrim.net adresine yazın.');
+      });
+  });
+
+  $('yeni-kayit').addEventListener('click',function(){
+    form.reset(); emailErr.textContent=emailErrDefault;
+    checks.forEach(function(c){ c.el.removeAttribute('aria-invalid'); $(c.err).classList.remove('show'); });
+    alertBox.classList.remove('show');
+    success.classList.remove('show'); form.hidden=false; nameInput.focus();
+  });
+
+  /* ── Aydınlatma metni penceresi ── */
+  var dlg=$('aydinlatma'), opener=null;
+  [].forEach.call(document.querySelectorAll('[data-kvkk]'),function(a){
+    a.addEventListener('click',function(e){
+      if(!dlg||!dlg.showModal) return; /* eski tarayıcı: bağlantı #aydinlatma'ya gider */
+      e.preventDefault(); opener=a; dlg.showModal(); dlg.querySelector('.kvkk-body').scrollTop=0;
+    });
+  });
+  if(dlg){
+    [].forEach.call(dlg.querySelectorAll('[data-kvkk-kapat]'),function(b){ b.addEventListener('click',function(){ dlg.close(); }); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+    dlg.addEventListener('close',function(){ if(opener) opener.focus(); });
+  }
+})();

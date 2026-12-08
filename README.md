@@ -22,6 +22,7 @@ Geliştirme sunucusu için `npm run serve` de kullanılabilir. Otomatik tema CSS
 - `src/_includes/modern/`, `src/_includes/layouts/modern.njk`: aktif sayfalar ve ortak bileşenler.
 - `src/assets/css/modern.css`: aktif tokenler, iki tema ve responsive düzen. Kalıcı tasarım kaydı `DESIGN.md` ve `.impeccable/design.json`.
 - `src/assets/js/modern.js`: menüler, dil geçişi, önce/sonra karşılaştırması ve açıkça işaretli önizleme başarı ekranı.
+- `src/magaza-radari/index.html` ve `src/assets/magaza-radari/`: Mağaza Radarı tanıtım sayfası (`/magaza-radari/`). ÜRETİLMİŞ dosyalardır; elle düzenlemeyin. Kaynak `../magaza_radari/kaynak/`, güncelleme: `python3 ../magaza_radari/kaynak/build.py --site=$PWD`. Sayfa menüde değildir, yalnız doğrudan bağlantı.
 - `src/_data/redirects.json`: eski bağlantılardan yeni sayfalara açık yönlendirme listesi. Joker kural yoktur.
 
 Önceki sunum şablonları geçiş kaydı olarak korunur, `.eleventy.js` içindeki açık listeyle derleme dışında bırakılır. Yeni siteyi değiştirmek için eski `base.njk`, `index.njk`, eski sayfa CSS'leri veya `projeler.json` yerine yukarıdaki modern dosyaları düzenleyin.

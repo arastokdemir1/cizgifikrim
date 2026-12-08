@@ -8,13 +8,17 @@ import { arg, dosyalar, Rapor } from './ortak.mjs';
 const site = arg('site', '_site');
 const r = new Rapor(`Form yok / yasal metin tutarlılığı (${site})`);
 let say = 0;
+// İstisna: /magaza-radari/ ayrı bir ürünün tanıtım sayfasıdır; kendi erken kayıt formu (Supabase radar_kayit RPC'si) ve kendi KVKK
+// aydınlatma penceresi vardır. Vitrinin "form yok" kuralı ve gizlilik/koşullar metni bu sayfayı kapsamaz. Yalnız <form> serbest;
+// vitrin form/dil betikleri (lead-form.js, language.js, data-lead) bu sayfada da yasak.
+const FORM_ISTISNA = new Set(['magaza-radari/index.html']);
 for (const f of dosyalar(site).filter((x) => x.endsWith('.html'))) {
   const g = path.relative(site, f).split(path.sep).join('/');
   if (KORUNAN_KLASORLER.some((k) => g.startsWith(k + '/'))) continue;
   const h = fs.readFileSync(f, 'utf8');
   if (/http-equiv="refresh"/.test(h)) continue;
   say++;
-  if (/<form[\s>]/.test(h)) r.hata(`${g}: <form> var (sitede form olmamalı)`);
+  if (/<form[\s>]/.test(h) && !FORM_ISTISNA.has(g)) r.hata(`${g}: <form> var (sitede form olmamalı)`);
   if (/lead-form\.js|language\.js|data-lead/.test(h)) r.hata(`${g}: form/dil betiği yükleniyor`);
 }
 for (const s of ['gizlilik', 'kosullar']) {
