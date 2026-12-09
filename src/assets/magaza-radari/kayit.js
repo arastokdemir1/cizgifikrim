@@ -1,7 +1,7 @@
 /* Erken kayıt formu + canlı kontenjan + aydınlatma metni penceresi.
    Ayar build.py tarafından kaynak/ayar.json'dan gömülür. Anahtar "publishable": tarayıcıya açık tasarım; yalnız iki RPC'ye yetkili. */
 (function(){
-  var CFG={"url": "https://iekdktdhhryqewvcrnmr.supabase.co", "key": "sb_publishable_EzSoWFjrbPiwoBsK2h33vg_hzRGDy6a", "rpcKontenjan": "radar_kontenjan", "rpcKayit": "radar_kayit"};
+  var CFG={"url": "https://iekdktdhhryqewvcrnmr.supabase.co", "key": "sb_publishable_EzSoWFjrbPiwoBsK2h33vg_hzRGDy6a", "rpcKontenjan": "radar_kontenjan", "rpcKayit": "radar_on_kayit"};
   var $=function(id){return document.getElementById(id);};
   var form=$('kayit-formu'), success=$('basari'), alertBox=$('form-alert'), submitBtn=$('gonder'), nameInput=$('ad');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,13 +48,14 @@
   function applyFull(full){
     if(full===quotaFull) return; quotaFull=full;
     [].forEach.call(document.querySelectorAll('[data-erken-copy]'),function(el,i){
-      el.innerHTML=full?'<strong>Erken kayıt kontenjanı doldu; kayıtlar 750 TL/ay\'dan.</strong>':erkenCopyDefault[i];
+      el.innerHTML=full?'<strong>Erken kayıt kontenjanı doldu; Radar 749 TL/ay\'dan.</strong>':erkenCopyDefault[i];
     });
-    [].forEach.call(document.querySelectorAll('[data-erken-cta]'),function(a){ a.textContent=full?'Kayıt ol · 750 TL/ay':'Erken kayıt · ilk 12 ay 490 TL'; });
+    [].forEach.call(document.querySelectorAll('[data-erken-cta]'),function(a){ a.textContent=full?'Kayıt ol · Radar 749 TL/ay':'Erken kayıt · Radar ilk 12 ay 399 TL'; });
     var fy=document.querySelector('[data-fiyat]'), fn=document.querySelector('[data-fiyat-not]');
-    if(fy&&fn){ fy.textContent=full?'750 TL':'490 TL'; fn.textContent=full?'Erken kayıt kontenjanı doldu.':'İlk 30 kayda özel, ilk 12 ay. Sonra 750 TL / ay.'; }
-    var b=document.querySelector('[data-radio-b]'), sm=document.querySelector('[data-radio-s]');
-    if(b&&sm){ b.textContent=full?'Kayıt':'Erken kayıt'; sm.textContent=full?'750 TL/ay, ödeme açılışta':'İlk 30 kişiye ilk 12 ay 490 TL; ödeme açılışta'; }
+    if(fy){ fy.textContent=full?'749 TL':'399 TL'; }
+    if(fn){ fn.hidden=full; }
+    var sm=document.querySelector('[data-radio-s]');
+    if(sm){ sm.textContent=full?'749 TL/ay · 2.000 mağaza indirme / ay':'399 TL/ay (ilk 30 kayıt, ilk 12 ay) · 2.000 mağaza indirme / ay'; }
   }
   /* Dolum animasyonu: çubuk görünür olunca bir kez. */
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
@@ -100,16 +101,17 @@
     zaten_kayitli:'Bu e-posta zaten kayıtlı.',
     kvkk_gerekli:'Devam etmek için aydınlatma metnini okuduğunuzu onaylayın.',
     gecersiz:'Bilgileri kontrol edin.',
-    cok_istek:'Çok fazla istek, birkaç dakika sonra deneyin.',
-    is_epostasi_gerekli:'Ücretsiz örnek için iş e-postanızı kullanın (gmail, hotmail vb. kabul edilmiyor).',
-    ornek_var:'Şirketiniz için ücretsiz örnek daha önce istendi. Erken kayıt olabilirsiniz.'
+    cok_istek:'Çok fazla istek, birkaç dakika sonra deneyin.'
   };
-  function showSuccess(tur, sira, email){
-    var title='Teşekkürler!', text, label;
-    if(tur==='erken'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. İlk 12 ay ayda 490 TL. Sistem açılınca e-postayla haber vereceğiz.'; label='Erken kayıt · sıra '+sira; }
-    else if(tur==='erken'){ text='Kontenjan dolduğu için kaydınız 750 TL/ay\'dan alındı. Sistem açılınca e-postayla haber vereceğiz.'; label='Kayıt · 750 TL/ay'; }
-    else { text='Sistem açılınca 10 mağazalık ücretsiz örneğiniz e-postanıza gönderilecek.'; label='Ücretsiz örnek (10 mağaza)'; }
-    $('basari-baslik').textContent=title; $('basari-metin').textContent=text;
+  var PAKET={baslangic:{ad:'Başlangıç',fiyat:249},radar:{ad:'Radar',fiyat:749},ajans:{ad:'Ajans',fiyat:1499}};
+  var tl=new Intl.NumberFormat('tr-TR');
+  function showSuccess(paket, sira, fiyat, email){
+    var p=PAKET[paket]||PAKET.radar, text, label;
+    if(paket==='hp'){ text='Kaydınız alındı. Sistem açılınca e-postayla haber vereceğiz.'; label='Kayıt'; }
+    else if(paket==='radar'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. Radar ilk 12 ay ayda 399 TL. Sistem açılınca e-postayla haber vereceğiz.'; label='Radar · erken kayıt sırası '+sira; }
+    else if(paket==='radar'){ text='Kontenjan dolduğu için kaydınız Radar 749 TL/ay\'dan alındı. Sistem açılınca haber vereceğiz.'; label='Radar · 749 TL/ay'; }
+    else { var f=tl.format(typeof fiyat==='number'?fiyat:p.fiyat); text=p.ad+' paketi için kaydınız alındı ('+f+' TL/ay). Sistem açılınca e-postayla haber vereceğiz.'; label=p.ad+' · '+f+' TL/ay'; }
+    $('basari-baslik').textContent='Teşekkürler!'; $('basari-metin').textContent=text;
     $('basari-plan').textContent=label; $('basari-eposta').textContent=email;
     form.hidden=true; success.classList.add('show'); success.focus();
   }
@@ -121,22 +123,22 @@
     var firstBad=null, bad=0;
     checks.forEach(function(c){ var v=c.ok(c.el.value); setState(c,v); if(!v){bad++; if(!firstBad) firstBad=c.el;} });
     if(firstBad){ showAlert(bad===1?'Bir alanı düzeltmeniz gerekiyor.':bad+' alanı düzeltmeniz gerekiyor.'); firstBad.focus(); return; }
-    var tur=(form.querySelector('input[name="plan"]:checked')||{}).value||'erken';
+    var paket=(form.querySelector('input[name="plan"]:checked')||{}).value||'radar';
     var email=$('eposta').value.trim();
     /* Bal küpü: bot doldurduysa istek atma, başarı göster. */
-    if($('web').value){ setBusy(true); setTimeout(function(){ setBusy(false); showSuccess('ornek',null,email); },600); return; }
+    if($('web').value){ setBusy(true); setTimeout(function(){ setBusy(false); showSuccess('hp',null,null,email); },600); return; }
     var kaynak=null; try{ kaynak=(new URLSearchParams(location.search).get('kaynak')||'').trim().slice(0,60)||null; }catch(e){}
     setBusy(true);
-    rpc(CFG.rpcKayit,{p_ad:$('ad').value.trim(),p_sirket:$('sirket').value.trim(),p_eposta:email,p_ilgi:$('ilgi').value.trim()||null,p_tur:tur,p_kvkk:true,p_ileti:$('ileti').checked,p_kaynak:kaynak})
+    rpc(CFG.rpcKayit,{p_ad:$('ad').value.trim(),p_sirket:$('sirket').value.trim(),p_eposta:email,p_ilgi:$('ilgi').value.trim()||null,p_paket:paket,p_kvkk:true,p_ileti:$('ileti').checked,p_kaynak:kaynak})
       .then(function(d){
         setBusy(false);
         if(d&&typeof d.kalan==='number') setQuota(KONTENJAN-d.kalan,d.kalan,KONTENJAN);
-        showSuccess((d&&d.tur)||tur,d&&d.sira,email);
+        showSuccess((d&&d.paket)||paket,d&&d.sira,d&&d.aylik_fiyat,email);
       })
       .catch(function(err){
         setBusy(false);
         var code=err&&err.code;
-        if(code==='zaten_kayitli'||code==='is_epostasi_gerekli'){ emailErr.textContent=ERR[code]; setState(checks[2],false); showAlert(ERR[code]); $('eposta').focus(); return; }
+        if(code==='zaten_kayitli'){ emailErr.textContent=ERR[code]; setState(checks[2],false); showAlert(ERR[code]); $('eposta').focus(); return; }
         if(code==='kvkk_gerekli'){ setState(checks[3],false); showAlert(ERR.kvkk_gerekli); return; }
         if(ERR[code]){ showAlert(ERR[code]); return; }
         showAlert('Kaydınız şu an alınamadı. Bağlantınızı kontrol edip tekrar deneyin; sorun sürerse hello@cizgifikrim.net adresine yazın.');

@@ -231,7 +231,7 @@ th[aria-sort="descending"] .th-sort svg{transform:rotate(180deg)}
 .step p{color:var(--muted);margin-top:8px;font-size:16.5px}
 
 /* ── Fiyat ── */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);padding:var(--card-pad)}
 .plan.is-featured{border:2px solid var(--ink);padding:calc(var(--card-pad) - 1px)}
 .plan-cta{margin-top:auto;align-self:flex-start}
@@ -337,6 +337,7 @@ fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
 /* ── Duyarlı ── */
 @media (max-width:1000px){
   .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans{grid-template-columns:1fr;gap:32px;max-width:560px}
   .mock-body{grid-template-columns:220px minmax(0,1fr)}
   .table .col-phone{display:none}
 }
