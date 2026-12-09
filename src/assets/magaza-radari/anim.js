@@ -28,21 +28,30 @@
   /* Görünme bitince gecikmeyi kaldır (hover vb. geçişler gecikmesin). */
   document.addEventListener('transitionend',function(e){ if(e.target.hasAttribute&&e.target.hasAttribute('data-reveal')&&e.propertyName==='opacity') e.target.style.removeProperty('--d'); });
 
-  /* SSS: yumuşak yükseklik. */
+  /* SSS: yumuşak yükseklik. Kutunun kendisi canlandırılır (dolgu sıçraması yok); her zaman o anki yükseklikten başlar, yarıda tersine çevrilebilir. */
   [].forEach.call(document.querySelectorAll('.faq details'),function(d){
-    var sum=d.querySelector('summary'), body=d.querySelector('p'), anim=null;
+    var sum=d.querySelector('summary'), body=d.querySelector('p'), anim=null, fade=null, kapaniyor=false;
+    function bitir(){ if(anim){anim.cancel();anim=null;} if(fade){fade.cancel();fade=null;} }
     sum.addEventListener('click',function(e){
-      if(reduce||!body.animate) return;
+      if(reduce||!d.animate) return;
       e.preventDefault();
-      if(anim) anim.cancel();
-      if(!d.open){
-        d.open=true;
-        var h=body.offsetHeight;
-        anim=body.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
+      var simdi=d.offsetHeight;                      /* canlandırma sürerken de ekrandaki gerçek yükseklik */
+      var kenar=d.offsetHeight-d.clientHeight;
+      bitir();
+      d.style.overflow='hidden';
+      if(d.open&&!kapaniyor){
+        kapaniyor=true; d.classList.add('kapaniyor');
+        var hedef=sum.offsetHeight+kenar;
+        anim=d.animate({height:[simdi+'px',hedef+'px']},{duration:320,easing:'cubic-bezier(.4,0,.2,1)'});
+        fade=body.animate({opacity:[getComputedStyle(body).opacity,0]},{duration:200,easing:'ease-out',fill:'forwards'});
+        anim.onfinish=function(){ d.open=false; kapaniyor=false; d.classList.remove('kapaniyor'); bitir(); d.style.overflow=''; };
       } else {
-        var h2=body.offsetHeight;
-        anim=body.animate([{height:h2+'px',opacity:1},{height:'0px',opacity:0}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
-        anim.onfinish=function(){ d.open=false; anim=null; };
+        kapaniyor=false; d.classList.remove('kapaniyor');
+        d.open=true;
+        var tam=d.offsetHeight;
+        anim=d.animate({height:[simdi+'px',tam+'px']},{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+        fade=body.animate({opacity:[0,1]},{duration:300,delay:60,easing:'ease-out',fill:'backwards'});
+        anim.onfinish=function(){ bitir(); d.style.overflow=''; };
       }
     });
   });
