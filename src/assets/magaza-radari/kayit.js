@@ -97,6 +97,25 @@
     if(on){ submitBtn.setAttribute('aria-disabled','true'); submitBtn.querySelector('.btn-label').textContent='Gönderiliyor…'; }
     else { submitBtn.removeAttribute('aria-disabled'); submitBtn.querySelector('.btn-label').textContent='Kaydımı oluştur'; }
   }
+  /* Form ⇄ başarı: eski içerik solar, kart yüksekliği yumuşakça yeni içeriğe uyar, yeni içerik belirir. */
+  var card=form.parentNode, swapping=false;
+  function swap(from,to,done){
+    var show=function(el){ if(el===success) success.classList.add('show'); else form.hidden=false; };
+    var hide=function(el){ if(el===success) success.classList.remove('show'); else form.hidden=true; };
+    if(!card.animate||swapping){ hide(from); show(to); done&&done(); return; }
+    swapping=true;
+    var out=from.animate({opacity:[1,0]},{duration:reduce?200:160,easing:'ease-out'});
+    out.onfinish=function(){
+      var h0=card.offsetHeight; hide(from); show(to); var h1=card.offsetHeight;
+      if(!reduce&&Math.abs(h1-h0)>2){
+        card.style.overflow='hidden';
+        var ha=card.animate({height:[h0+'px',h1+'px']},{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});
+        ha.onfinish=function(){ card.style.overflow=''; };
+      }
+      to.animate(reduce?{opacity:[0,1]}:{opacity:[0,1],transform:['translateY(8px)','none']},{duration:reduce?250:420,delay:reduce?0:120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+      swapping=false; done&&done();
+    };
+  }
   var ERR={
     zaten_kayitli:'Bu e-posta zaten kayıtlı.',
     kvkk_gerekli:'Devam etmek için aydınlatma metnini okuduğunuzu onaylayın.',
@@ -113,7 +132,7 @@
     else { var f=tl.format(typeof fiyat==='number'?fiyat:p.fiyat); text=p.ad+' paketi için kaydınız alındı ('+f+' TL/ay). Sistem açılınca e-postayla haber vereceğiz.'; label=p.ad+' · '+f+' TL/ay'; }
     $('basari-baslik').textContent='Teşekkürler!'; $('basari-metin').textContent=text;
     $('basari-plan').textContent=label; $('basari-eposta').textContent=email;
-    form.hidden=true; success.classList.add('show'); success.focus();
+    swap(form,success,function(){ success.focus(); });
   }
 
   form.addEventListener('submit',function(ev){
@@ -143,13 +162,6 @@
         if(ERR[code]){ showAlert(ERR[code]); return; }
         showAlert('Kaydınız şu an alınamadı. Bağlantınızı kontrol edip tekrar deneyin; sorun sürerse hello@cizgifikrim.net adresine yazın.');
       });
-  });
-
-  $('yeni-kayit').addEventListener('click',function(){
-    form.reset(); emailErr.textContent=emailErrDefault;
-    checks.forEach(function(c){ c.el.removeAttribute('aria-invalid'); $(c.err).classList.remove('show'); });
-    alertBox.classList.remove('show');
-    success.classList.remove('show'); form.hidden=false; nameInput.focus();
   });
 
   /* ── Aydınlatma metni penceresi ── */
