@@ -101,6 +101,8 @@ main{padding-bottom:clamp(64px,5.6vw,80px)}
 /* ── Üst menü ── */
 .header{position:sticky;top:0;z-index:40;pointer-events:none}
 .header::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line);transform-origin:top;transition:transform .3s var(--ease)}
+/* Chromium kaydırırken bulanıklığı her karede yeniden hesaplar; orada düz, yarı saydam zemin. */
+.kromium .header::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--bg) 99%,transparent)}
 .header::after{content:"";position:absolute;left:0;right:0;top:0;height:60px;z-index:-1;box-shadow:0 1px 0 var(--line),0 12px 32px -20px rgb(0 0 0 / .35);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;pointer-events:auto;transition:transform .3s var(--ease)}
 .header.is-compact::before{transform:scaleY(.8334)}
@@ -489,7 +491,8 @@ fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
 @keyframes drift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,1.5%,0) scale(1.06)}}
 @keyframes pulseOnce{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-fill) 70%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
 @keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hero::before{animation:drift 26s ease-in-out infinite alternate}
+/* steps(): parıltı saniyede 4 küçük adımla kayar (~0,6 px); yoksa sayfa boştayken de her karede yeniden çizilir. */
+.hero::before{animation:drift 26s steps(104) infinite alternate}
 .anim-on .hero .wrap > *{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0) * 80ms + 60ms)}
 .anim-on .hero .badge{--i:0}.anim-on .hero h1{--i:1}.anim-on .hero .lead{--i:2}.anim-on .hero .actions{--i:3}.anim-on .hero .kota{--i:4}.anim-on .hero .platforms{--i:5}
 .anim-on .mock-sec .mock{animation:riseScale .7s var(--ease) both;animation-delay:480ms}

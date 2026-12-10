@@ -129,15 +129,14 @@
   }
   function frame(){
     ticking=false;
-    var hh=hdrH();
-    if(hdr&&heroEnd) hdr.classList.toggle('is-compact',heroEnd.getBoundingClientRect().bottom<hh);
+    /* Önce tüm ölçümler, sonra yazmalar: yazmadan sonra okumak her karede ek stil hesabı zorlar. */
+    var hh=hdrH(), kompakt=hdr&&heroEnd?heroEnd.getBoundingClientRect().bottom<hh:false;
     var line=innerHeight*.38, cur=null;
     secs.forEach(function(s){ if(s.getBoundingClientRect().top<=line) cur=s.id; });
+    var r=mock&&!reduce&&mockSec?mockSec.getBoundingClientRect():null;
+    if(hdr&&heroEnd) hdr.classList.toggle('is-compact',kompakt);
     setActive(cur);
-    if(mock&&!reduce&&mockSec){
-      var r=mockSec.getBoundingClientRect();
-      if(r.bottom>0&&r.top<innerHeight){ mock.style.translate='0 '+Math.min(20,Math.max(0,scrollY*.05)).toFixed(1)+'px'; }
-    }
+    if(r&&r.bottom>0&&r.top<innerHeight){ mock.style.translate='0 '+Math.min(20,Math.max(0,scrollY*.05)).toFixed(1)+'px'; }
   }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll',onScroll,{passive:true});
