@@ -124,7 +124,7 @@
       var cls=(i>=4?'m-hide':'')+(firstRender?'':' row-in');
       html+='<tr class="'+cls.trim()+'" style="--r:'+i+'"><td class="store"><span class="store-name"><b>'+esc(r.ad)+'</b>'+(r.gun<=7?'<span class="new'+(firstRender?'':' pulse')+'">Yeni</span>':'')+'</span><span>'+esc(r.site)+' · '+esc(r.sektor)+'</span></td>'
         +'<td class="col-plat"><span class="chip">'+esc(r.altyapi)+'</span></td><td class="col-city">'+esc(r.sehir)+'</td>'
-        +'<td class="col-mail"><div class="mail"><span>'+esc(r.eposta)+'</span><span class="ok">'+CHECK+'doğrulandı</span></div></td>'
+        +'<td class="col-mail"><div class="mail"><span>'+esc(r.eposta)+'</span></div></td>'
         +'<td class="col-phone mono">'+esc(r.tel)+'</td></tr>';
     });
     if(!shown.length){
@@ -171,11 +171,11 @@
   $('indir').addEventListener('click',function(){
     if(!current.length){ toast('İndirilecek örnek satır yok. Filtreleri genişletin.'); return; }
     var today=new Date();
-    var head=['Mağaza','Site','Altyapı','Sektör','Şehir','E-posta','E-posta durumu','Telefon','Ünvan','Instagram','Açılış tarihi','Not'];
+    var head=['Mağaza','Site','Altyapı','Sektör','Şehir','E-posta','Telefon','Ünvan','Instagram','İlk görülme','Not'];
     var lines=[head.join(';')];
     current.forEach(function(r){
       var d=new Date(today.getTime()-r.gun*864e5);
-      lines.push([r.ad,r.site,r.altyapi,r.sektor,r.sehir,r.eposta,'doğrulandı (örnek)',r.tel,r.unvan,r.instagram,d.toISOString().slice(0,10),'ÖRNEK VERİ: hayali mağaza'].map(csvCell).join(';'));
+      lines.push([r.ad,r.site,r.altyapi,r.sektor,r.sehir,r.eposta,r.tel,r.unvan,r.instagram,d.toISOString().slice(0,10),'ÖRNEK VERİ: hayali mağaza'].map(csvCell).join(';'));
     });
     var f=filters(), name='ornek-magaza-radari-'+['altyapi','sektor','sehir','tarih'].map(function(k){return f[k]===TUMU?'tumu':f[k].split(/\s+/).map(slug).filter(Boolean).join('-');}).filter(function(x,i){return !(i===3&&x==='tumu');}).join('-')+'.csv';
     var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});

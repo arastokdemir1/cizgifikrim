@@ -55,7 +55,7 @@
     if(fy){ fy.textContent=full?'749 TL':'399 TL'; }
     if(fn){ fn.hidden=full; }
     var sm=document.querySelector('[data-radio-s]');
-    if(sm){ sm.textContent=full?'749 TL/ay · 2.000 mağaza indirme / ay':'399 TL/ay (ilk 10 kayıt, ilk 12 ay) · 2.000 mağaza indirme / ay'; }
+    if(sm){ sm.textContent=full?'749 TL/ay · ayda en fazla 2.000 indirme':'399 TL/ay (ilk 10 kayıt, ilk 12 ay) · ayda en fazla 2.000 indirme'; }
   }
   /* Dolum animasyonu: çubuk görünür olunca bir kez. */
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
