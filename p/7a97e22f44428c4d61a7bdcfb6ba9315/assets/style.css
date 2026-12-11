@@ -214,3 +214,82 @@ figcaption small{display:block;background:rgba(247,241,230,.9);color:var(--murek
  figcaption small{font-size:.62rem;padding:1px 6px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kart-foto img{transition:none}}
+
+/* Telefon (600 px altı). Masaüstü ve tablet bu bloktan etkilenmez. */
+@media (max-width:600px){
+ .u{display:none}
+ body{font-size:16px;line-height:1.55}
+ section{padding:38px 0}
+ .sar{padding:0 16px}
+ h2{font-size:1.75rem}
+ .bas{margin-bottom:18px}
+ .bas p{margin-top:6px}
+ .dugmeler{margin-top:18px;gap:10px}
+
+ .kapak,.ickapak{padding:0}
+ .kapak-foto{height:240px}
+ .kapak-yazi{padding:20px 18px 24px}
+ .kapak h1{font-size:2.3rem}
+ .ickapak h1{font-size:2rem}
+ .kapak-alt{font-size:1.02rem;margin-top:10px}
+ .ana-hizmet{margin-top:14px}
+ .kapak .dugmeler{margin-top:16px}
+ .puan-kisa{margin-top:14px}
+ .serit li{padding:10px 8px;font-size:.82rem}
+ .serit b{font-size:1.2rem}
+
+ /* hizmet kartları: 2 sütun küçük kart */
+ .kartlar,.kartlar.uclu{grid-template-columns:1fr 1fr;gap:10px}
+ .kart-foto{aspect-ratio:1/1;max-height:180px;width:100%}
+ .kart-yazi,.uclu .kart-yazi{grid-template-columns:1fr;padding:10px 10px 12px;align-content:start}
+ .kart-yazi h3,.uclu .kart-yazi h3{font-size:1.12rem}
+ .kart-yazi p{font-size:.84rem;line-height:1.4;margin-top:4px}
+ .kartlar .git{display:none}
+ .uclu li:nth-child(3){grid-column:1/-1}
+ .uclu li:nth-child(3) .kart-foto{aspect-ratio:2/1}
+ .zumrut:not(.diger){padding:0 0 38px;background:var(--krem)}
+ .zumrut:not(.diger) .kartlar{margin-top:-28px}
+ figcaption{right:5px;bottom:5px}
+ figcaption small{font-size:.6rem;padding:1px 5px}
+
+ .mozaik .m-genis{aspect-ratio:16/9}
+ .puan-ic{gap:2px}
+ .dev-puan{font-size:4.6rem}
+ .puan-ic h2{font-size:1.5rem}
+ .puan-ic .dg{margin-top:12px}
+ .adim{grid-template-columns:repeat(3,1fr);gap:10px}
+ .adim li{padding-top:8px}
+ .adim li::before{font-size:2rem;margin-bottom:2px}
+ .adim h3{font-size:1.05rem}
+ .adim p{font-size:.84rem;line-height:1.4;margin-top:4px}
+
+ .yarim-foto{aspect-ratio:16/9;max-height:220px}
+ .yarim-yazi{padding:20px 18px 30px}
+ .yarim-yazi h2{margin-bottom:8px}
+ .yarim-yazi p{font-size:1rem}
+ .diger{padding:32px 0}
+ .diger h2{margin-bottom:16px}
+ .diger p{margin-top:16px}
+ .hap{gap:8px}
+ .hap li,.hap.duz li{font-size:.9rem;padding:5px 14px}
+ .formlar{grid-template-columns:repeat(4,1fr);gap:8px}
+ .formlar i{width:38px;height:62px;margin-bottom:8px}
+ .f-yuvarlak{border-radius:19px 19px 9px 9px;height:48px!important;margin-top:14px!important}
+ .formlar h3{font-size:1rem}
+
+ .iki{gap:22px}
+ .iki h2{margin-bottom:10px}
+ .saat-kutu{padding:18px 16px;margin:0 7px}
+ .saat-tablo caption{font-size:1.3rem;padding-bottom:8px}
+ .saat-tablo th,.saat-tablo td{padding:9px 6px}
+ .konum .saat-tablo{margin-top:14px}
+ .kucuk{margin-top:8px}
+ .tikli li{padding:9px 0 9px 26px}
+ .tikli li::before{top:15px}
+ .harita iframe{height:210px}
+ .final{padding:34px 0}
+ .dev-tel{margin-top:10px}
+ .ayak{padding:30px 18px 24px}
+ .ayak-ad{font-size:1.5rem}
+}
+
