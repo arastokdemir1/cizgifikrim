@@ -42,8 +42,6 @@ section{padding:84px 0}
 
 figure.g{position:relative;overflow:hidden;border-radius:var(--r);background:#d9c9a6}
 figure.g img{width:100%;height:100%;object-fit:cover}
-figcaption{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
-figcaption small{background:rgba(255,250,240,.9);color:var(--murekkep);font-size:.72rem;padding:3px 9px;border-radius:99px}
 .kemer{border-radius:999px 999px var(--r) var(--r)!important;aspect-ratio:4/5}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .iki.ust-hizali{align-items:start;grid-template-columns:.85fr 1.15fr}
@@ -98,7 +96,6 @@ figcaption small{background:rgba(255,250,240,.9);color:var(--murekkep);font-size
 .not{margin-top:34px;max-width:640px}
 .tam-foto,.ickapak.tam{padding:0;position:relative}
 .serit-foto{border-radius:0!important;height:min(78vh,700px);width:100%}
-.serit-foto figcaption{top:10px;bottom:auto}
 .yuzen{background:var(--kagit);color:var(--murekkep);border-radius:var(--r);padding:36px;max-width:520px;margin-top:-130px;position:relative}
 .tam-foto{padding-bottom:70px}
 .ickapak.tam{padding-bottom:20px}
@@ -161,7 +158,10 @@ figcaption small{background:rgba(255,250,240,.9);color:var(--murekkep);font-size
 
 .ickapak{padding:64px 0}
 .ickapak h1{margin-bottom:20px}
-.ickapak .iki .kemer{max-height:560px;max-width:430px;width:100%;justify-self:center}
+.ickapak .iki .kemer,.s-foto .kemer{max-height:560px;max-width:430px;width:100%;justify-self:center}
+.tam-foto.bant{padding:0}
+.bant .serit-foto{height:min(64vh,560px)}
+.s-kapi .kemer img{object-position:68% 50%}
 .dev-tel{display:block;font-size:clamp(2.2rem,4.4vw,3.4rem);font-weight:800;color:var(--hardal);text-decoration:none;margin-top:24px}
 
 .tablo-sar{overflow-x:auto}
@@ -258,8 +258,10 @@ figcaption small{background:rgba(255,250,240,.9);color:var(--murekkep);font-size
  .dev{font-size:1.5rem}
 
  /* fotoğraflar küçük */
- .menu-foto,.ickapak .iki .kemer{aspect-ratio:auto;height:200px;width:240px;justify-self:center;border-radius:120px 120px var(--r) var(--r)!important}
+ .menu-foto,.ickapak .iki .kemer,.s-foto .kemer{aspect-ratio:auto;height:200px;width:240px;justify-self:center;border-radius:120px 120px var(--r) var(--r)!important}
  .ickapak .iki .kemer{height:240px;order:-1}
+ .s-foto .kemer{order:-1}
+ .bant .serit-foto{height:220px}
  .serit-foto{height:240px}
  .tam-foto{padding-bottom:32px}
  .yuzen{margin-top:-36px;padding:20px 18px}
