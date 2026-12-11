@@ -5,7 +5,7 @@
   var $=function(id){return document.getElementById(id);};
   var form=$('kayit-formu'), success=$('basari'), alertBox=$('form-alert'), submitBtn=$('gonder'), nameInput=$('ad');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KONTENJAN=30, quotaFull=false, busy=false;
+  var KONTENJAN=10, quotaFull=false, busy=false;
 
   function rpc(name, body, timeoutMs){
     var ctrl=('AbortController' in window)?new AbortController():null;
@@ -55,7 +55,7 @@
     if(fy){ fy.textContent=full?'749 TL':'399 TL'; }
     if(fn){ fn.hidden=full; }
     var sm=document.querySelector('[data-radio-s]');
-    if(sm){ sm.textContent=full?'749 TL/ay · 2.000 mağaza indirme / ay':'399 TL/ay (ilk 30 kayıt, ilk 12 ay) · 2.000 mağaza indirme / ay'; }
+    if(sm){ sm.textContent=full?'749 TL/ay · 2.000 mağaza indirme / ay':'399 TL/ay (ilk 10 kayıt, ilk 12 ay) · 2.000 mağaza indirme / ay'; }
   }
   /* Dolum animasyonu: çubuk görünür olunca bir kez. */
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
