@@ -326,3 +326,72 @@ main>section.serit{padding:0 0 clamp(40px,5vw,70px);background:var(--grafit);col
   .bilgi ul{grid-template-columns:minmax(0,1fr)}
   .logo small{font-size:.7rem}
 }
+
+/* ===== TELEFON (11.12.2026): kısa sayfa, küçük görsel, yana kayan kartlar. Masaüstünü etkilemez. ===== */
+@media (max-width:760px){
+main>section{padding:24px 0}
+main>section.kapak,main>section.ic-kapak,main>section.serit{padding-top:0}
+main>section.kapak,main>section.ic-kapak{padding-bottom:0}
+h2{font-size:1.7rem}
+.bas{margin-bottom:16px}
+.bas>p:not(.etk){display:none}
+.dugmeler{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dugmeler>*{flex:1 1 auto;padding-left:12px;padding-right:12px;justify-content:center;text-align:center;font-size:.98rem;white-space:nowrap}
+/* ilk ekran: fotoğraf üstte */
+main>section.kapak{display:flex;flex-direction:column}
+.kapak-foto{order:-1;height:230px!important;min-height:0!important;aspect-ratio:auto!important;width:100%}
+.kapak-yazi{padding:18px 18px 22px!important}
+.kapak h1{font-size:2.15rem;line-height:1.02}
+.kapak-alt{margin-top:10px;font-size:1rem}
+.puan-rozet{margin-top:12px}
+.ic-foto{height:220px!important;aspect-ratio:auto!important}
+.ic-kart{padding:20px 18px}
+.dik{height:200px!important;aspect-ratio:auto!important}
+.serit-foto{height:200px!important;aspect-ratio:auto!important}
+.bilgi ul{grid-template-columns:1fr 1fr!important;gap:8px 12px}
+.bilgi li{font-size:.9rem}
+.kademe,.is-izgara,.adimlar,.temalar,.tip-izgara,.parcalar,.uclu .sar{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:0 18px 10px;scroll-padding:0 18px;grid-template-columns:none}
+.kademe>*,.is-izgara>*,.adimlar>*,.temalar>*,.tip-izgara>*,.parcalar>*,.uclu .sar>*{flex:0 0 78%;scroll-snap-align:start;min-width:0;margin:0}
+.uclu .sar{margin:0;padding:0 18px 10px}
+.harf{width:56px;height:56px;font-size:2.1rem;margin:0 0 -18px 12px}
+.kademe>*{display:flex;flex-direction:column}
+.kademe .harf{align-self:flex-start;position:relative;z-index:1}
+.kademe-ic{padding:28px 14px 14px;flex:1;height:auto}
+.kademe-ic ul li{padding-top:5px;padding-bottom:5px;font-size:.95rem}
+.kademe-ic ul li::before{top:13px}
+.kademe-ic>p{display:none}
+.is-foto{height:150px!important;aspect-ratio:auto!important}
+.mek .vurgu,.yag .iki>div>p:not(.vurgu),.mek .iki>div>p:not(.vurgu){display:none}
+.mozaik{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:0 18px 10px;scroll-padding:0 18px;grid-template-columns:none}
+.mozaik>*{flex:0 0 68%;scroll-snap-align:start;min-width:0;margin:0}
+.mozaik .g:nth-child(n){flex:0 0 68%;height:190px;aspect-ratio:auto}
+.lambalar{grid-template-columns:1fr 1fr!important;gap:8px}
+.lambalar li{padding:12px!important;font-size:.88rem;display:block!important}
+.lambalar li p{font-size:.84rem;line-height:1.35}
+.dur ul{gap:0}.dur li{padding-top:8px;padding-bottom:8px}
+.puan b{font-size:3.6rem}
+.cubuklar{display:none}
+.kagit ol li{padding-top:4px;padding-bottom:4px}
+.kagit li span{display:none}
+.semt-not>p{display:none}
+.semt-not ul li{padding-top:7px;padding-bottom:7px}
+.saat-tablo th,.saat-tablo td{padding-top:8px;padding-bottom:8px}
+.harita{height:auto!important;min-height:0!important}
+.harita iframe{display:block;width:100%;height:240px!important;min-height:0!important}
+.soru summary{padding-top:12px;padding-bottom:12px}
+.bt tbody{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:10px}
+.bt tbody tr{display:block;flex:0 0 82%;scroll-snap-align:start;border:1px solid var(--cizgi);background:#fff}
+.bt{display:block!important}
+/* güven ve uyarı notları telefonda da kalsın */
+.galeri .bas>p:not(.etk),.tablo .bas>p:not(.etk){display:block;font-size:.92rem}
+.mek .iki>div>p:has(a),.yag .iki>div>p:has(a){display:block}
+/* ana sayfa kısalsın: sorular, saatler, semt notu */
+.semt-not{display:none}
+.sorular{gap:6px}
+.sorular .soru{margin:0;padding:7px 14px}
+.soru summary{padding-top:4px;padding-bottom:4px;font-size:1.08rem;line-height:1.25}
+.saat-tablo th,.saat-tablo td{padding:6px 12px;font-size:1rem;line-height:1.3}
+.saatler .dugmeler{display:none}
+
+
+}

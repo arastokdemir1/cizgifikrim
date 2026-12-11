@@ -287,3 +287,72 @@ main>section.ic-kapak{padding:clamp(30px,4.5vw,60px) 0 clamp(44px,5vw,72px)}
   .kapak-fis{width:92%;margin:-30px auto 0;padding:18px 18px 14px}
   .kapak-fis dl{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== TELEFON (11.12.2026): kısa sayfa, küçük görsel, yana kayan kartlar. Masaüstünü etkilemez. ===== */
+@media (max-width:760px){
+main>section{padding:28px 0}
+main>section.kapak{padding:0 0 26px}
+main>section.serit{padding:14px 0}
+main>section.ic-kapak{padding:14px 0 26px}
+h2{font-size:1.65rem}
+.bas{margin-bottom:16px}
+.bas>p:not(.etk){display:none}
+.dugmeler{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.dugmeler>*{justify-content:center}
+.kapak .sar{padding:0}
+.kapak-ic{display:flex;flex-direction:column;gap:0}
+.kapak-sag{order:-1;max-width:none}
+.kapak-foto{height:240px!important;aspect-ratio:auto!important}
+.kapak-yazi{padding:18px 18px 0}
+.kapak h1{font-size:2.2rem}
+.kapak-alt{margin-top:10px;font-size:1rem}
+.kapak-fis{display:none}
+.serit ul{grid-template-columns:1fr 1fr!important;gap:12px}
+.serit li span{font-size:.72rem}
+.ic-ust{display:flex!important;flex-direction:column;gap:14px}
+.ic-ust>:nth-child(2){order:-1}
+.ic-foto{height:200px!important;aspect-ratio:auto!important;width:100%}
+.ic-yazi>p:not(.etk){font-size:1rem}
+.tezgah .iki>div>p:not(.etk):not(:last-child):not([class^="fis"]){display:none}
+.siparis{padding:20px 16px 16px}
+.siparis h3{padding-top:12px}
+.siparis ul{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.siparis li{padding:6px 0;font-size:.88rem}
+.siparis li small{display:none}
+.altili,.uc,.cizelge,.sozluk .dortlu,.demleme .dortlu,.ulasim .dortlu,.aramadan .dortlu,.yorum .defter{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:0 18px 10px;scroll-padding:0 18px;grid-template-columns:none}
+.altili>*,.uc>*,.cizelge>*,.sozluk .dortlu>*,.demleme .dortlu>*,.ulasim .dortlu>*,.aramadan .dortlu>*,.yorum .defter>*{flex:0 0 76%;scroll-snap-align:start;min-width:0;margin:0}
+.altili,.sozluk .dortlu,.demleme .dortlu,.ulasim .dortlu,.aramadan .dortlu{background:none;border:0;gap:10px}
+.altili>article,.dortlu>article{border:1.5px solid var(--komur);padding:16px}
+.cizelge{border:0}
+.cizelge>li{border:1.5px solid var(--komur);padding:16px}
+.uc{max-width:none}
+.kart-foto{height:180px!important;aspect-ratio:auto!important}
+.uc .yazili{min-height:0;padding:18px}
+.dik{height:200px!important;aspect-ratio:auto!important}
+.defter li{padding-top:8px;padding-bottom:8px}
+.yorum .defter li{display:block;border:1px solid #5a5b53;padding:14px}
+.yorum .defter b{display:block}
+.puan b{font-size:3.8rem}
+.puan p{margin-top:4px}
+.duyuru h2{font-size:2rem}
+.duyuru-ic>p:not(.etk){display:none}
+.semt .iki>div>p:not(.etk):not(:last-child):not([class^="fis"]){display:none}
+.rota,.kart-fis{padding:20px 16px 14px}
+.nerede .iki>div>p:not(.etk):not([class^="fis"]){display:none}
+.pazar .iki>div>p:not(.etk):not([class^="fis"]){display:none}
+.imkan .iki>.kart-fis,.saatler .kart-fis{display:none}
+.harita{height:auto!important;min-height:0!important}
+.harita iframe{display:block;width:100%;height:240px!important;min-height:0!important}
+.soru summary{padding-top:12px;padding-bottom:12px}
+.menu-kagit{columns:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:18px 16px 8px;scroll-padding:0 16px}
+.menu-grup{flex:0 0 62%;scroll-snap-align:start;margin:0}
+.menu-grup li{padding:5px 0}
+.eslesme tbody{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:10px}
+.eslesme,.eslesme tbody tr{border:0;background:none}
+.eslesme tbody tr{flex:0 0 80%;scroll-snap-align:start;border:1.5px solid var(--komur);background:var(--fisr)}
+.eslesme th,.eslesme td{padding:10px 14px}
+.yorum h2{margin-bottom:14px}
+
+.siparis li{font-size:.82rem;column-gap:6px}
+
+}

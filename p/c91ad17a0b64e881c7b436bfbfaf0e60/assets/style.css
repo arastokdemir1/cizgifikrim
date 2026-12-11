@@ -287,3 +287,60 @@ main>section.ic-kapak{padding:0 0 clamp(20px,3vw,40px)}
   .karo li:nth-child(odd){background:var(--panjur);color:#fff}.karo li:nth-child(odd) svg{color:var(--gunes)}
   .logo small{font-size:.66rem;letter-spacing:.02em}
 }
+
+/* ===== TELEFON (11.12.2026): kısa sayfa, küçük görsel, yana kayan kartlar. Masaüstünü etkilemez. ===== */
+@media (max-width:760px){
+main>section{padding:30px 0}
+main>section.kapak,main>section.ic-kapak,main>section.gun{padding-top:0}
+main>section.kapak,main>section.ic-kapak{padding-bottom:0}
+main>section.rota{padding:14px 0}
+h2{font-size:1.65rem}
+.bas{margin-bottom:16px}
+.bas>p:not(.ust-yazi):not(.etk){display:none}
+.dugmeler{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.dugmeler>*{justify-content:center}
+main>section.kapak{display:flex;flex-direction:column}
+.kapak-foto{order:-1;height:230px!important;min-height:0!important;aspect-ratio:auto!important;width:100%}
+.kapak-yazi{padding:18px 18px 22px!important}
+.kapak h1{font-size:2.05rem;line-height:1.05}
+.kapak-alt{margin-top:10px;font-size:1rem}
+.kapak .dugmeler{grid-template-columns:1fr}
+.puan-rozet{margin-top:12px}
+.rota-cizgi li{padding-top:3px;padding-bottom:3px;font-size:.9rem}
+.ic-foto{height:220px!important;aspect-ratio:auto!important}
+.kemer,.dik{height:200px!important;min-height:0!important;aspect-ratio:auto!important;border-radius:90px 90px 8px 8px!important;max-width:100%}
+.genis{height:180px!important;aspect-ratio:auto!important}
+.serit-foto{height:200px!important;aspect-ratio:auto!important}
+.kirec .iki>div>p:not(.buyuk):not(.ust-yazi):not(.etk){display:none}
+.buyuk{font-size:1.05rem}
+.anahtarlar,.gunler,.temalar,.adimlar,.ucluk,.yer-liste{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:0 18px 10px;scroll-padding:0 18px;grid-template-columns:none}
+.anahtarlar>*,.gunler>*,.temalar>*,.adimlar>*,.ucluk>*,.yer-liste>*{flex:0 0 76%;scroll-snap-align:start;min-width:0;margin:0}
+.anahtarlar{margin-top:12px;padding:0 18px 10px}
+.anahtar>p{display:none}
+.adimlar li{border-radius:40px 40px 10px 10px}
+.karo,.karo li:nth-child(n){grid-template-columns:1fr 1fr}
+.karo li:nth-child(n){grid-template-columns:none;padding:12px 10px}
+.karo svg{width:26px;height:26px}
+.karo h3{font-size:1.05rem}
+.karo p{display:none}
+.mozaik{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:0 18px 10px;scroll-padding:0 18px;grid-template-columns:none}
+.mozaik>*{flex:0 0 68%;scroll-snap-align:start;min-width:0;margin:0}
+.mozaik .g:nth-child(n){flex:0 0 68%;height:190px;aspect-ratio:auto}
+.gun-kart{padding:20px 16px}
+.puan-dev b{font-size:3.6rem}
+.puan-dev{padding-top:26px;padding-bottom:14px}
+.not-kagit{display:none}
+.harita{height:auto!important;min-height:0!important}
+.harita iframe{display:block;width:100%;height:240px!important;min-height:0!important}
+.soru summary{padding-top:12px;padding-bottom:12px}
+.final p:not(.ust-yazi){font-size:1rem}
+.oda-satir{gap:12px!important;margin-bottom:26px}
+.oda-satir p:not(.etiketler):not(.ust-yazi){display:none}
+.oda-tablo{display:block!important}
+.oda-tablo tbody{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:10px}
+.oda-tablo tbody tr{display:block;flex:0 0 78%;scroll-snap-align:start;border:1px solid var(--tas)}
+/* güven ve uyarı notları, oda düğmeleri telefonda da kalsın */
+.galeri .bas>p:not(.ust-yazi),.semt .bas>p:not(.ust-yazi),section:has(.oda-tablo) .bas>p:not(.ust-yazi){display:block;font-size:.92rem}
+.oda-satir p:has(a),.kirec .iki>div>p:has(a){display:block}
+
+}
