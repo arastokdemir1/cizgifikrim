@@ -31,6 +31,25 @@
     return t.toLocaleLowerCase('tr').replace(/[çğıöşüâ]/g,function(c){return m[c]||c;}).replace(/&/g,'').replace(/[^a-z0-9]+/g,'');
   }
   function daysFor(){ return pick([[Math.floor(rnd()*7),15],[8+Math.floor(rnd()*23),20],[31+Math.floor(rnd()*60),25],[91+Math.floor(rnd()*800),40]]); }
+  var DETAY_VARSAYILAN={"Örnek Kozmetik": {"etiket": "Yeni", "dayanak": "alan adı kaydı 3 gün önce", "reklam": [["Meta piksel", "sayfada"], ["Google Ads etiketi", "yonetici"], ["TikTok", "yok"]], "arac": [["Canlı destek", "var"], ["E-posta pazarlama", "var"], ["Ödeme", "iyzico"]], "pazar": ["Trendyol", "Hepsiburada"], "sosyal": ["Instagram", "TikTok"], "urun": null}, "Deneme Güzellik": {"etiket": "Yeni", "dayanak": "alan adı kaydı 12 gün önce", "reklam": [["Meta piksel", "yonetici"], ["Google Ads etiketi", "yok"], ["TikTok", "yok"]], "arac": [["Canlı destek", "yok"], ["E-posta pazarlama", "var"], ["Ödeme", "PayTR"]], "pazar": [], "sosyal": ["Instagram", "Facebook", "YouTube"], "urun": null}, "Örnek Cilt Bakım": {"etiket": "Olası yeni", "dayanak": "mağazadaki en eski kayıt 5 gün önce; alan adı kaydı bilinmiyor", "reklam": [["Meta piksel", "sayfada"], ["Google Ads etiketi", "sayfada"], ["TikTok", "yok"]], "arac": [["Canlı destek", "var"], ["E-posta pazarlama", "yok"], ["Ödeme", "iyzico"]], "pazar": ["Trendyol"], "sosyal": ["Instagram"], "urun": null}, "Taslak Parfüm": {"etiket": "Olası yeni", "dayanak": "mağazadaki en eski kayıt 40 gün önce; alan adı kaydı bilinmiyor", "reklam": [["Meta piksel", "yok"], ["Google Ads etiketi", "yonetici"], ["TikTok", "yok"]], "arac": [["Canlı destek", "yok"], ["E-posta pazarlama", "var"], ["Ödeme", "iyzico"]], "pazar": ["N11"], "sosyal": ["Instagram", "Facebook"], "urun": null}, "Model Sabun Evi": {"etiket": "İlk görülme", "dayanak": "radarda 75 gün önce ilk görüldü; yeni olduğu kanıtlanmadı", "reklam": [["Meta piksel", "sayfada"], ["Google Ads etiketi", "yok"], ["TikTok", "yok"]], "arac": [["Canlı destek", "yok"], ["E-posta pazarlama", "yok"], ["Ödeme", "PayTR"]], "pazar": [], "sosyal": ["Instagram", "X"], "urun": null}, "Örnek Doğal Bakım": {"etiket": "İlk görülme", "dayanak": "radarda 160 gün önce ilk görüldü; yeni olduğu kanıtlanmadı", "reklam": [["Meta piksel", "yok"], ["Google Ads etiketi", "yok"], ["TikTok", "yok"]], "arac": [["Canlı destek", "var"], ["E-posta pazarlama", "var"], ["Ödeme", "iyzico"]], "pazar": ["Hepsiburada", "Amazon TR"], "sosyal": ["Instagram", "Facebook", "YouTube"], "urun": null}};
+  var REKLAM_ETIKET={sayfada:'sayfada var',yonetici:'etiket yöneticisinde tanımlı',yok:'ana sayfa kodunda görünmüyor'};
+  var PAZAR_ADLARI=['Trendyol','Hepsiburada','N11','Amazon TR'], SOSYAL_ADLARI=['Instagram','Facebook','TikTok','YouTube','X'];
+  var ODEME=['iyzico','PayTR','Param'];
+  function hh(str,k){ return hash(str+'|'+k); }
+  function subset(list,str,k,p){ return list.filter(function(x,i){ return hh(str,k+i)<p; }); }
+  function once(days){ return days===0?'bugün':days+' gün önce'; }
+  function uretDetay(name,platform,days){
+    var o={etiket:'İlk görülme'}, shop=platform==='Shopify';
+    if(days<=60) o.etiket=(shop||hh(name,'e')<.5)?'Yeni':'Olası yeni'; /* Shopify: mağaza içi tarih yok, yalnız alan adı kaydı */
+    o.dayanak=o.etiket==='Yeni'?'alan adı kaydı '+once(days):o.etiket==='Olası yeni'?'mağazadaki en eski kayıt '+once(days)+'; alan adı kaydı bilinmiyor':'radarda '+once(days)+' ilk görüldü; yeni olduğu kanıtlanmadı';
+    if(platform==='Shopify'){ o.sinirli=true; return o; } /* vitrine istek atılmaz: ek alanlar boş */
+    var durum=['sayfada','yonetici','yok','yok'];
+    o.reklam=[['Meta piksel',durum[Math.floor(hh(name,'m')*4)]],['Google Ads etiketi',durum[Math.floor(hh(name,'g')*4)]],['TikTok',durum[Math.floor(hh(name,'t')*4)]]];
+    o.arac=[['Canlı destek',hh(name,'c')<.45?'var':'yok'],['E-posta pazarlama',hh(name,'p')<.5?'var':'yok'],['Ödeme',ODEME[Math.floor(hh(name,'o')*3)]]];
+    o.pazar=subset(PAZAR_ADLARI,name,'z',.28); o.sosyal=subset(SOSYAL_ADLARI,name,'s',.55);
+    o.urun=platform==='WooCommerce'?20+Math.floor(hh(name,'u')*480):null; /* yalnız mağaza API'sinden sayı alınabilen altyapıda */
+    return o;
+  }
   var DATA=[], used={};
   function add(name,platform,sector,city,days,mailp){
     if(used[name]) return; used[name]=1;
@@ -38,7 +57,7 @@
     DATA.push({ad:name,site:d,altyapi:platform,sektor:sector,sehir:city,gun:days,
       eposta:(mailp||MAILP[n%MAILP.length])+'@'+d,
       tel:AREA[city]+' 000 00 '+(n<10?'0'+n:String(n%100).padStart(2,'0')),
-      unvan:name+' Ltd. Şti.', instagram:'@'+slug(name)});
+      unvan:name+' Ltd. Şti.', instagram:'@'+slug(name), detay:DETAY_VARSAYILAN[name]||uretDetay(name,platform,days)});
   }
   /* Varsayılan görünümün (ikas · Kozmetik · İzmir) satırları: sayfadaki statik satırlarla aynı. */
   [['Örnek Kozmetik',3,'info'],['Deneme Güzellik',12,'merhaba'],['Örnek Cilt Bakım',5,'destek'],['Taslak Parfüm',40,'info'],['Model Sabun Evi',75,'siparis'],['Örnek Doğal Bakım',160,'iletisim']]
@@ -91,6 +110,31 @@
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   var CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   var current=[];
+  function gunSayi(d){ var m=/(\d+) gün önce/.exec(d.dayanak); return m?m[1]+' gün':'bugün'; }
+  function c(t,k){ return '<span class="c'+(k?' '+k:'')+'">'+esc(t)+'</span>'; }
+  var DURUM_ADI={sayfada:'ana sayfa kodunda bulundu',yonetici:'etiket yöneticisinde olabilir',yok:'ana sayfa kodunda görünmüyor'};
+  function cap(t){ return t.charAt(0).toLocaleUpperCase('tr')+t.slice(1); }
+  function nk(k,txt,alt){ return '<li class="rv"><i class="nk '+k+'" aria-hidden="true"></i><span class="t">'+esc(txt)+'</span>'+(alt?'<small>'+esc(alt)+'</small>':'')+'</li>'; }
+  var CHEVRON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+  function blok(no,baslik,ne,icerik,karar){ return '<section class="bl"><span class="no">'+no+'</span><h4>'+baslik+'</h4><p class="ne">'+ne+'</p>'+icerik+(karar?'<p class="karar">'+karar+'</p>':'')+'</section>'; }
+  function bloklar(r){
+    var d=r.detay, yok='<p class="bos">— Shopify mağazalarında toplanmaz.</p>';
+    var nedenL=[cap(d.dayanak)+'.']; if(d.etiket!=='İlk görülme') nedenL.push('Radarda ilk görülme: '+once(r.gun)+'.');
+    var dy={'Yeni':'Dayanaklar mağazanın yeni olduğunu gösteriyor.','Olası yeni':'Bazı dayanaklar eksik; yeni olma ihtimali var.','İlk görülme':'Yeni açıldığını söyleyemeyiz.'}[d.etiket];
+    var b1=blok(1,'Neden yeni görünüyor','Dayanak olarak topladığımız tarihler.','<ul class="ck">'+nedenL.map(function(x){return '<li>'+CHECK+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul>',dy);
+    var b2,b3,b4;
+    if(d.sinirli){ b2=blok(2,'Reklam veriyor mu','Reklam verdiğini bilmeyiz; yalnız izini görürüz.',yok,''); b3=blok(3,'Hangi araçlar görünüyor','Ana sayfa kodunda görünenler.',yok,''); b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.','<p class="bos">—</p>',''); }
+    else{
+      var n=0; var rl=d.reklam.map(function(x){ if(x[1]!=='yok') n++; return nk(x[1]==='sayfada'?'var':x[1]==='yonetici'?'etiket':'yok',x[0],x[1]==='sayfada'?'':DURUM_ADI[x[1]]); }).join('');
+      b2=blok(2,'Reklam veriyor mu','Reklam verdiğini bilmeyiz; yalnız izini görürüz.','<ul class="rl">'+rl+'</ul>',n?n+' reklam izi ana sayfa kodunda bulundu':'Reklam izi ana sayfa kodunda görünmüyor');
+      var m=0, al=d.arac.map(function(x){ if(x[1]==='yok'){ m++; return nk('yok',x[0],'kodda görünmüyor'); } return nk('var',x[1]==='var'?x[0]:x[0]+': '+x[1],''); }).join('');
+      var ek='<p class="ek"><b>Pazaryeri bağlantısı:</b> '+(d.pazar.length?esc(d.pazar.join(', ')):'görünmüyor')+'</p><p class="ek"><b>Sosyal hesap bağlantısı:</b> '+(d.sosyal.length?esc(d.sosyal.join(', ')):'görünmüyor')+'</p>'+(d.urun!=null?'<p class="ek"><b>Ürün sayısı:</b> '+d.urun+'</p>':'');
+      b3=blok(3,'Hangi araçlar görünüyor','Ana sayfa kodunda görünenler; görünmeyen kurulu değil demek değildir.','<ul class="rl">'+al+'</ul>'+ek,m?m+' araç ana sayfa kodunda görünmüyor':'Listelenen araçların hepsi bulundu');
+      b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.','<dl class="il"><div><dt>E-posta</dt><dd>'+esc(r.eposta).replace('@','<wbr>@')+'</dd></div><div><dt>Telefon</dt><dd>'+esc(r.tel)+'</dd></div>'+(d.sosyal.indexOf('Instagram')>-1?'<div><dt>Instagram</dt><dd>'+esc(r.instagram)+'</dd></div>':'')+'</dl>','');
+    }
+    return '<div class="bl4">'+b1+b2+b3+b4+'</div>';
+  }
+  function ozet(d){ return d.sinirli?'—':d.reklam.filter(function(x){return x[1]!=='yok';}).map(function(x){return x[0]+': '+REKLAM_ETIKET[x[1]];}).join(' | ')||'bulunamadı'; }
 
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, shownN=null, countRaf=0;
   function countTo(n){
@@ -121,17 +165,20 @@
 
     var shown=current.slice(0,6), html='';
     shown.forEach(function(r,i){
-      var cls=(i>=4?'m-hide':'')+(firstRender?'':' row-in');
-      html+='<tr class="'+cls.trim()+'" style="--r:'+i+'"><td class="store"><span class="store-name"><b>'+esc(r.ad)+'</b>'+(r.gun<=7?'<span class="new'+(firstRender?'':' pulse')+'">Yeni</span>':'')+'</span><span>'+esc(r.site)+' · '+esc(r.sektor)+'</span></td>'
+      var cls=(i>=3?'m-hide':'')+(firstRender?'':' row-in'), d=r.detay, shop=r.altyapi==='Shopify';
+      var rozet='<span class="new'+(d.etiket==='Olası yeni'?' olasi':d.etiket==='İlk görülme'?' ilk':'')+'">'+esc(d.etiket)+'</span>';
+      html+='<tr class="r-main '+cls.trim()+'" style="--r:'+i+'"><td class="store"><span class="store-name"><b>'+esc(r.ad)+'</b>'+rozet+'</span><span class="s-d">'+esc(r.site)+' · '+esc(r.sektor)+'</span><span class="s-m">'+esc(r.altyapi)+' · '+esc(r.sehir)+' · '+esc(r.sektor)+'</span></td>'
         +'<td class="col-plat"><span class="chip">'+esc(r.altyapi)+'</span></td><td class="col-city">'+esc(r.sehir)+'</td>'
-        +'<td class="col-mail"><div class="mail"><span>'+esc(r.eposta)+'</span></div></td>'
-        +'<td class="col-phone mono">'+esc(r.tel)+'</td></tr>';
+        +'<td class="col-mail"><div class="mail"><span>'+(shop?'—':esc(r.eposta))+'</span></div></td>'
+        +'<td class="col-phone mono">'+(shop?'—':esc(r.tel))+'</td>'
+        +'<td class="col-ac"><button type="button" class="ac-btn" aria-expanded="false" aria-controls="dt'+i+'"><span>Ayrıntı</span>'+CHEVRON+'</button></td></tr>'
+        +'<tr class="detail '+cls.trim()+'" id="dt'+i+'" hidden><td colspan="6">'+bloklar(r)+'</td></tr>';
     });
     if(!shown.length){
-      html='<tr class="empty"><td colspan="5"><b>Bu seçime uyan örnek mağaza yok.</b><p>Filtreleri genişletin ya da aramayı temizleyin.</p><button type="button" class="btn btn-secondary btn-sm" data-act="temizle">Filtreleri temizle</button></td></tr>';
+      html='<tr class="empty"><td colspan="6"><b>Bu seçime uyan örnek mağaza yok.</b><p>Filtreleri genişletin ya da aramayı temizleyin.</p><button type="button" class="btn btn-secondary btn-sm" data-act="temizle">Filtreleri temizle</button></td></tr>';
     }
     tbody.innerHTML=html;
-    $('gosterilen').textContent=shown.length?('İlk '+shown.length+' satır gösteriliyor'+(window.matchMedia('(max-width:640px)').matches&&shown.length>4?' (telefonda 4)':'')):'Gösterilecek satır yok';
+    $('gosterilen').textContent=shown.length?('İlk '+shown.length+' satır gösteriliyor'+(window.matchMedia('(max-width:640px)').matches&&shown.length>3?' (telefonda 3)':'')):'Gösterilecek satır yok';
     document.querySelectorAll('th[data-sort]').forEach(function(th){
       var k=th.getAttribute('data-sort'), v='none';
       if(state.sort===k+'-asc') v='ascending'; else if(state.sort===k+'-desc') v='descending';
@@ -159,7 +206,12 @@
     });
   });
   $('f-reset').addEventListener('click',function(){ resetAll(); sel.altyapi.focus(); });
-  tbody.addEventListener('click',function(e){ var b=e.target.closest('[data-act="temizle"]'); if(b){ resetAll(); sel.altyapi.focus(); } });
+  tbody.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act="temizle"]'); if(b){ resetAll(); sel.altyapi.focus(); return; }
+    var tr=e.target.closest('tr.r-main'); if(!tr) return;
+    var btn=tr.querySelector('.ac-btn'), det=document.getElementById(btn.getAttribute('aria-controls')), ac=btn.getAttribute('aria-expanded')!=='true';
+    btn.setAttribute('aria-expanded',ac?'true':'false'); tr.classList.toggle('is-open',ac); det.hidden=!ac;
+  });
 
   /* ── Örnek CSV indirme ── */
   var toastTimer;
@@ -171,11 +223,11 @@
   $('indir').addEventListener('click',function(){
     if(!current.length){ toast('İndirilecek örnek satır yok. Filtreleri genişletin.'); return; }
     var today=new Date();
-    var head=['Mağaza','Site','Altyapı','Sektör','Şehir','E-posta','Telefon','Ünvan','Instagram','İlk görülme','Not'];
+    var head=['Mağaza','Site','Altyapı','Sektör','Şehir','E-posta','Telefon','Ünvan','Instagram','İlk görülme','Etiket','Dayanak','Reklam izleri','Pazaryeri','Sosyal','Ürün sayısı','Not'];
     var lines=[head.join(';')];
     current.forEach(function(r){
       var d=new Date(today.getTime()-r.gun*864e5);
-      lines.push([r.ad,r.site,r.altyapi,r.sektor,r.sehir,r.eposta,r.tel,r.unvan,r.instagram,d.toISOString().slice(0,10),'ÖRNEK VERİ: hayali mağaza'].map(csvCell).join(';'));
+      lines.push([r.ad,r.site,r.altyapi,r.sektor,r.sehir,r.altyapi==='Shopify'?'—':r.eposta,r.altyapi==='Shopify'?'—':r.tel,r.unvan,r.instagram,d.toISOString().slice(0,10),r.detay.etiket,r.detay.dayanak,ozet(r.detay),r.detay.sinirli?'—':(r.detay.pazar.join(', ')||'görünmüyor'),r.detay.sinirli?'—':(r.detay.sosyal.join(', ')||'görünmüyor'),r.detay.sinirli||r.detay.urun==null?'—':r.detay.urun,'ÖRNEK VERİ: hayali mağaza'].map(csvCell).join(';'));
     });
     var f=filters(), name='ornek-magaza-radari-'+['altyapi','sektor','sehir','tarih'].map(function(k){return f[k]===TUMU?'tumu':f[k].split(/\s+/).map(slug).filter(Boolean).join('-');}).filter(function(x,i){return !(i===3&&x==='tumu');}).join('-')+'.csv';
     var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
