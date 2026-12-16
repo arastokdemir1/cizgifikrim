@@ -26,7 +26,7 @@
 
   /* Kaydırınca görünme: başlık önce, içerik ardından kademeli. */
   var groups=[
-    ['.sec-head',0],['.ui-adim',0],['.mcp-metin',0],['.features .feature',160],['.steps .step',160],['.plans .plan',140],['.founder',0],
+    ['.sec-head',0],['.features .feature',160],['.steps .step',160],['.plans .plan',140],['.founder',0],
     ['.signup-intro',0],['.form-card',120],['.faq details',160],['.closing-card',0]
   ];
   var PLAN_SIRA=[0,240,110];              /* orta (Önerilen) kart en son */
