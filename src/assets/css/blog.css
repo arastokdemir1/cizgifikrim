@@ -24,7 +24,7 @@
   .blog-liste--n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* ana sayfa bandı */
-.blog-serit{padding-block:var(--bolum-y) 0}
+.blog-serit{padding-block:var(--sp-4) var(--bolum-y)}
 .blog-serit__ust{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-6)}
 .blog-serit__ust h2{font-size:clamp(1.5rem,1.2rem + 1.5vw,2.25rem);letter-spacing:var(--ls-head);font-weight:var(--fw-head)}
 .blog-serit__ust a{font-weight:var(--fw-sub);color:var(--muted)}

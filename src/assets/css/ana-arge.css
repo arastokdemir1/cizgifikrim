@@ -1,0 +1,22 @@
+/* Ana sayfa girişi: Vesira + ArGe kolajı; "Son yazılar" bandı boşlukları. Yalnız v5 token'ları. */
+/* Kolaj: tablet (Vesira) solda geniş, ArGe kartı sağ altta üst üste biner */
+.hero .sahne{aspect-ratio:1.3/1}
+.hero .tablet{top:4cqw;width:64cqw}
+.hero .arge{right:0;top:41cqw;width:50cqw;z-index:3;display:block;color:inherit;text-decoration:none}
+.hero .arge__ekran{position:relative;display:block;border-radius:1.8cqw;overflow:hidden;border:1px solid var(--line);background:#141414;box-shadow:0 .3cqw .8cqw color-mix(in srgb,var(--ink) 14%,transparent),0 2.4cqw 5cqw -2.4cqw var(--golge)}
+.hero .arge video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero .arge__et{position:absolute;left:1.6cqw;top:1.6cqw;display:inline-flex;align-items:center;min-height:2rem;padding:0 var(--sp-3);border-radius:var(--r-pill);background:var(--panel);color:var(--ink);font-size:var(--fs-xs);font-weight:var(--fw-sub);letter-spacing:.02em;border:1px solid var(--line)}
+.hero .arge__not{display:block;margin-top:.5rem;font-size:var(--fs-xs);line-height:1.4;color:var(--muted)}
+.hero .arge:hover .arge__ekran{border-color:var(--ink)}
+.hero .arge:focus-visible{outline:2px solid var(--focus);outline-offset:.25rem;border-radius:1.8cqw}
+@media(max-width:40rem){
+  .hero .arge{position:static;width:100%;margin-top:var(--sp-4)}
+  .hero .arge__ekran{border-radius:1rem}
+  .hero .arge__et{left:.75rem;top:.75rem}
+}
+/* Son yazılar bandı: üstteki boşluğu "Tüm ürünler" bölümü sağlar; alt boşluk standart bölüm boşluğu (masaüstü ~112px, mobil ~64px) */
+.blog-serit{padding-top:var(--sp-4);padding-bottom:var(--bolum-y)}
+.blog-serit .blog-liste{padding-bottom:0}
+.blog-serit .blog-liste--serit{gap:var(--sp-8)}
+/* mobil: iletişim kutusu ile altbilgi arası ~64px (bölümler arası standart) */
+@media(max-width:40rem){main[data-sayfa="ana"] .v5-ilet{padding-bottom:var(--sp-3)}}
