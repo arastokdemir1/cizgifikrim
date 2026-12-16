@@ -4,7 +4,7 @@ title: "CizgiFikrim · Fikirleri çalışan ürünlere dönüştürüyoruz"
 description: "CizgiFikrim, kendi ürünlerini geliştiren küçük bir teknoloji stüdyosu: oda tasarımı için Vesira, ürün içeriği için PolishReel, yolculuk için CarLog."
 permalink: /
 v5Sayfa: ana
-v5Css: ['v5-ana', 'v5-ana-urunler', 'v7-ana']
+v5Css: ['v5-ana', 'v5-ana-urunler', 'v7-ana', 'blog']
 og: /assets/v1/img/og/tr-home.png
 ---
 <section class="hero wrap" aria-labelledby="cumle">
@@ -105,6 +105,24 @@ og: /assets/v1/img/og/tr-home.png
 </section>
 <p class="wrap ur5-tum"><a class="btn btn--line" href="/tr/urunler/">Tüm ürünler <span aria-hidden="true">→</span></a></p>
 </div>
+
+{%- set sonYazilar = collections.blogyazi | reverse -%}
+{%- if sonYazilar.length %}
+<section class="wrap blog-serit" aria-labelledby="son-yazilar-h">
+  <div class="blog-serit__ust"><h2 id="son-yazilar-h">Son yazılar</h2><a href="/blog/">Tüm yazılar <span aria-hidden="true">→</span></a></div>
+  <ul class="blog-liste blog-liste--serit" role="list">
+  {%- for y in sonYazilar %}{% if loop.index <= 3 %}
+    <li><article class="kart kart--kucuk">
+      <a class="kart__kapak" href="{{ y.url }}" tabindex="-1" aria-hidden="true">{% gorsel y.data.kapak, "", "(min-width: 900px) 30vw, 100vw", [480, 960] %}</a>
+      <div class="kart__ic">
+        <p class="meta"><span class="etiket">{{ y.data.etiket }}</span><time datetime="{{ y.data.tarihISO }}">{{ y.data.tarihYazi }}</time></p>
+        <h3><a href="{{ y.url }}">{{ y.data.title }}</a></h3>
+      </div>
+    </article></li>
+  {%- endif %}{% endfor %}
+  </ul>
+</section>
+{%- endif %}
 
 <section class="v5-sec v5-ilet" aria-label="İletişim"><div class="wrap v6-serit">
   <p>Birlikte çalışmak isterseniz bize yazın.</p>

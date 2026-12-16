@@ -6,6 +6,7 @@
   <nav class="links" aria-label="Ana menü">
     <a class="ada-urun" href="/tr/urunler/" aria-haspopup="true" aria-expanded="false" aria-controls="ada-panel" data-ada-urun{% if v5Sayfa == "urunler" %} aria-current="page"{% elif v5Sayfa == "sergi" %} aria-current="true"{% endif %}>Ürünler</a>
     <a href="/tr/hakkimizda/"{% if v5Sayfa == "hakkimizda" %} aria-current="page"{% endif %}>Hakkımızda</a>
+    <a href="/blog/"{% if v5Sayfa == "blog" %} aria-current="page"{% endif %}>Blog</a>
   </nav>
   <span class="nav__sag">
     <button type="button" class="btn btn--line nav__menu" aria-expanded="false" aria-controls="ada-panel" data-ada-menu>Menü</button>
@@ -16,6 +17,7 @@
     <div class="nav__panel-ic">
       <nav class="nav__mobil" aria-label="Sayfalar">
         <a href="/tr/hakkimizda/"{% if v5Sayfa == "hakkimizda" %} aria-current="page"{% endif %}>Hakkımızda</a>
+        <a href="/blog/"{% if v5Sayfa == "blog" %} aria-current="page"{% endif %}>Blog</a>
         <a href="/tr/iletisim/"{% if v5Sayfa == "iletisim" %} aria-current="page"{% endif %}>İletişim</a>
       </nav>
       <div class="nav__urunler">
