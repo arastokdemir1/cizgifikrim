@@ -3,6 +3,7 @@ title: "ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin"
 description: "ArGe, sinek bağlantı haritalarını test sahası olarak kullanan küçük bir araştırma. Doğrulanmış iki sonucu ve açık sorunları dikkatle anlatıyoruz."
 date: 2026-12-16
 etiket: ArGe
+v5Js: ['blog-video']
 okuma: 4
 kapakOg: /assets/v1/img/og/blog-arge.png
 kapak: src/assets/img/blog/arge-kapak.png
@@ -43,10 +44,27 @@ Soru: Sineğin koku öğrenmesinden sorumlu bölgesinin (mantar cisimciği) devr
 
 Sınırı: Asıl hedef tek denemede öğrenmeydi ve bu gösterilemedi. Deney, iki denemeyle yeniden tanımlanarak yapıldı.
 
+<figure class="video-kutu" data-blog-video>
+  <div class="video-kutu__sahne">
+    <video muted loop playsinline controls preload="metadata" poster="/assets/v1/img/blog/mbh_iki_ceza_kare.png" aria-label="Mantar cisimciği devresi: iki cezadan sonra aynı test, solda öğrenen kol, sağda eşleşmemiş kontrol" width="800" height="450"><source src="/assets/v1/video/blog/mbh_iki_ceza_ornek.mp4" type="video/mp4"></video>
+  </div>
+  <button type="button" class="video-dugme" aria-pressed="false" hidden>Oynat</button>
+  <figcaption>Örnek video: tek bir ağda (ağ 0, çift 2) iki cezadan sonraki aynı test. Solda öğrenen kol (koku ile ceza birlikte), sağda eşleşmemiş kontrol (aynı koku ve ceza, ayrı zamanlarda). Veri: Male CNS (Berg ve ark. 2026, CC BY 4.0); koku yanıtları DoOR (Münch ve Galizia 2016, CC BY-SA 4.0).</figcaption>
+</figure>
+
 ## Açık sorunlar
 
 - **Tek denemede öğrenme gösterilemedi.** Dört pilotta tek denemelik yanıt düşüşü %5–13'te kaldı, hedef %20'ydi.
 - **Eve dönüş ölçütü geçilmedi.** Yön bulma deneyinde (kat edilen yoldan eve dönüş yönünü hesaplama) en iyi kol 3.12 cm hata verdi; ölçüt ≤ 2.74 cm ve en az 10/12 ağdı, 8/12 ağ geçti.
+
+    <figure class="video-kutu" data-blog-video>
+      <div class="video-kutu__sahne">
+        <video muted loop playsinline controls preload="metadata" poster="/assets/v1/img/blog/pusula_e3_kare.png" aria-label="Pusula deneyi: öğrenilen düzeltme haritalı halka pusulası, kapalı kontrol ve ideal kontrol yan yana" width="800" height="450"><source src="/assets/v1/video/blog/pusula_e3_ornek.mp4" type="video/mp4"></video>
+      </div>
+      <button type="button" class="video-dugme" aria-pressed="false" hidden>Oynat</button>
+      <figcaption>Örnek video: tek bir ağ ve dizi (ağ 0, dizi 0). Soldan sağa: öğrenilen düzeltme haritalı halka pusulası, hedef yeri belleğe yazılmayan kapalı kontrol, gerçek yönü bilen ideal kontrol. Veri: Male CNS merkezi kompleks verisi (CC BY 4.0); pusula ve yol tümleci bileşenleri ekibin kendi sentetik modelidir.</figcaption>
+    </figure>
+
 - **Kaçış görevinin mutlak başarısı düşük.** Devreler %45–71 aralığında, elle yazılmış kural 0.91.
 - **Az sayıda ağ.** Birçok sonuç 6–23 ağa dayanıyor; ağlar bağımsız hayvan değil, aynı devrenin farklı rastgele gerçekleşmeleri.
 - **Her şey simülasyonda.** Sonuçlar gerçek bir sinekle ya da fiziksel bir bedenle karşılaştırılmadı.
@@ -59,4 +77,4 @@ Yazı, projenin herkese açık GitHub sayfasındaki sonuç özetine dayanıyor. 
 
 <p class="yazi-cta"><a class="btn btn--line" href="https://github.com/arastokdemir1/arge-noroplastik-beyin" target="_blank" rel="noopener">Proje sayfası (GitHub) <span aria-hidden="true">→</span></a></p>
 
-<p class="atif"><strong>Veri atfı.</strong> Kapaktaki grafik ve yazıdaki Male CNS sayıları, Male CNS v1.0 (erkek sinek merkezi sinir sistemi bağlantı haritası, lisans CC BY 4.0) verisinden hesaplanan sonuçlardır; veri üzerinde bu laboratuvar tarafından işleme yapılmıştır (devre çıkarımı, ağırlık ölçekleme, simülasyon). Atıf: Berg ve ark. (2026), "Sexual dimorphism in the complete Drosophila male central nervous system connectome", <em>Cell</em> 189(18):5504–5526.e15, doi:10.1016/j.cell.2026.08.015.</p>
+<p class="atif"><strong>Veri atfı.</strong> Kapaktaki grafik ve yazıdaki Male CNS sayıları, Male CNS v1.0 (erkek sinek merkezi sinir sistemi bağlantı haritası, lisans CC BY 4.0) verisinden hesaplanan sonuçlardır; veri üzerinde bu laboratuvar tarafından işleme yapılmıştır (devre çıkarımı, ağırlık ölçekleme, simülasyon). Atıf: Berg ve ark. (2026), "Sexual dimorphism in the complete Drosophila male central nervous system connectome", <em>Cell</em> 189(18):5504–5526.e15, doi:10.1016/j.cell.2026.08.015. Mantar cisimciği örnek videosu: Male CNS (Berg ve ark. 2026, CC BY 4.0); koku yanıtları DoOR (Münch ve Galizia 2016, CC BY-SA 4.0). Eve dönüş örnek videosu: Male CNS merkezi kompleks verisi (CC BY 4.0); pusula ve yol tümleci bileşenleri ekibin kendi sentetik modelidir. DoOR: DoOR.data (Münch ve Galizia), lisans CC BY-SA 4.0; Münch ve Galizia (2016), <em>Sci Rep</em> 6:21841.</p>
