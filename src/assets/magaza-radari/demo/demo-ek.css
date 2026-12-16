@@ -1,0 +1,5 @@
+/* Demo sayfasına eklenen tek öğe: tanıtım sayfasına dönüş bağlantısı (uygulama dosyasında yoktur). Yalnız uygulamanın renk değişkenleri. */
+.siteye-don{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:650;font-size:14px;text-decoration:none;box-shadow:var(--shadow)}
+.siteye-don:hover{border-color:var(--ink)}
+.siteye-don:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:860px){.siteye-don{right:12px;bottom:12px}}
