@@ -57,6 +57,6 @@ Bu başarısızlıklar gizlenecek kusurlar değil, sonraki deneylerin girdisi.
 
 Yazı, projenin herkese açık GitHub sayfasındaki sonuç özetine dayanıyor. O depo yalnızca tanıtım ve sonuç özetidir; kaynak kod, parametre dosyaları, ham veri ve bağlantı haritası türevi tablolar içermez.
 
-<p class="yazi-cta"><a class="btn btn--line" href="https://github.com/arastokdemir1/arge-sinek-beyni" target="_blank" rel="noopener">Proje sayfası (GitHub) <span aria-hidden="true">→</span></a></p>
+<p class="yazi-cta"><a class="btn btn--line" href="https://github.com/arastokdemir1/arge-noroplastik-beyin" target="_blank" rel="noopener">Proje sayfası (GitHub) <span aria-hidden="true">→</span></a></p>
 
 <p class="atif"><strong>Veri atfı.</strong> Kapaktaki grafik ve yazıdaki Male CNS sayıları, Male CNS v1.0 (erkek sinek merkezi sinir sistemi bağlantı haritası, lisans CC BY 4.0) verisinden hesaplanan sonuçlardır; veri üzerinde bu laboratuvar tarafından işleme yapılmıştır (devre çıkarımı, ağırlık ölçekleme, simülasyon). Atıf: Berg ve ark. (2026), "Sexual dimorphism in the complete Drosophila male central nervous system connectome", <em>Cell</em> 189(18):5504–5526.e15, doi:10.1016/j.cell.2026.08.015.</p>
