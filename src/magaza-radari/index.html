@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: false
 <html lang="tr" data-palet="1" data-tema="acik">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://iekdktdhhryqewvcrnmr.supabase.co/rest/v1/; base-uri 'none'; form-action 'self'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://iekdktdhhryqewvcrnmr.supabase.co/rest/v1/; frame-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Mağaza Radarı · CizgiFikrim</title>
@@ -28,7 +28,7 @@ eleventyExcludeFromCollections: false
 <meta name="twitter:description" content="Türkiye'deki e-ticaret mağazalarını altyapıya, sektöre ve şehre göre süzüp indirebileceğiniz liste. Yakında; erken kayıt açık.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mağaza Radarı · CizgiFikrim", "description": "Türkiye'deki e-ticaret mağazalarını altyapıya, sektöre ve şehre göre süzüp indirebileceğiniz liste. Yakında; erken kayıt açık.", "url": "https://cizgifikrim.net/magaza-radari/", "inLanguage": "tr", "publisher": {"@type": "Organization", "name": "CizgiFikrim", "url": "https://cizgifikrim.net", "email": "hello@cizgifikrim.net"}}</script>
 <script src="/assets/v1/magaza-radari/bas.js?v=a57b5a1483"></script>
-<link rel="stylesheet" href="/assets/v1/magaza-radari/radar.css?v=e029197c2f">
+<link rel="stylesheet" href="/assets/v1/magaza-radari/radar.css?v=636f6b1e28">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -71,31 +71,53 @@ eleventyExcludeFromCollections: false
   <section class="ui-sec" id="arayuz" aria-labelledby="arayuz-baslik">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Gerçek arayüz · Önizleme</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Canlı önizleme</p>
         <h2 id="arayuz-baslik">Ürünün arayüzüne bir bakış.</h2>
-        <p>Aşağıdaki ekranlar önizleme arayüzünden alındı. Ürün henüz yayında değil; mağaza adları, alan adları ve sayılar örnektir.</p>
+        <p>Aşağıdaki arayüz önizleme sürümüdür ve örnek veriyle çalışır; menüde gezin, süzün, çekmece açın. Ürün henüz yayında değil; mağaza adları, alan adları ve sayılar örnektir.</p>
       </div>
-      <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/pano-m.webp" width="780" height="1600"><img src="/assets/v1/magaza-radari/arayuz/pano.webp" width="1440" height="780" alt="Genel Bakış ekranı: bugünkü ve haftalık yeni mağaza sayısı, son 30 günün grafiği, altyapı, kategori ve şehir dağılımları" loading="lazy" decoding="async"></picture><figcaption>Genel Bakış: yeni mağaza sayıları ile altyapı, kategori ve şehir dağılımı · Önizleme, örnek veri</figcaption></figure>
-      <ol class="ui-list">
+      <div class="ui-bar">
+        <span class="ui-chip ui-chip--b">Canlı önizleme · örnek veri · deneyin</span>
+        <a class="btn btn-secondary" href="demo/" target="_blank" rel="noopener">Tam ekran aç</a>
+      </div>
+      <div class="ui-frame">
+        <div class="mock-bar" aria-hidden="true">
+          <span class="mock-dots"><i></i><i></i><i></i></span>
+          <span class="mock-title">Mağaza Radarı · önizleme</span>
+          <span class="tag-example">Örnek veri</span>
+        </div>
+        <iframe id="demo-cerceve" src="demo/" data-demo="demo/" title="Mağaza Radarı canlı önizleme arayüzü (örnek veri)" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads" allow="clipboard-write" width="1200" height="760"></iframe>
+        <a class="btn btn-primary ui-dene" href="demo/" target="_blank" rel="noopener">Arayüzü dene</a>
+      </div>
+      <ol class="ui-adimlar">
         <li class="ui-adim">
-          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>01</strong>/ 05</p><h3><span class="sr-only">Adım 1: </span>Radar yeni mağazayı bulur</h3><p>Yeni Mağazalar ekranı, son 14 günde radara giren mağazaları tarihe göre gruplar. Her satırda Yeni, Olası yeni ya da İlk görülme etiketi bulunur. Tarihler ipucudur, kesin bilgi değildir.</p></div>
-          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/yeni-m.webp" width="780" height="1600"><img src="/assets/v1/magaza-radari/arayuz/yeni.webp" width="1440" height="780" alt="Yeni Mağazalar ekranı: son 14 günde radara giren örnek mağazalar, tarihe göre gruplanmış" loading="lazy" decoding="async"></picture><figcaption>Yeni Mağazalar ekranı · Önizleme, örnek veri</figcaption></figure>
+          <p class="step-no" aria-hidden="true"><strong>01</strong>/ 05</p>
+          <h3><span class="sr-only">Adım 1: </span>Radar yeni mağazayı bulur</h3>
+          <p>Yeni Mağazalar ekranı, son 14 günde radara giren mağazaları tarihe göre gruplar. Etiketler: Yeni, Olası yeni, İlk görülme.</p>
+          <a class="ui-git" href="demo/" data-demo-rota="yeni" target="_blank" rel="noopener">Yeni Mağazalar ekranını aç</a>
         </li>
         <li class="ui-adim">
-          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>02</strong>/ 05</p><h3><span class="sr-only">Adım 2: </span>Süzün</h3><p>Mağazalar ekranında altyapı, kategori, şehir, işletme türü, iletişim kanalı türü, durum ve ilk görülme tarihine göre daraltın. Mağaza adı, alan adı, kategori ya da şehirle arayabilirsiniz.</p></div>
-          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/suz-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/suz.webp" width="1440" height="820" alt="Mağazalar ekranı: altyapı WooCommerce ve işletme türü Kurumsal süzgeçleriyle daraltılmış örnek mağaza tablosu" loading="lazy" decoding="async"></picture><figcaption>Mağazalar ekranı, süzgeçler açık · Önizleme, örnek veri</figcaption></figure>
-        </li>
-        <li class="ui-adim ui-adim--yan">
-          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>03</strong>/ 05</p><h3><span class="sr-only">Adım 3: </span>Ayrıntıya bakın</h3><p>Satıra tıklayınca sağdan çekmece açılır: kimlik bilgileri, tarih kanıtları, sitede izi görülen araçlar, ödeme, kargo ve pazarlama izleri. Şirket mağazasında, mağazanın kendi sitesinde herkese açık yayımladığı kurumsal kanal ve bilginin bulunduğu sayfa görünür. Şahıs mağazalarında yalnızca kanal türü ve iletişim sayfasının linki görünür.</p></div>
-          <figure class="ui-shot ui-shot--dar"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/detay-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/detay.webp" width="520" height="1225" alt="Mağaza ayrıntı çekmecesi: örnek bir şirket mağazasının kimliği, tarih kanıtları, sitede görülen araçlar ve kurumsal iletişim kanalı" loading="lazy" decoding="async"></picture><figcaption>Mağaza ayrıntı çekmecesi (örnek şirket kaydı) · Önizleme, örnek veri</figcaption></figure>
+          <p class="step-no" aria-hidden="true"><strong>02</strong>/ 05</p>
+          <h3><span class="sr-only">Adım 2: </span>Süzün</h3>
+          <p>Altyapı, kategori, şehir, işletme türü, kanal türü, durum ve ilk görülme tarihine göre daraltın; ad, alan adı, kategori ya da şehirle arayın.</p>
+          <a class="ui-git" href="demo/" data-demo-rota="magazalar" target="_blank" rel="noopener">Mağazalar ekranını aç</a>
         </li>
         <li class="ui-adim">
-          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>04</strong>/ 05</p><h3><span class="sr-only">Adım 4: </span>Alarm kurun, listeye ekleyin</h3><p>Alarm kuralı (altyapı, kategori, şehir, işletme türü, kanal türü) son 14 günde ilk kez görülen eşleşmeleri listeler. Mağazaları seçip bir listeye de ekleyebilirsiniz. Önizlemede eşleşmeler panelde görünür.</p></div>
-          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/alarm-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/alarm.webp" width="1440" height="615" alt="Alarmlar ekranı: İzmir Ticimax kuralı ve bu kurala uyan iki örnek eşleşme" loading="lazy" decoding="async"></picture><figcaption>Alarmlar ekranı · Önizleme, örnek veri</figcaption></figure>
+          <p class="step-no" aria-hidden="true"><strong>03</strong>/ 05</p>
+          <h3><span class="sr-only">Adım 3: </span>Ayrıntıya bakın</h3>
+          <p>Bir satıra tıklayınca çekmece açılır: kimlik, tarih kanıtları, sitede izi görülen araçlar. Şirket mağazasında herkese açık kurumsal kanal görünür; şahıs mağazalarında yalnızca kanal türü ve iletişim sayfasının linki.</p>
+          <a class="ui-git" href="demo/" data-demo-rota="magazalar" target="_blank" rel="noopener">Mağazalar ekranını aç</a>
         </li>
         <li class="ui-adim">
-          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>05</strong>/ 05</p><h3><span class="sr-only">Adım 5: </span>Dışa aktarın</h3><p>Dışa Aktar ekranı mevcut süzgeç sonucunu, seçtiğiniz mağazaları ya da bir listeyi CSV (Excel'de açılır) olarak verir. Dosyaya yalnızca kurumsal işletmelerin açık kanalları ve bilginin bulunduğu sayfa bağlantısı girer.</p></div>
-          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/disa-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/disa.webp" width="1440" height="780" alt="Dışa Aktar ekranı: CSV dosyasına girecek örnek kurumsal kanal satırları" loading="lazy" decoding="async"></picture><figcaption>Dışa Aktar ekranı · Önizleme, örnek veri</figcaption></figure>
+          <p class="step-no" aria-hidden="true"><strong>04</strong>/ 05</p>
+          <h3><span class="sr-only">Adım 4: </span>Alarm kurun, listeye ekleyin</h3>
+          <p>Alarm kuralı, son 14 günde ilk kez görülen eşleşmeleri listeler. Mağazaları seçip bir listeye de ekleyebilirsiniz.</p>
+          <a class="ui-git" href="demo/" data-demo-rota="alarmlar" target="_blank" rel="noopener">Alarmlar ekranını aç</a>
+        </li>
+        <li class="ui-adim">
+          <p class="step-no" aria-hidden="true"><strong>05</strong>/ 05</p>
+          <h3><span class="sr-only">Adım 5: </span>Dışa aktarın</h3>
+          <p>Süzgeç sonucunu, seçtiğiniz mağazaları ya da bir listeyi CSV (Excel'de açılır) olarak alın. Dosyaya yalnızca kurumsal işletmelerin açık kanalları ve bilginin bulunduğu sayfa bağlantısı girer.</p>
+          <a class="ui-git" href="demo/" data-demo-rota="disa-aktar" target="_blank" rel="noopener">Dışa Aktar ekranını aç</a>
         </li>
       </ol>
     </div>
@@ -103,15 +125,13 @@ eleventyExcludeFromCollections: false
 
   <section class="mcp-sec" id="mcp" aria-labelledby="mcp-baslik">
     <div class="wrap">
-      <div class="mcp-grid">
-        <div class="mcp-metin">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Önizleme · Yakında</p>
-          <h2 id="mcp-baslik">Claude ile sorgulayın (MCP)</h2>
-          <p>Ana üründe MCP desteği olacak. Claude'a “Bu hafta İzmir'de açılan Ticimax mağazalarını listele” yazın, cevap Radar'dan gelsin.</p>
-          <p>Arayüzle aynı veri, aynı iletişim kuralları. Önce Claude ile başlanacak; Codex ve Gemini sonra.</p>
-          <p class="mcp-not"><span class="ui-chip">Önizleme</span>MCP bağlantısı henüz yayında değildir. Görsel, önizleme arayüzündeki MCP sayfasıdır.</p>
-        </div>
-        <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/mcp-m.webp" width="724" height="1739"><img src="/assets/v1/magaza-radari/arayuz/mcp.webp" width="1120" height="539" alt="Önizleme arayüzündeki MCP sayfası: örnek istemler ve “Bu hafta İzmir'de açılan Ticimax mağazalarını listele” isteminin örnek yanıtı" loading="lazy" decoding="async"></picture><figcaption>MCP / Yapay zekâ sayfası: örnek istemler ve örnek yanıt · Önizleme, örnek veri</figcaption></figure>
+      <div class="mcp-metin">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Önizleme · Yakında</p>
+        <h2 id="mcp-baslik">Claude ile sorgulayın (MCP)</h2>
+        <p>Ana üründe MCP desteği olacak. Claude'a “Bu hafta İzmir'de açılan Ticimax mağazalarını listele” yazın, cevap Radar'dan gelsin.</p>
+        <p>Arayüzle aynı veri, aynı iletişim kuralları. Önce Claude ile başlanacak; Codex ve Gemini sonra.</p>
+        <p class="mcp-not"><span class="ui-chip">Önizleme</span>MCP bağlantısı henüz yayında değildir. MCP sayfası önizleme arayüzünde denenebilir.</p>
+        <a class="btn btn-secondary" href="demo/" data-demo-rota="mcp" target="_blank" rel="noopener">MCP ekranını dene</a>
       </div>
     </div>
   </section>
@@ -354,6 +374,7 @@ eleventyExcludeFromCollections: false
 </dialog>
 <script src="/assets/v1/magaza-radari/kayit.js?v=99f6e760d9"></script>
 <script src="/assets/v1/magaza-radari/anim.js?v=1fe7c19067"></script>
+<script src="/assets/v1/magaza-radari/demo-baglanti.js?v=f18d04084d"></script>
 
 </body>
 </html>

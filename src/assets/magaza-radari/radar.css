@@ -134,24 +134,31 @@ main{padding-bottom:clamp(64px,5.6vw,80px)}
 .platforms ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 10px;margin-top:14px}
 .platforms li{padding:8px 16px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:15px;letter-spacing:-.01em}
 
-/* ── Gerçek arayüz (önizleme ekran görüntüleri) ve MCP ── */
+/* ── Canlı arayüz (önizleme, iframe) ve MCP ── */
 .ui-sec{padding-top:clamp(40px,3.4vw,48px)}
 .ui-chip{display:inline-flex;align-items:center;margin-right:10px;padding:3px 12px;border-radius:var(--r-pill);border:1px dashed var(--line-strong);font-size:12.5px;font-weight:700;color:var(--muted);vertical-align:middle}
-.ui-shot{margin:0;border-radius:var(--r-xl);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
-.ui-shot picture,.ui-shot img{display:block;width:100%;height:auto}
-.ui-shot figcaption{padding:12px 20px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted)}
-.ui-list{list-style:none;display:grid;gap:clamp(48px,5.4vw,80px);margin-top:clamp(48px,5.4vw,80px)}
-.ui-adim{display:grid;gap:24px;min-width:0}
-.ui-metin{max-width:680px}
-.ui-adim h3{font-size:clamp(24px,2.4vw,30px);margin-top:16px}
-.ui-adim .ui-metin p:not(.step-no){color:var(--muted);margin-top:10px;font-size:17px}
-.ui-adim--yan{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,4vw,64px);align-items:start}
-.ui-adim--yan .ui-metin{padding-top:8px}
-.mcp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ui-chip--b{margin-right:0;font-size:14px;padding:6px 14px}
+.ui-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ui-frame{position:relative;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.ui-frame iframe{display:block;width:100%;height:clamp(560px,62vw,760px);border:0;background:var(--surface)}
+.ui-dene{display:none}
+.ui-adimlar{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:clamp(32px,3.4vw,48px)}
+.ui-adim{display:flex;flex-direction:column;gap:8px;min-width:0;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);padding:20px}
+.ui-adim h3{font-size:19px;line-height:1.25}
+.ui-adim p:not(.step-no){color:var(--muted);font-size:14.5px}
+.ui-adim .step-no strong{font-size:24px}
+.ui-git{margin-top:auto;padding-top:8px;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.mcp-metin{max-width:680px}
 .mcp-metin h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin-top:16px}
 .mcp-metin p:not(.eyebrow){color:var(--muted);font-size:18px;margin-top:16px}
 .mcp-metin .mcp-not{font-size:15px}
-@media (max-width:860px){.ui-adim--yan,.mcp-grid{grid-template-columns:1fr}}
+.mcp-metin .btn{margin-top:24px}
+@media (max-width:1100px){.ui-adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .ui-frame iframe{height:460px;pointer-events:none}
+  .ui-dene{display:inline-flex;position:absolute;left:50%;bottom:20px;transform:translateX(-50%);box-shadow:var(--shadow)}
+}
+@media (max-width:560px){.ui-adimlar{grid-template-columns:1fr}}
 
 /* ── Ürün maketi ── */
 main > .mock-sec{padding-top:clamp(40px,3.4vw,48px)}
