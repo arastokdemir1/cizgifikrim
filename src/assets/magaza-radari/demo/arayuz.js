@@ -610,6 +610,8 @@ function tusBas(e) {
 function disTik(e) { if ((T.zil || T.kul) && !icinde(e.target, "acilir-kap")) { T.zil = false; T.kul = false; ustCiz(); } }
 function basla() {
   T.rota = rotaOku(); temaUygula(); kabuk(); kabukDurum();
+  var atla = doc.getElementById("atla");
+  if (atla) atla.addEventListener("click", function (e) { if (e.preventDefault) e.preventDefault(); if (ANA && ANA.focus) ANA.focus(); });
   g.addEventListener("hashchange", function () { ciz(); if (ANA.focus) ANA.focus(); });
   doc.addEventListener("keydown", tusBas); doc.addEventListener("click", disTik);
   yukle();
