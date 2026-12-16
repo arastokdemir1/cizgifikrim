@@ -28,7 +28,7 @@ eleventyExcludeFromCollections: false
 <meta name="twitter:description" content="Türkiye'deki e-ticaret mağazalarını altyapıya, sektöre ve şehre göre süzüp indirebileceğiniz liste. Yakında; erken kayıt açık.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mağaza Radarı · CizgiFikrim", "description": "Türkiye'deki e-ticaret mağazalarını altyapıya, sektöre ve şehre göre süzüp indirebileceğiniz liste. Yakında; erken kayıt açık.", "url": "https://cizgifikrim.net/magaza-radari/", "inLanguage": "tr", "publisher": {"@type": "Organization", "name": "CizgiFikrim", "url": "https://cizgifikrim.net", "email": "hello@cizgifikrim.net"}}</script>
 <script src="/assets/v1/magaza-radari/bas.js?v=a57b5a1483"></script>
-<link rel="stylesheet" href="/assets/v1/magaza-radari/radar.css?v=4912120963">
+<link rel="stylesheet" href="/assets/v1/magaza-radari/radar.css?v=e029197c2f">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -68,52 +68,36 @@ eleventyExcludeFromCollections: false
     </div>
   </section>
 
-  <section class="mock-sec" aria-labelledby="maket-baslik">
+  <section class="ui-sec" id="arayuz" aria-labelledby="arayuz-baslik">
     <div class="wrap">
-      <h2 id="maket-baslik" class="sr-only">Mağaza Radarı örnek görünüm</h2>
-      <figure class="mock">
-        <div class="mock-bar" aria-hidden="true">
-          <span class="mock-dots"><i></i><i></i><i></i></span>
-          <span class="mock-title">Mağaza Radarı · Mağaza ara · deneyebilirsiniz</span>
-          <span class="tag-example">Örnek görünüm</span>
-        </div>
-        <div class="mock-body" id="radar">
-          <div class="filters" role="group" aria-labelledby="filtre-baslik">
-            <p class="filters-title" id="filtre-baslik">Filtreler</p>
-            <div class="f-field"><label for="f-altyapi">Altyapı</label><div class="f-wrap is-set"><select id="f-altyapi" data-k="altyapi"><option>Tümü</option><option>Shopify</option><option selected>ikas</option><option>Ticimax</option><option>IdeaSoft</option><option>T-Soft</option><option>WooCommerce</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div></div>
-            <div class="f-field"><label for="f-sektor">Sektör</label><div class="f-wrap is-set"><select id="f-sektor" data-k="sektor"><option>Tümü</option><option selected>Kozmetik</option><option>Giyim</option><option>Ev & Yaşam</option><option>Gıda</option><option>Elektronik</option><option>Anne & Bebek</option><option>Spor</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div></div>
-            <div class="f-field"><label for="f-sehir">Şehir</label><div class="f-wrap is-set"><select id="f-sehir" data-k="sehir"><option>Tümü</option><option>İstanbul</option><option>Ankara</option><option selected>İzmir</option><option>Bursa</option><option>Antalya</option><option>Konya</option><option>Adana</option><option>Kayseri</option><option>Eskişehir</option><option>Gaziantep</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div></div>
-            <div class="f-field"><label for="f-tarih">İlk görülme</label><div class="f-wrap"><select id="f-tarih" data-k="tarih"><option selected>Tümü</option><option>Son 7 gün</option><option>Son 30 gün</option><option>Son 90 gün</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div></div>
-            <button type="button" class="f-reset" id="f-reset">Filtreleri temizle</button>
-          </div>
-          <div class="results">
-            <div class="results-head">
-              <p class="results-count" id="sonuc"><span aria-hidden="true">Sonuç: <span id="sonuc-n">487</span> mağaza</span><span class="sr-only" id="sonuc-sr" aria-live="polite" aria-atomic="true"></span><small id="sonuc-ozet">ikas · Kozmetik · İzmir · örnek sayı</small></p>
-              <button type="button" class="dl-btn" id="indir"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10"/></svg>Excel indir</button>
-            </div>
-            <div class="toolbar">
-              <div class="search"><label for="ara" class="sr-only">Mağaza adı ara</label><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="ara" type="search" placeholder="Mağaza adı ara" autocomplete="off" spellcheck="false"></div>
-              <div class="sort-m f-wrap"><label for="sirala" class="sr-only">Sırala</label><select id="sirala"><option value="yeni">Sırala: Yeni görülen önce</option><option value="ad-asc">Mağaza adı A–Z</option><option value="ad-desc">Mağaza adı Z–A</option><option value="sehir-asc">Şehir A–Z</option><option value="sehir-desc">Şehir Z–A</option></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div>
-            </div>
-            <p class="tikla-ipucu">Ayrıntı için mağazaya tıklayın.</p>
-            <table class="table">
-              <caption class="sr-only">Örnek sonuç satırları. Mağaza adları ve iletişim bilgileri hayalidir.</caption>
-              <thead><tr><th scope="col" data-sort="ad" aria-sort="none"><button type="button" class="th-sort">Mağaza<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 4-4M8 2v12"/></svg></button></th><th scope="col" class="col-plat">Altyapı</th><th scope="col" class="col-city" data-sort="sehir" aria-sort="none"><button type="button" class="th-sort">Şehir<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 4-4M8 2v12"/></svg></button></th><th scope="col">E-posta</th><th scope="col" class="col-phone">Telefon</th><th scope="col" class="col-ac"><span class="sr-only">Ayrıntı</span></th></tr></thead>
-              <tbody id="satirlar">
-                <tr class="r-main"><td class="store"><span class="store-name"><b>Örnek Kozmetik</b><span class="new">Yeni</span></span><span class="s-d">ornekkozmetik.example · Kozmetik</span><span class="s-m">ikas · İzmir · Kozmetik</span></td><td class="col-plat"><span class="chip">ikas</span></td><td class="col-city">İzmir</td><td class="col-mail"><div class="mail"><span>info@ornekkozmetik.example</span></div></td><td class="col-phone mono">0232 000 00 01</td><td class="col-ac"></td></tr>
-                <tr class="r-main"><td class="store"><span class="store-name"><b>Örnek Cilt Bakım</b><span class="new olasi">Olası yeni</span></span><span class="s-d">ornekciltbakim.example · Kozmetik</span><span class="s-m">ikas · İzmir · Kozmetik</span></td><td class="col-plat"><span class="chip">ikas</span></td><td class="col-city">İzmir</td><td class="col-mail"><div class="mail"><span>destek@ornekciltbakim.example</span></div></td><td class="col-phone mono">0232 000 00 03</td><td class="col-ac"></td></tr>
-                <tr class="r-main"><td class="store"><span class="store-name"><b>Deneme Güzellik</b><span class="new">Yeni</span></span><span class="s-d">denemeguzellik.example · Kozmetik</span><span class="s-m">ikas · İzmir · Kozmetik</span></td><td class="col-plat"><span class="chip">ikas</span></td><td class="col-city">İzmir</td><td class="col-mail"><div class="mail"><span>merhaba@denemeguzellik.example</span></div></td><td class="col-phone mono">0232 000 00 02</td><td class="col-ac"></td></tr>
-                <tr class="r-main m-hide"><td class="store"><span class="store-name"><b>Taslak Parfüm</b><span class="new olasi">Olası yeni</span></span><span class="s-d">taslakparfum.example · Kozmetik</span><span class="s-m">ikas · İzmir · Kozmetik</span></td><td class="col-plat"><span class="chip">ikas</span></td><td class="col-city">İzmir</td><td class="col-mail"><div class="mail"><span>info@taslakparfum.example</span></div></td><td class="col-phone mono">0232 000 00 04</td><td class="col-ac"></td></tr>
-                <tr class="r-main m-hide"><td class="store"><span class="store-name"><b>Model Sabun Evi</b><span class="new ilk">İlk görülme</span></span><span class="s-d">modelsabunevi.example · Kozmetik</span><span class="s-m">ikas · İzmir · Kozmetik</span></td><td class="col-plat"><span class="chip">ikas</span></td><td class="col-city">İzmir</td><td class="col-mail"><div class="mail"><span>siparis@modelsabunevi.example</span></div></td><td class="col-phone mono">0232 000 00 05</td><td class="col-ac"></td></tr>
-                <tr class="r-main m-hide"><td class="store"><span class="store-name"><b>Örnek Doğal Bakım</b><span class="new ilk">İlk görülme</span></span><span class="s-d">ornekdogalbakim.example · Kozmetik</span><span class="s-m">ikas · İzmir · Kozmetik</span></td><td class="col-plat"><span class="chip">ikas</span></td><td class="col-city">İzmir</td><td class="col-mail"><div class="mail"><span>iletisim@ornekdogalbakim.example</span></div></td><td class="col-phone mono">0232 000 00 06</td><td class="col-ac"></td></tr>
-              </tbody>
-            </table>
-            <p class="detay-not">Ana sayfa kodunda görünmüyor, kullanılmadığı anlamına gelmez; mağazanın etiket yöneticisinde (GTM) kurulu olabilir. Shopify mağazalarında iletişim ve ek bilgi toplanmaz (“—”). Bu görünümdeki satırların hepsi örnek veridir.</p>
-          </div>
-        </div>
-        <figcaption class="mock-foot"><span>Örnek görünüm. Mağaza adları, alan adları, sayılar ve iletişim bilgileri hayalidir.</span><span id="gosterilen">İlk 6 satır gösteriliyor</span></figcaption>
-      </figure>
-      <div class="toast" id="toast" role="status" aria-live="polite"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span id="toast-metin"></span></div>
+      <div class="sec-head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Gerçek arayüz · Önizleme</p>
+        <h2 id="arayuz-baslik">Ürünün arayüzüne bir bakış.</h2>
+        <p>Aşağıdaki ekranlar önizleme arayüzünden alındı. Ürün henüz yayında değil; mağaza adları, alan adları ve sayılar örnektir.</p>
+      </div>
+      <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/pano-m.webp" width="780" height="1600"><img src="/assets/v1/magaza-radari/arayuz/pano.webp" width="1440" height="780" alt="Genel Bakış ekranı: bugünkü ve haftalık yeni mağaza sayısı, son 30 günün grafiği, altyapı, kategori ve şehir dağılımları" loading="lazy" decoding="async"></picture><figcaption>Genel Bakış: yeni mağaza sayıları ile altyapı, kategori ve şehir dağılımı · Önizleme, örnek veri</figcaption></figure>
+      <ol class="ui-list">
+        <li class="ui-adim">
+          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>01</strong>/ 05</p><h3><span class="sr-only">Adım 1: </span>Radar yeni mağazayı bulur</h3><p>Yeni Mağazalar ekranı, son 14 günde radara giren mağazaları tarihe göre gruplar. Her satırda Yeni, Olası yeni ya da İlk görülme etiketi bulunur. Tarihler ipucudur, kesin bilgi değildir.</p></div>
+          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/yeni-m.webp" width="780" height="1600"><img src="/assets/v1/magaza-radari/arayuz/yeni.webp" width="1440" height="780" alt="Yeni Mağazalar ekranı: son 14 günde radara giren örnek mağazalar, tarihe göre gruplanmış" loading="lazy" decoding="async"></picture><figcaption>Yeni Mağazalar ekranı · Önizleme, örnek veri</figcaption></figure>
+        </li>
+        <li class="ui-adim">
+          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>02</strong>/ 05</p><h3><span class="sr-only">Adım 2: </span>Süzün</h3><p>Mağazalar ekranında altyapı, kategori, şehir, işletme türü, iletişim kanalı türü, durum ve ilk görülme tarihine göre daraltın. Mağaza adı, alan adı, kategori ya da şehirle arayabilirsiniz.</p></div>
+          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/suz-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/suz.webp" width="1440" height="820" alt="Mağazalar ekranı: altyapı WooCommerce ve işletme türü Kurumsal süzgeçleriyle daraltılmış örnek mağaza tablosu" loading="lazy" decoding="async"></picture><figcaption>Mağazalar ekranı, süzgeçler açık · Önizleme, örnek veri</figcaption></figure>
+        </li>
+        <li class="ui-adim ui-adim--yan">
+          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>03</strong>/ 05</p><h3><span class="sr-only">Adım 3: </span>Ayrıntıya bakın</h3><p>Satıra tıklayınca sağdan çekmece açılır: kimlik bilgileri, tarih kanıtları, sitede izi görülen araçlar, ödeme, kargo ve pazarlama izleri. Şirket mağazasında, mağazanın kendi sitesinde herkese açık yayımladığı kurumsal kanal ve bilginin bulunduğu sayfa görünür. Şahıs mağazalarında yalnızca kanal türü ve iletişim sayfasının linki görünür.</p></div>
+          <figure class="ui-shot ui-shot--dar"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/detay-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/detay.webp" width="520" height="1225" alt="Mağaza ayrıntı çekmecesi: örnek bir şirket mağazasının kimliği, tarih kanıtları, sitede görülen araçlar ve kurumsal iletişim kanalı" loading="lazy" decoding="async"></picture><figcaption>Mağaza ayrıntı çekmecesi (örnek şirket kaydı) · Önizleme, örnek veri</figcaption></figure>
+        </li>
+        <li class="ui-adim">
+          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>04</strong>/ 05</p><h3><span class="sr-only">Adım 4: </span>Alarm kurun, listeye ekleyin</h3><p>Alarm kuralı (altyapı, kategori, şehir, işletme türü, kanal türü) son 14 günde ilk kez görülen eşleşmeleri listeler. Mağazaları seçip bir listeye de ekleyebilirsiniz. Önizlemede eşleşmeler panelde görünür.</p></div>
+          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/alarm-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/alarm.webp" width="1440" height="615" alt="Alarmlar ekranı: İzmir Ticimax kuralı ve bu kurala uyan iki örnek eşleşme" loading="lazy" decoding="async"></picture><figcaption>Alarmlar ekranı · Önizleme, örnek veri</figcaption></figure>
+        </li>
+        <li class="ui-adim">
+          <div class="ui-metin"><p class="step-no" aria-hidden="true"><strong>05</strong>/ 05</p><h3><span class="sr-only">Adım 5: </span>Dışa aktarın</h3><p>Dışa Aktar ekranı mevcut süzgeç sonucunu, seçtiğiniz mağazaları ya da bir listeyi CSV (UTF-8) olarak verir. Dosyaya yalnızca kurumsal işletmelerin açık kanalları ve bilginin bulunduğu sayfa bağlantısı girer.</p></div>
+          <figure class="ui-shot"><picture><source media="(max-width:640px)" srcset="/assets/v1/magaza-radari/arayuz/disa-m.webp" width="780" height="1688"><img src="/assets/v1/magaza-radari/arayuz/disa.webp" width="1440" height="780" alt="Dışa Aktar ekranı: CSV dosyasına girecek örnek kurumsal kanal satırları" loading="lazy" decoding="async"></picture><figcaption>Dışa Aktar ekranı · Önizleme, örnek veri</figcaption></figure>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -354,8 +338,7 @@ eleventyExcludeFromCollections: false
   <div class="kvkk-foot"><button type="button" class="btn btn-primary btn-sm" data-kvkk-kapat>Kapat</button></div>
 </dialog>
 <script src="/assets/v1/magaza-radari/kayit.js?v=99f6e760d9"></script>
-<script src="/assets/v1/magaza-radari/anim.js?v=e62917af7d"></script>
-<script src="/assets/v1/magaza-radari/radar.js?v=2ed9f49745"></script>
+<script src="/assets/v1/magaza-radari/anim.js?v=1fe7c19067"></script>
 
 </body>
 </html>
