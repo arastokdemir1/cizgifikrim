@@ -1,0 +1,31 @@
+---
+layout: layouts/v5.njk
+pagination:
+  data: blogEtiketler
+  size: 1
+  alias: e
+permalink: "/blog/etiket/{{ e.slug }}/"
+eleventyComputed:
+  title: "{{ e.ad }} yazıları · Blog · CizgiFikrim"
+  description: "CizgiFikrim blogunda {{ e.ad }} etiketli yazılar."
+  etiketAd: "{{ e.ad }}"
+v5Sayfa: blog
+v5Css: ['blog']
+noindex: true
+sitemap: false
+og: /assets/v1/img/og/blog.png
+---
+{%- set yazilar = collections.blogyazi | reverse -%}
+<section class="wrap blog-ust" aria-labelledby="blog-h">
+  <p class="blog-et">Blog · Etiket</p>
+  <h1 id="blog-h">{{ e.ad }}</h1>
+  <p class="lead">{{ e.adet }} yazı. <a href="/blog/">Tüm yazılar</a></p>
+</section>
+{% include "partials/blog-etiketler.njk" %}
+<section class="wrap" aria-label="Yazılar">
+  <ul class="blog-liste" role="list">
+  {%- for y in yazilar %}{% if y.data.etiket == e.ad %}
+    {% include "partials/blog-kart.njk" %}
+  {%- endif %}{% endfor %}
+  </ul>
+</section>

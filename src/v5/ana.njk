@@ -108,19 +108,24 @@ og: /assets/v1/img/og/tr-home.png
 
 {%- set sonYazilar = collections.blogyazi | reverse -%}
 {%- if sonYazilar.length %}
+{%- set sonAdet = 3 if sonYazilar.length >= 3 else sonYazilar.length %}
 <section class="wrap blog-serit" aria-labelledby="son-yazilar-h">
   <div class="blog-serit__ust"><h2 id="son-yazilar-h">Son yazılar</h2><a href="/blog/">Tüm yazılar <span aria-hidden="true">→</span></a></div>
-  <ul class="blog-liste blog-liste--serit" role="list">
+  {%- if sonYazilar.length == 1 %}
+  <ul class="blog-liste" role="list">{% set y = sonYazilar[0] %}{% include "partials/blog-kart.njk" %}</ul>
+  {%- else %}
+  <ul class="blog-liste blog-liste--serit blog-liste--n{{ sonAdet }}" role="list">
   {%- for y in sonYazilar %}{% if loop.index <= 3 %}
     <li><article class="kart kart--kucuk">
       <a class="kart__kapak" href="{{ y.url }}" tabindex="-1" aria-hidden="true">{% gorsel y.data.kapak, "", "(min-width: 900px) 30vw, 100vw", [480, 960] %}</a>
       <div class="kart__ic">
-        <p class="meta"><span class="etiket">{{ y.data.etiket }}</span><time datetime="{{ y.data.tarihISO }}">{{ y.data.tarihYazi }}</time></p>
+        <p class="meta"><a class="etiket" href="{{ y.data.etiketUrl }}">{{ y.data.etiket }}</a><time datetime="{{ y.data.tarihISO }}">{{ y.data.tarihYazi }}</time></p>
         <h3><a href="{{ y.url }}">{{ y.data.title }}</a></h3>
       </div>
     </article></li>
   {%- endif %}{% endfor %}
   </ul>
+  {%- endif %}
 </section>
 {%- endif %}
 

@@ -4,6 +4,7 @@ description: "Mağaza Radarı için hazırladığımız yeni arayüzün örnek v
 date: 2026-12-16
 etiket: Mağaza Radarı
 okuma: 3
+kapakOg: /assets/v1/img/og/blog-magaza-radari-yeni-arayuz.png
 kapak: src/assets/img/blog/magaza-radari-kapak.png
 kapakAlt: "Mağaza Radarı örnek arayüzü: genel bakış sayfası, kurgusal örnek veriyle"
 ---

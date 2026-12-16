@@ -5,6 +5,7 @@ description: "CizgiFikrim'in ürünleri, hizmetleri ve çalışmaları hakkında
 permalink: /blog/
 v5Sayfa: blog
 v5Css: ['blog']
+og: /assets/v1/img/og/blog.png
 ---
 {%- set yazilar = collections.blogyazi | reverse -%}
 <section class="wrap blog-ust" aria-labelledby="blog-h">
@@ -12,18 +13,11 @@ v5Css: ['blog']
   <h1 id="blog-h">Yapıp öğrendiklerimiz.</h1>
   <p class="lead">Ürünlerimizden, hizmetlerimizden ve çalışmalarımızdan kısa yazılar. Yeni yazılar için <a href="/blog/feed.xml">RSS</a>.</p>
 </section>
+{% include "partials/blog-etiketler.njk" %}
 <section class="wrap" aria-label="Yazılar">
   <ul class="blog-liste" role="list">
   {%- for y in yazilar %}
-    <li><article class="kart">
-      <a class="kart__kapak" href="{{ y.url }}" tabindex="-1" aria-hidden="true">{% gorsel y.data.kapak, "", "(min-width: 900px) 40vw, 100vw", [480, 960] %}</a>
-      <div class="kart__ic">
-        <p class="meta"><span class="etiket">{{ y.data.etiket }}</span><time datetime="{{ y.data.tarihISO }}">{{ y.data.tarihYazi }}</time><span>{{ y.data.okuma }} dk okuma</span></p>
-        <h2><a href="{{ y.url }}">{{ y.data.title }}</a></h2>
-        <p class="aciklama">{{ y.data.description }}</p>
-        <a class="devam" href="{{ y.url }}">Yazıyı oku <span aria-hidden="true">→</span></a>
-      </div>
-    </article></li>
+    {% include "partials/blog-kart.njk" %}
   {%- endfor %}
   </ul>
 </section>
