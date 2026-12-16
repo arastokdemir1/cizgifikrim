@@ -1,6 +1,6 @@
 ---
 title: "Mağaza Radarı: yeni arayüz ve her sabah e-posta özeti"
-description: "Mağaza Radarı için hazırladığımız yeni arayüzün örnek veriyle çalışan önizlemesi ve planladığımız günlük e-posta özeti."
+description: "Mağaza Radarı için hazırladığımız yeni arayüzün örnek veriyle çalışan önizlemesi ve planladığımız günlük e-posta özeti hakkında kısa bir yazı."
 date: 2026-12-16
 etiket: Mağaza Radarı
 okuma: 3
