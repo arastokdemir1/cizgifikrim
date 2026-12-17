@@ -234,7 +234,7 @@
     var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
-    toast('Örnek dosya indirildi. Gerçek liste açılışta.');
+    toast('Örnek dosya indirildi. Gerçek liste abonelikle indirilir.');
   });
 
   render();

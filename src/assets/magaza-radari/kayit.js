@@ -126,10 +126,10 @@
   var tl=new Intl.NumberFormat('tr-TR');
   function showSuccess(paket, sira, fiyat, email){
     var p=PAKET[paket]||PAKET.radar, text, label;
-    if(paket==='hp'){ text='Kaydınız alındı. Sistem açılınca e-postayla haber vereceğiz.'; label='Kayıt'; }
-    else if(paket==='radar'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. Radar ilk 12 ay ayda 399 TL. Sistem açılınca e-postayla haber vereceğiz.'; label='Radar · erken kayıt sırası '+sira; }
-    else if(paket==='radar'){ text='Kontenjan dolduğu için kaydınız Radar 749 TL/ay\'dan alındı. Sistem açılınca haber vereceğiz.'; label='Radar · 749 TL/ay'; }
-    else { var f=tl.format(typeof fiyat==='number'?fiyat:p.fiyat); text=p.ad+' paketi için kaydınız alındı ('+f+' TL/ay). Sistem açılınca e-postayla haber vereceğiz.'; label=p.ad+' · '+f+' TL/ay'; }
+    if(paket==='hp'){ text='Kaydınız alındı. Ödeme bağlantısı e-postanıza gönderilecek.'; label='Kayıt'; }
+    else if(paket==='radar'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. Radar ilk 12 ay ayda 399 TL. Ödeme bağlantısı e-postanıza gönderilecek.'; label='Radar · erken kayıt sırası '+sira; }
+    else if(paket==='radar'){ text='Kontenjan dolduğu için kaydınız Radar 749 TL/ay\'dan alındı. Ödeme bağlantısı e-postanıza gönderilecek.'; label='Radar · 749 TL/ay'; }
+    else { var f=tl.format(typeof fiyat==='number'?fiyat:p.fiyat); text=p.ad+' paketi için kaydınız alındı ('+f+' TL/ay). Ödeme bağlantısı e-postanıza gönderilecek.'; label=p.ad+' · '+f+' TL/ay'; }
     $('basari-baslik').textContent='Teşekkürler!'; $('basari-metin').textContent=text;
     $('basari-plan').textContent=label; $('basari-eposta').textContent=email;
     swap(form,success,function(){ success.focus(); });
