@@ -1,0 +1,16 @@
+/* Yasal ve kurumsal sayfalar (Mağaza Radarı): radar.css'in değişkenlerini kullanır */
+.yasal{padding-block:clamp(40px,6vw,88px)}
+.yasal-ic{max-width:760px}
+.yasal h1{font-size:clamp(30px,4vw,46px);line-height:1.1}
+.yasal .meta{margin-top:12px;font-size:15px;color:var(--muted)}
+.yasal h2{font-size:22px;line-height:1.25;margin-top:36px}
+.yasal p,.yasal li{margin-top:10px;font-size:16.5px;line-height:1.7;color:var(--muted)}
+.yasal strong{color:var(--ink)}
+.yasal ul{margin:6px 0 0;padding-left:22px}
+.yasal li{margin-top:6px}
+.yasal a{color:var(--ink);font-weight:700;text-underline-offset:4px}
+.yasal .kvkk-sub{font-size:15px}
+.yasal-tablo{width:100%;margin-top:14px;border-collapse:collapse;font-size:15.5px}
+.yasal-tablo th,.yasal-tablo td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);color:var(--ink)}
+.yasal-tablo thead th{font-size:13.5px;color:var(--muted);font-weight:700}
+@media (max-width:640px){.yasal-tablo{font-size:14px}.yasal-tablo th,.yasal-tablo td{padding:8px 6px}}

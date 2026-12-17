@@ -417,6 +417,9 @@ fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
 .footer nav{display:flex;flex-wrap:wrap;gap:4px 8px}
 .footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:650;text-underline-offset:4px}
 .footer nav a:hover{text-decoration-thickness:2px}
+.footer-yasal{display:flex;flex-direction:column;gap:8px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.footer-yasal nav a{font-size:14.5px;font-weight:600}
+.odeme-not{font-size:14px;font-weight:600}
 
 /* ── Duyarlı ── */
 @media (max-width:1000px){
