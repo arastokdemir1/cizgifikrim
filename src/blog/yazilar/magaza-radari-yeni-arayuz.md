@@ -20,7 +20,7 @@ Planımız şu: Radar her gün yeni mağaza ekleyecek ve kurallarınıza uyan ye
 
 ## Hangi bilgi görünecek
 
-Şirket mağazalarında, mağazanın kendi sitesinde herkese açık yayımladığı kurumsal kanallar görünecek. Şahıs mağazalarında yalnızca kanal türü ve iletişim sayfasının linki görünecek. KVKK nedeniyle şahıs işletmelerinin iletişim bilgilerini yazamıyoruz ama iletişim bilgilerini içeren sayfanın linkini paylaşıyoruz.
+Şirket mağazalarında, mağazanın kendi sitesinde herkese açık yayımladığı kurumsal kanallar görünecek. Şahıs mağazalarında ve kurumsal iletişimi doğrulanamayan mağazalarda yalnızca kanal türü ve iletişim sayfasının linki görünür. KVKK nedeniyle şahıs işletmelerinin iletişim bilgilerini yazamıyoruz ama iletişim bilgilerini içeren sayfanın linkini paylaşıyoruz.
 
 ## Fiyat
 
