@@ -7,7 +7,7 @@ var PLATFORMLAR = ["Ticimax", "IdeaSoft", "WooCommerce", "Shopify"];
 var KATEGORILER = ["Giyim", "Kozmetik", "Ev ve yaşam", "Gıda", "Elektronik", "Spor", "Bebek ve çocuk", "Takı ve aksesuar", "Evcil hayvan", "Kitap ve hobi"];
 var SEHIRLER = ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Gaziantep", "Adana", "Eskişehir", "Trabzon", "Mersin", "Kayseri"];
 var KANALLAR = { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp", adres: "Adres" };
-var GRUPLAR = { kurumsal: "Kurumsal", kisisel: "Şahıs", belirsiz: "Belirsiz" };
+var GRUPLAR = { kurumsal: "Kurumsal", dogrulanmadi: "Kurumsal iletişimi doğrulanmadı" };
 var DURUMLAR = { yeni: "Yeni", olasi: "Olası yeni", ilk: "İlk görülme" };
 var ARACLAR = [["eposta", "E-posta aracı"], ["reklam", "Reklam etiketi"], ["analitik", "Analitik"], ["canlidestek", "Canlı destek"], ["whatsapp", "WhatsApp düğmesi"], ["pazaryeri", "Pazaryeri bağlantısı"]];
 var PAKETLER = {
@@ -30,7 +30,7 @@ function gunFark(a, b) { return Math.round((new Date(a + "T00:00:00Z") - new Dat
 function trTarih(iso) { var p = String(iso).split("-"); return p[2] + "." + p[1] + "." + p[0]; }
 
 /* ~150 KURGUSAL mağaza. Gerçek ad/alan/e-posta/telefon yok; alan adları .example.
-   Şahıs/belirsiz kanallarda `deger` alanı VERİDE de yoktur (yalnız tür + kaynak_url). */
+   Kurumsal iletişimi doğrulanmamış kanallarda `deger` alanı VERİDE de yoktur (yalnız tür + kaynak_url). */
 function veriUret() {
   var r = tohum(20261216), n = 150, out = [];
   var ON = ["Kuzey", "Deniz", "Orman", "Güneş", "Bulut", "Çınar", "Lale", "Pınar", "Toprak", "Rüzgar", "Yıldız", "Nehir", "Gül", "Zeytin", "Badem", "Defne", "Kiraz", "Mercan", "İpek", "Kilim", "Ahşap", "Bakır", "Sedir", "Menekşe"];
@@ -40,7 +40,7 @@ function veriUret() {
   for (var i = 0; i < n; i++) {
     var ad = sec(ON) + " " + sec(SON), alan = kat(ad).replace(/ /g, "-") + "-" + (i + 1) + ".example";
     var pr = r(), platform = pr < .35 ? "Ticimax" : pr < .55 ? "IdeaSoft" : pr < .8 ? "WooCommerce" : "Shopify";
-    var gr = r(), grup = gr < .42 ? "kurumsal" : gr < .78 ? "kisisel" : "belirsiz";
+    var gr = r(), grup = gr < .42 ? "kurumsal" : "dogrulanmadi";
     var dr = r(), durum = dr < .4 ? "yeni" : dr < .65 ? "olasi" : "ilk";
     var gun = Math.floor(r() * 60), ilk = gunEkle(BUGUN, -gun);
     var sehir = sec(SEHIRLER), neden = [];
@@ -117,7 +117,7 @@ function csvKac(v) {
 }
 /* CSV: YALNIZ kurumsal mağazaların açık kanalları + kaynak linkleri. */
 function csvUret(magazalar, limit) {
-  var satirlar = [], haric = { kisisel: 0, belirsiz: 0, toplanmaz: 0 }, kurumsal = 0;
+  var satirlar = [], haric = { dogrulanmadi: 0, toplanmaz: 0 }, kurumsal = 0;
   magazalar.forEach(function (m) {
     if (m.toplanmaz) { haric.toplanmaz++; return; }
     if (m.grup !== "kurumsal") { haric[m.grup]++; return; }
@@ -201,7 +201,7 @@ function dagilim(veri, alan, n) {
 function donemOzet(veri, gun) {
   var pen = pencere(veri, 0, gun - 1), once = 2 * gun - 1 <= 59 ? pencere(veri, gun, 2 * gun - 1).length : null;
   return { gun: gun, toplam: pen.length, onceki: once, degisim: once != null ? degisim(pen.length, once) : null, seri: seri(veri, gun), gunluk: Math.round(pen.length / gun * 10) / 10,
-    kurumsal: pen.filter(function (m) { return m.grup === "kurumsal"; }).length, kisisel: pen.filter(function (m) { return m.grup === "kisisel"; }).length, belirsiz: pen.filter(function (m) { return m.grup === "belirsiz"; }).length,
+    kurumsal: pen.filter(function (m) { return m.grup === "kurumsal"; }).length, dogrulanmadi: pen.filter(function (m) { return m.grup === "dogrulanmadi"; }).length,
     platform: dagilim(pen, "platform"), kategori: dagilim(pen, "kategori", 6), sehir: dagilim(pen, "sehir", 6) };
 }
 function teknolojiOran(veri, platform) {

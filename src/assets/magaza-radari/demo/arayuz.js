@@ -291,7 +291,7 @@ function ekranMagazalar() {
   var f = S.f;
   var panel = T.suzAcik ? h("div", { "class": "suz-panel", id: "suz-panel" },
     secici("f-platform", "Altyapı", MR.PLATFORMLAR, f.platform, function (v) { suzgecDegis("platform", v); }, "Hepsi"), secici("f-kategori", "Kategori", MR.KATEGORILER, f.kategori, function (v) { suzgecDegis("kategori", v); }, "Hepsi"),
-    secici("f-sehir", "Şehir", MR.SEHIRLER, f.sehir, function (v) { suzgecDegis("sehir", v); }, "Hepsi"), secici("f-grup", "İşletme türü", [["kurumsal", "Kurumsal"], ["kisisel", "Şahıs"], ["belirsiz", "Belirsiz"]], f.grup, function (v) { suzgecDegis("grup", v); }, "Hepsi"),
+    secici("f-sehir", "Şehir", MR.SEHIRLER, f.sehir, function (v) { suzgecDegis("sehir", v); }, "Hepsi"), secici("f-grup", "İşletme türü", [["kurumsal", "Kurumsal"], ["dogrulanmadi", "Kurumsal iletişimi doğrulanmadı"]], f.grup, function (v) { suzgecDegis("grup", v); }, "Hepsi"),
     secici("f-kanal", "İletişim kanalı türü", Object.keys(MR.KANALLAR).map(function (k) { return [k, MR.KANALLAR[k]]; }), f.kanal, function (v) { suzgecDegis("kanal", v); }, "Hepsi"), secici("f-durum", "Durum", [["yeni", "Yeni"], ["olasi", "Olası yeni"], ["ilk", "İlk görülme"]], f.durum, function (v) { suzgecDegis("durum", v); }, "Hepsi"),
     h("label", { "class": "alan", "for": "f-bas" }, "İlk görülme: en erken", h("input", { id: "f-bas", type: "date", value: f.bas, min: "2026-10-01", max: MR.BUGUN, onchange: function (e) { suzgecDegis("bas", e.target.value); } })),
     h("label", { "class": "alan", "for": "f-bit" }, "İlk görülme: en geç", h("input", { id: "f-bit", type: "date", value: f.bit, min: "2026-10-01", max: MR.BUGUN, onchange: function (e) { suzgecDegis("bit", e.target.value); } }))) : null;
@@ -311,7 +311,7 @@ function sonucCiz() {
   var govde;
   if (!tum.length) govde = bosKutu("Bu süzgeçlere uyan mağaza yok", "Süzgeçleri gevşetin ya da temizleyin.", h("button", { "class": "btn ana", type: "button", onclick: function () { S.f = Object.assign({}, MR.BOS_SUZGEC); T.sayfa = 1; kaydet(); ciz(); } }, "Süzgeçleri temizle"));
   else govde = h("div", null, tablo(p.ogeler, o), sayfalama(p));
-  koy(kap, h("div", { "class": "yatay", style: "margin:4px 0 10px" }, h("b", { id: "sonuc-baslik", "aria-live": "polite" }, "Sonuç: " + p.toplam + " mağaza"), hizli("durum", "yeni", "Yeni"), hizli("durum", "olasi", "Olası yeni"), hizli("grup", "kurumsal", "Kurumsal"), hizli("grup", "kisisel", "Şahıs"), cipler,
+  koy(kap, h("div", { "class": "yatay", style: "margin:4px 0 10px" }, h("b", { id: "sonuc-baslik", "aria-live": "polite" }, "Sonuç: " + p.toplam + " mağaza"), hizli("durum", "yeni", "Yeni"), hizli("durum", "olasi", "Olası yeni"), hizli("grup", "kurumsal", "Kurumsal"), hizli("grup", "dogrulanmadi", "Kurumsal iletişimi doğrulanmadı"), cipler,
     (aktifSuzgec() || S.f.q) ? h("button", { "class": "btn kucuk", type: "button", id: "temizle", onclick: function () { S.f = Object.assign({}, MR.BOS_SUZGEC); T.sayfa = 1; kaydet(); ciz(); } }, "Süzgeçleri temizle") : null,
     h("button", { "class": "btn kucuk", type: "button", id: "kural-kur", onclick: function () { T.taslakKural = { platform: S.f.platform, kategori: S.f.kategori, sehir: S.f.sehir, grup: S.f.grup, kanal: S.f.kanal }; git("alarmlar"); } }, ikon("zil"), "Bu süzgeçle alarm kur")), topluBar(o), govde);
 }
@@ -329,13 +329,13 @@ function sayfalama(p) {
 /* Pazar Analizi */
 function ekranPazar() {
   var b = veriBekle(); if (b) return [baslik("Pazar Analizi"), b];
-  var D = MR.donemOzet(T.veri, T.donem), toplamTur = D.kurumsal + D.kisisel + D.belirsiz;
+  var D = MR.donemOzet(T.veri, T.donem), toplamTur = D.kurumsal + D.dogrulanmadi;
   var seg = h("div", { "class": "segment", role: "group", "aria-label": "Dönem" }, [7, 30, 60].map(function (n) { return h("button", { type: "button", "aria-pressed": String(T.donem === n), onclick: function () { T.donem = n; ciz(); } }, "Son " + n + " gün"); }));
   return [baslik("Pazar Analizi", "Seçtiğiniz dönemde radara giren mağazaların seyri. Örnek veriden hesaplanır.", seg),
     h("div", { "class": "kpi-izgara" }, kpiKart("Yeni mağaza", D.toplam, D.degisim, "%", D.seri, D.onceki == null ? "önceki dönem verisi yok" : null), kpiKart("Günlük ortalama", String(D.gunluk).replace(".", ","), null, "", D.seri, "dönem ortalaması"),
       kpiKart("Kurumsal oranı", toplamTur ? "%" + Math.round(D.kurumsal / toplamTur * 100) : null, null, "", MR.seri(T.veri, Math.min(14, T.donem), MR.kur), "dönem payı"), kpiKart("Önceki dönem", D.onceki == null ? null : D.onceki, null, "", D.seri, D.onceki == null ? "veri 60 günle sınırlı" : "yeni mağaza")),
     h("section", { "class": "kart" }, kartBas("Günlük yeni mağaza trendi"), barGrafik(D.seri, etiketler(T.donem), "Son " + T.donem + " gün")),
-    h("div", { "class": "izgara2e" }, h("section", { "class": "kart" }, kartBas("Altyapıya göre"), hbListe(D.platform.ogeler, D.platform.toplam)), h("section", { "class": "kart" }, kartBas("İşletme türüne göre"), yigilBar([["Kurumsal", D.kurumsal], ["Şahıs", D.kisisel], ["Belirsiz", D.belirsiz]], toplamTur))),
+    h("div", { "class": "izgara2e" }, h("section", { "class": "kart" }, kartBas("Altyapıya göre"), hbListe(D.platform.ogeler, D.platform.toplam)), h("section", { "class": "kart" }, kartBas("İşletme türüne göre"), yigilBar([["Kurumsal", D.kurumsal], ["Kurumsal iletişimi doğrulanmadı", D.dogrulanmadi]], toplamTur))),
     h("div", { "class": "izgara2e" }, h("section", { "class": "kart" }, kartBas("En çok yeni mağaza gelen kategoriler"), hbListe(D.kategori.ogeler, D.kategori.toplam)), h("section", { "class": "kart" }, kartBas("En çok yeni mağaza gelen şehirler"), hbListe(D.sehir.ogeler, D.sehir.toplam)))];
 }
 
@@ -372,7 +372,7 @@ function ekranAlarmlar() {
   var adA = h("input", { id: "k-ad", type: "text", placeholder: "Boş bırakırsanız süzgeçlerden üretilir", maxlength: "60" });
   var form = h("section", { "class": "kart", id: "kural-form" }, kartBas("Kural oluşturucu", h("span", { "class": "muted mono" }, S.kurallar.length + " / " + paket().kural)), h("p", { "class": "muted", style: "margin-bottom:10px" }, "Kurala uyan ve son 14 günde ilk kez görülen mağazalar eşleşme olarak listelenir. Bu taslakta e-posta ya da mesaj gönderilmez."),
     h("div", { "class": "formgrid" }, secici("k-platform", "Altyapı", MR.PLATFORMLAR, k.platform, function (v) { k.platform = v; }, "Hepsi"), secici("k-kategori", "Kategori", MR.KATEGORILER, k.kategori, function (v) { k.kategori = v; }, "Hepsi"), secici("k-sehir", "Şehir", MR.SEHIRLER, k.sehir, function (v) { k.sehir = v; }, "Hepsi"),
-      secici("k-grup", "İşletme türü", [["kurumsal", "Kurumsal"], ["kisisel", "Şahıs"], ["belirsiz", "Belirsiz"]], k.grup, function (v) { k.grup = v; }, "Hepsi"), secici("k-kanal", "Kanal türü", Object.keys(MR.KANALLAR).map(function (x) { return [x, MR.KANALLAR[x]]; }), k.kanal, function (v) { k.kanal = v; }, "Hepsi"), h("label", { "class": "alan", "for": "k-ad" }, "Kural adı", adA)),
+      secici("k-grup", "İşletme türü", [["kurumsal", "Kurumsal"], ["dogrulanmadi", "Kurumsal iletişimi doğrulanmadı"]], k.grup, function (v) { k.grup = v; }, "Hepsi"), secici("k-kanal", "Kanal türü", Object.keys(MR.KANALLAR).map(function (x) { return [x, MR.KANALLAR[x]]; }), k.kanal, function (v) { k.kanal = v; }, "Hepsi"), h("label", { "class": "alan", "for": "k-ad" }, "Kural adı", adA)),
     h("div", { "class": "yatay", style: "margin-top:12px" }, h("button", { "class": "btn ana", type: "button", id: "kural-kaydet", onclick: function () {
       if (S.kurallar.length >= paket().kural) { bildir("Paketinizde en çok " + paket().kural + " alarm kuralı var. Ayarlar / Paket ekranından paketi değiştirin."); return; }
       S.kurallar.push({ id: uid("k"), ad: adA.value.trim().slice(0, 60), platform: k.platform, kategori: k.kategori, sehir: k.sehir, grup: k.grup, kanal: k.kanal, aktif: true }); T.taslakKural = null; kaydet(); bildir("Alarm kuralı eklendi"); yanCiz(); ustCiz(); ciz(); } }, ikon("arti"), "Kuralı ekle")));
@@ -401,7 +401,7 @@ function ekranDisaAktar() {
   var deger = kap.ad === "Mevcut süzgeç sonucu" ? "suzgec" : kap.ad === "Seçili mağazalar" ? "secim" : T.disaKap;
   return [baslik("Dışa Aktar", "CSV dosyasına yalnız kurumsal işletmelerin açık kanalları ve bilginin bulunduğu sayfa bağlantısı girer.", ornekChip()), kvkkBant(),
     h("section", { "class": "kart yigin" }, secici("kapsam", "Neyi dışa aktaralım?", sec, deger, function (v) { T.disaKap = v; ciz(); }),
-      h("dl", { "class": "ozet", id: "csv-ozet" }, h("dt", null, "Seçilen mağaza"), h("dd", { "class": "mono" }, String(kap.ms.length)), h("dt", null, "Kurumsal mağaza"), h("dd", { "class": "mono" }, String(c.kurumsal)), h("dt", null, "Dosyadaki satır"), h("dd", { "class": "mono" }, String(c.satirlar.length)), h("dt", null, "Dışarıda kalan"), h("dd", null, "Şahıs " + c.haric.kisisel + ", belirsiz " + c.haric.belirsiz + ", iletişim toplanmayan " + c.haric.toplanmaz)),
+      h("dl", { "class": "ozet", id: "csv-ozet" }, h("dt", null, "Seçilen mağaza"), h("dd", { "class": "mono" }, String(kap.ms.length)), h("dt", null, "Kurumsal mağaza"), h("dd", { "class": "mono" }, String(c.kurumsal)), h("dt", null, "Dosyadaki satır"), h("dd", { "class": "mono" }, String(c.satirlar.length)), h("dt", null, "Dışarıda kalan"), h("dd", null, "Kurumsal iletişimi doğrulanmadı " + c.haric.dogrulanmadi + ", iletişim toplanmayan " + c.haric.toplanmaz)),
       c.kesildi ? h("div", { "class": "bant" }, "Paketinizin sınırı " + paket().csv.toLocaleString("tr-TR") + " satır; " + c.toplam + " satırdan ilk " + c.satirlar.length + " tanesi aktarılır.") : null,
       c.satirlar.length ? h("div", { "class": "tablo-kap" }, h("table", { "class": "onizle" }, h("thead", null, h("tr", null, ["Alan adı", "Kanal", "Değer", "Kaynak sayfa"].map(function (x) { return h("th", { scope: "col" }, x); }))), h("tbody", null, onizle.map(function (s) { return h("tr", null, h("td", null, s[0]), h("td", null, s[2]), h("td", null, s[3]), h("td", null, s[4])); })))) : bosKutu("Aktarılacak kurumsal kanal yok", "Seçimde kurumsal mağaza bulunmuyor ya da liste boş."),
       h("div", { "class": "yatay" }, h("button", { "class": "btn ana", type: "button", id: "csv-indir", disabled: c.satirlar.length ? null : true, onclick: function () { csvIndir(c); } }, ikon("indir"), "CSV indir"), h("span", { "class": "muted" }, "UTF-8, virgülle ayrılmış")))];
@@ -449,17 +449,17 @@ function mcpOrnekler() {
   var d7 = MR.suz(T.veri, Object.assign({}, MR.BOS_SUZGEC, { platform: "Ticimax", sehir: "İzmir" })), gun = 7;
   var a7 = d7.filter(function (m) { return MR.gunFark(MR.BUGUN, m.ilk_gorulme) <= 6; });
   if (!a7.length) { gun = 30; a7 = d7.filter(function (m) { return MR.gunFark(MR.BUGUN, m.ilk_gorulme) <= 29; }); }
-  var ilk = MR.sirala(T.veri.filter(function (m) { return !m.toplanmaz && m.grup === "kisisel" && m.kanallar.length; }), "yeni")[0] || null;
-  return { gun: gun, liste: MR.sirala(a7, "yeni").slice(0, 4), kisisel: ilk };
+  var ilk = MR.sirala(T.veri.filter(function (m) { return !m.toplanmaz && m.grup === "dogrulanmadi" && m.kanallar.length; }), "yeni")[0] || null;
+  return { gun: gun, liste: MR.sirala(a7, "yeni").slice(0, 4), dogrulanmadi: ilk };
 }
 function ekranMcp() {
-  var o = T.veri.length ? mcpOrnekler() : { gun: 7, liste: [], kisisel: null };
+  var o = T.veri.length ? mcpOrnekler() : { gun: 7, liste: [], dogrulanmadi: null };
   var sorular = ["Bu hafta İzmir'de açılan Ticimax mağazalarını listele", "Son 30 günde en çok yeni mağaza açılan üç kategoriyi söyle", "Yeni WooCommerce mağazalarından kurumsal iletişim kanalı olanları göster", "Ticimax mağazalarında sitede izi görülen ödeme araçlarını özetle", "Kayıtlı alarmlarımın son eşleşmelerini sırala"];
   var soruKart = h("section", { "class": "kart" }, kartB("Örnek istemler", onizlemeChip()), h("p", { "class": "muted", style: "margin-bottom:6px" }, "Bağlantı kurulduğunda MCP destekli bir yapay zekâ uygulamasına bu biçimde yazılabilir."),
     sorular.map(function (q) { return h("div", { "class": "istem" }, h("q", null, q), kopyaDugme(q, "İstem", "Kopyala", null, "İstemi kopyala: " + q)); }));
   var yanit = o.liste.length ? h("div", { "class": "tablo-kap" }, h("table", { "class": "onizle" }, h("thead", null, h("tr", null, ["Mağaza", "Alan adı", "İlk görülme", "Kanal türleri"].map(function (t) { return h("th", { scope: "col" }, t); }))),
     h("tbody", null, o.liste.map(function (m) { return h("tr", null, h("td", null, m.ad), h("td", { "class": "mono" }, m.alan), h("td", { "class": "mono" }, MR.trTarih(m.ilk_gorulme)), h("td", null, kanalMetni(m))); })))) : h("p", { "class": "muted" }, T.veri.length ? "Örnek veride bu aralıkta eşleşme görünmüyor." : "Örnek veri yükleniyor.");
-  var detay = o.kisisel ? JSON.stringify({ alan: o.kisisel.alan, grup: o.kisisel.grup, kanal_turleri: o.kisisel.kanallar.map(function (k) { return k.tur; }), iletisim_sayfasi_url: o.kisisel.kanallar[0].kaynak_url }, null, 2) : "";
+  var detay = o.dogrulanmadi ? JSON.stringify({ alan: o.dogrulanmadi.alan, kurumsal_iletisim: "dogrulanmadi", kanal_turleri: o.dogrulanmadi.kanallar.map(function (k) { return k.tur; }), iletisim_sayfasi_url: o.dogrulanmadi.kanallar[0].kaynak_url }, null, 2) : "";
   var sekme = T.mcpSekme === "elle" ? "elle" : "eklenti";
   var kurulum = h("section", { "class": "kart yigin", id: "mcp-kurulum" }, kartB("Claude'da kurulum", onizlemeChip()),
     h("div", { "class": "segment", role: "group", "aria-label": "Kurulum yolu" }, [["eklenti", "Eklenti"], ["elle", "Elle MCP"]].map(function (x) { return h("button", { type: "button", "aria-pressed": String(sekme === x[0]), id: "mcp-sekme-" + x[0], onclick: function () { T.mcpSekme = x[0]; ciz(); } }, x[1]); })),
@@ -471,10 +471,10 @@ function ekranMcp() {
     MCP_ARACLAR.map(function (a) { return h("div", { "class": "arac-satir" }, h("code", null, a[0]), h("span", null, a[1]), h("span", { "class": "muted" }, h("span", { "class": "mono" }, a[2]))); }));
   var ornekYanit = h("section", { "class": "kart yigin" }, kartB("Örnek yanıt", ornekChip()),
     h("p", { "class": "muted" }, "“" + (o.gun === 7 ? "Bu hafta" : "Son 30 günde") + " İzmir'de açılan Ticimax mağazalarını listele” isteminin örnek veriyle verilebilecek yanıtı:"), yanit,
-    detay ? [h("p", { "class": "muted" }, "magaza_detay yanıtı, şahıs işletmesi olarak sınıflanan örnek bir kayıtta şu alanları içerir:"), h("pre", { "class": "kod", id: "mcp-detay", tabindex: "0", "aria-label": "Örnek magaza_detay yanıtı" }, detay)] : null);
+    detay ? [h("p", { "class": "muted" }, "magaza_detay yanıtı, kurumsal iletişimi doğrulanmadı olarak işaretlenen örnek bir kayıtta şu alanları içerir:"), h("pre", { "class": "kod", id: "mcp-detay", tabindex: "0", "aria-label": "Örnek magaza_detay yanıtı" }, detay)] : null);
   var sorumluluk = h("section", { "class": "kart yigin", id: "mcp-sorumluluk" }, kartB("İletişim bilgisi ve sorumluluk", h("span", { "class": "chip" }, "Taslak metin")),
     h("p", { "class": "kvkk" }, MR.KVKK),
-    h("p", null, "Şahıs ve belirsiz kayıtlarda araç yanıtı iletişim değeri içermez. Yanıtta iki alan yer alır: kanal_turleri (ör. telefon, e-posta) ve iletisim_sayfasi_url (bilginin bulunduğu sayfanın bağlantısı)."),
+    h("p", null, "Kurumsal iletişimi doğrulanmamış kayıtlarda araç yanıtı iletişim değeri içermez. Yanıtta iki alan yer alır: kanal_turleri (ör. telefon, e-posta) ve iletisim_sayfasi_url (bilginin bulunduğu sayfanın bağlantısı)."),
     h("p", null, "Bu sayfanın kullanıcının kendi aracı veya ajanı ile okunması durumunda, okuma işleminin ve sonuçlarının sorumluluğu kullanıcıya aittir. Mağaza Radarı bu sayfaları okumaz ve sayfalardan alınan değerleri saklamaz."));
   return [baslik("MCP / Yapay zekâ", "Mağaza Radarı verisine, MCP destekli yapay zekâ uygulamalarından doğal dille ulaşmak için planlanan bağlantı.", h("a", { "class": "btn ana", href: "#/ayarlar/anahtarlar", id: "mcp-anahtar-git" }, ikon("arti"), "API anahtarı oluştur")),
     h("div", { "class": "bant bilgi", role: "note" }, "Önizleme: MCP bağlantısı ve eklenti henüz yayında değildir. Bu sayfa planlanan kullanımı örnek veriyle gösterir."),
@@ -503,7 +503,7 @@ function ayarPaket() {
   function kul(ad, n, lim) { return h("div", null, h("div", { "class": "yatay", style: "justify-content:space-between" }, h("span", null, ad), h("span", { "class": "muted mono" }, n + " / " + lim.toLocaleString("tr-TR"))), h("div", { "class": "cubuk", role: "img", "aria-label": ad + ": " + n + " / " + lim }, h("i", { style: "width:" + Math.min(100, Math.round(n / lim * 100)) + "%" }))); }
   var kartlar = Object.keys(MR.PAKETLER).map(function (id) {
     var k = MR.PAKETLER[id], sc = id === S.paket;
-    return h("article", { "class": "kart paket" + (sc ? " secili" : ""), "data-paket": id }, h("h2", null, k.ad), h("div", { "class": "fiyat" }, k.fiyat.toLocaleString("tr-TR") + " TL", h("small", null, " / ay + KDV")), h("ul", null, k.ozellik.map(function (o) { return h("li", null, "✓ " + o); })),
+    return h("article", { "class": "kart paket" + (sc ? " secili" : ""), "data-paket": id }, h("h2", null, k.ad), h("div", { "class": "fiyat" }, k.fiyat.toLocaleString("tr-TR") + " TL", h("small", null, " / ay")), h("ul", null, k.ozellik.map(function (o) { return h("li", null, "✓ " + o); })),
       h("button", { "class": "btn" + (sc ? "" : " ana"), type: "button", "aria-pressed": String(sc), disabled: sc ? true : null, onclick: function () { S.paket = id; kaydet(); bildir(k.ad + " paketi seçildi (örnek; ödeme bağlı değil)"); yanCiz(); ciz(); } }, sc ? "Mevcut paketiniz" : "Bu pakete geç"));
   });
   return [h("section", { "class": "kart yigin" }, kartBas("Kullanım: " + p.ad, h("span", { "class": "muted" }, "Bu ay")), kul("Alarm kuralı", S.kurallar.length, p.kural), kul("Kayıtlı liste", S.listeler.length, p.liste), kul("CSV satır sınırı (tek dosya)", Math.min(p.csv, MR.csvUret(T.veri, 0).toplam), p.csv)),
