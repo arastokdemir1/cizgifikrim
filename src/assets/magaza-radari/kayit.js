@@ -126,10 +126,10 @@
   var tl=new Intl.NumberFormat('tr-TR');
   function showSuccess(paket, sira, fiyat, email){
     var p=PAKET[paket]||PAKET.radar, text, label;
-    if(paket==='hp'){ text='Kaydınız alındı. Ödeme bağlantısı e-postanıza gönderilecek.'; label='Kayıt'; }
-    else if(paket==='radar'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. Radar ilk 12 ay ayda 399 TL. Ödeme bağlantısı e-postanıza gönderilecek.'; label='Radar · erken kayıt sırası '+sira; }
-    else if(paket==='radar'){ text='Kontenjan dolduğu için kaydınız Radar 749 TL/ay\'dan alındı. Ödeme bağlantısı e-postanıza gönderilecek.'; label='Radar · 749 TL/ay'; }
-    else { var f=tl.format(typeof fiyat==='number'?fiyat:p.fiyat); text=p.ad+' paketi için kaydınız alındı ('+f+' TL/ay). Ödeme bağlantısı e-postanıza gönderilecek.'; label=p.ad+' · '+f+' TL/ay'; }
+    if(paket==='hp'){ text='Kaydınız alındı. Hesabınızı açıp “Paketi satın al” düğmesiyle Shopier üzerinden ödeme yapabilirsiniz.'; label='Kayıt'; }
+    else if(paket==='radar'&&sira){ text='Erken kayıt sıranız: '+sira+'/'+KONTENJAN+'. Radar ilk 12 ay ayda 399 TL. Hesabınızı açıp “Paketi satın al” düğmesiyle Shopier üzerinden ödeme yapabilirsiniz.'; label='Radar · erken kayıt sırası '+sira; }
+    else if(paket==='radar'){ text='Kontenjan dolduğu için kaydınız Radar 749 TL/ay\'dan alındı. Hesabınızı açıp “Paketi satın al” düğmesiyle Shopier üzerinden ödeme yapabilirsiniz.'; label='Radar · 749 TL/ay'; }
+    else { var f=tl.format(typeof fiyat==='number'?fiyat:p.fiyat); text=p.ad+' paketi için kaydınız alındı ('+f+' TL/ay). Hesabınızı açıp “Paketi satın al” düğmesiyle Shopier üzerinden ödeme yapabilirsiniz.'; label=p.ad+' · '+f+' TL/ay'; }
     $('basari-baslik').textContent='Teşekkürler!'; $('basari-metin').textContent=text;
     $('basari-plan').textContent=label; $('basari-eposta').textContent=email;
     swap(form,success,function(){ success.focus(); });
