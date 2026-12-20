@@ -159,7 +159,7 @@
     $('sonuc-sr').textContent=firstRender?'':'Sonuç: '+fmt.format(est)+' mağaza (örnek sayı)';
     var parts=['altyapi','sektor','sehir','tarih'].filter(function(k){return f[k]!==TUMU;}).map(function(k){return f[k];});
     if(q) parts.push('“'+search.value.trim()+'”');
-    $('sonuc-ozet').textContent=(parts.length?parts.join(' · '):'Tüm mağazalar')+' · örnek sayı';
+    $('sonuc-ozet').textContent=(parts.length?parts.join(' · '):'Tüm sonuçlar')+' · örnek sayı';
     Object.keys(sel).forEach(function(k){ sel[k].parentNode.classList.toggle('is-set',sel[k].value!==TUMU); });
     $('f-reset').hidden=!(parts.length);
     var dl=$('indir'); if(rows.length) dl.removeAttribute('aria-disabled'); else dl.setAttribute('aria-disabled','true');
