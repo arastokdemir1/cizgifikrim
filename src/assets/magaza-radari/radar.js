@@ -88,7 +88,7 @@
 
   /* ── Durum ── */
   var sel={altyapi:$('f-altyapi'),sektor:$('f-sektor'),sehir:$('f-sehir'),tarih:$('f-tarih')};
-  var search=$('ara'), sortSel=$('sirala'), tbody=$('satirlar');
+  var search=$('ara'), sortSel=$('sirala')||{value:'',addEventListener:function(){}}, tbody=$('satirlar'), kartlar=$('kartlar');
   var state={sort:'yeni'};
   function filters(){ return {altyapi:sel.altyapi.value,sektor:sel.sektor.value,sehir:sel.sehir.value,tarih:sel.tarih.value}; }
   function norm(t){ return t.toLocaleLowerCase('tr'); }
@@ -118,7 +118,7 @@
   var CHEVRON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
   function blok(no,baslik,ne,icerik,karar){ return '<section class="bl"><span class="no">'+no+'</span><h4>'+baslik+'</h4><p class="ne">'+ne+'</p>'+icerik+(karar?'<p class="karar">'+karar+'</p>':'')+'</section>'; }
   function ulas(r){ var d=r.detay, ep=r.eposta||'İletişim sayfası', tl=r.tel||'İletişim sayfası'; return '<dl class="il"><div><dt>E-posta</dt><dd>'+esc(ep).replace('@','<wbr>@')+'</dd></div><div><dt>Telefon</dt><dd>'+esc(tl)+'</dd></div>'+((d.sosyal||[]).indexOf('Instagram')>-1?'<div><dt>Instagram</dt><dd>'+esc(r.instagram)+'</dd></div>':'')+'</dl>'; }
-  function bloklar(r){
+  function bloklar(r,kisa){
     var d=r.detay, yok='<p class="bos">— Bu altyapıda gösterilmiyor.</p>';
     var nedenL=[cap(d.dayanak)+'.']; if(d.etiket!=='İlk görülme') nedenL.push('Radarda ilk görülme: '+once(r.gun)+'.');
     var dy={'Yeni':'Dayanaklar mağazanın yeni olduğunu gösteriyor.','Olası yeni':'Bazı dayanaklar eksik; yeni olma ihtimali var.','İlk görülme':'Yeni açıldığını söyleyemeyiz.'}[d.etiket];
@@ -133,7 +133,7 @@
       b3=blok(3,'Hangi araçlar görünüyor','Ana sayfa kodunda görünenler; görünmeyen kurulu değil demek değildir.','<ul class="rl">'+al+'</ul>'+ek,m?m+' araç ana sayfa kodunda görünmüyor':'Listelenen araçların hepsi bulundu');
       b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.',ulas(r),'');
     }
-    return '<div class="bl4">'+b1+b2+b3+b4+'</div>';
+    return '<div class="bl4'+(kisa?' bl-drawer':'')+'">'+b1+b2+b3+(kisa?'':b4)+'</div>';
   }
   function ozet(d){ return d.sinirli?'—':d.reklam.filter(function(x){return x[1]!=='yok';}).map(function(x){return x[0]+': '+REKLAM_ETIKET[x[1]];}).join(' | ')||'bulunamadı'; }
 
@@ -164,22 +164,24 @@
     $('f-reset').hidden=!(parts.length);
     var dl=$('indir'); if(rows.length) dl.removeAttribute('aria-disabled'); else dl.setAttribute('aria-disabled','true');
 
-    var shown=current.slice(0,6), html='';
+    var shown=current.slice(0,6), html='', kh='';
     shown.forEach(function(r,i){
-      var cls=(i>=3?'m-hide':'')+(firstRender?'':' row-in'), d=r.detay, shop=r.altyapi==='Shopify';
+      var d=r.detay, harf=esc(r.ad.charAt(0).toLocaleUpperCase('tr'));
       var rozet='<span class="new'+(d.etiket==='Olası yeni'?' olasi':d.etiket==='İlk görülme'?' ilk':'')+'">'+esc(d.etiket)+'</span>';
-      html+='<tr class="r-main '+cls.trim()+'" style="--r:'+i+'"><td class="store"><span class="store-name"><b>'+esc(r.ad)+'</b>'+rozet+'</span><span class="s-d">'+esc(r.site)+' · '+esc(r.sektor)+'</span><span class="s-m">'+esc(r.altyapi)+' · '+esc(r.sehir)+' · '+esc(r.sektor)+'</span></td>'
+      kh+='<button type="button" class="v-card pn-card'+(firstRender?'':' row-in')+'" data-i="'+i+'" style="--r:'+i+'" aria-haspopup="dialog" aria-label="'+esc(r.ad)+', ayrıntıyı aç"><span class="v-ct"><span class="v-mono" aria-hidden="true">'+harf+'</span><span class="v-chip">'+esc(r.altyapi)+'</span></span>'
+        +'<b>'+esc(r.site)+'</b><small>'+esc(r.sektor)+' · '+esc(r.sehir)+'</small><span class="v-cf"><small>'+esc(once(r.gun))+'</small>'+rozet+'</span></button>';
+      html+='<tr class="r-main'+(firstRender?'':' row-in')+'" data-i="'+i+'" style="--r:'+i+'"><td class="store"><span class="store-name"><button type="button" class="rowbtn" data-i="'+i+'" aria-haspopup="dialog"><b>'+esc(r.ad)+'</b></button>'+rozet+'</span><span class="s-d">'+esc(r.site)+' · '+esc(r.sektor)+'</span></td>'
         +'<td class="col-plat"><span class="chip">'+esc(r.altyapi)+'</span></td><td class="col-city">'+esc(r.sehir)+'</td>'
         +'<td class="col-mail"><div class="mail"><span>'+esc(r.eposta||'İletişim sayfası')+'</span></div></td>'
-        +'<td class="col-phone mono">'+esc(r.tel||'İletişim sayfası')+'</td>'
-        +'<td class="col-ac"><button type="button" class="ac-btn" aria-expanded="false" aria-controls="dt'+i+'"><span>Ayrıntı</span>'+CHEVRON+'</button></td></tr>'
-        +'<tr class="detail '+cls.trim()+'" id="dt'+i+'" hidden><td colspan="6">'+bloklar(r)+'</td></tr>';
+        +'<td class="col-phone mono">'+esc(r.tel||'İletişim sayfası')+'</td></tr>';
     });
     if(!shown.length){
-      html='<tr class="empty"><td colspan="6"><b>Bu seçime uyan örnek mağaza yok.</b><p>Filtreleri genişletin ya da aramayı temizleyin.</p><button type="button" class="btn btn-secondary btn-sm" data-act="temizle">Filtreleri temizle</button></td></tr>';
+      kh='<div class="pn-empty"><b>Bu seçime uyan örnek mağaza yok.</b><p>Filtreleri genişletin ya da aramayı temizleyin.</p><button type="button" class="btn btn-secondary btn-sm" data-act="temizle">Filtreleri temizle</button></div>';
+      html='<tr class="empty"><td colspan="5"><b>Bu seçime uyan örnek mağaza yok.</b><p>Filtreleri genişletin ya da aramayı temizleyin.</p><button type="button" class="btn btn-secondary btn-sm" data-act="temizle">Filtreleri temizle</button></td></tr>';
     }
+    kartlar.innerHTML=kh;
     tbody.innerHTML=html;
-    $('gosterilen').textContent=shown.length?('İlk '+shown.length+' satır gösteriliyor'+(window.matchMedia('(max-width:640px)').matches&&shown.length>3?' (telefonda 3)':'')):'Gösterilecek satır yok';
+    $('gosterilen').textContent=shown.length?('İlk '+shown.length+' mağaza gösteriliyor'):'Gösterilecek mağaza yok';
     document.querySelectorAll('th[data-sort]').forEach(function(th){
       var k=th.getAttribute('data-sort'), v='none';
       if(state.sort===k+'-asc') v='ascending'; else if(state.sort===k+'-desc') v='descending';
@@ -191,8 +193,8 @@
   var timer;
   function update(delay){
     clearTimeout(timer);
-    tbody.classList.add('is-updating');
-    timer=setTimeout(function(){ render(); tbody.classList.remove('is-updating'); }, delay==null?140:delay);
+    tbody.classList.add('is-updating'); kartlar.classList.add('is-updating');
+    timer=setTimeout(function(){ render(); tbody.classList.remove('is-updating'); kartlar.classList.remove('is-updating'); }, delay==null?140:delay);
   }
   function resetAll(){
     Object.keys(sel).forEach(function(k){ sel[k].value=TUMU; }); search.value=''; update();
@@ -207,11 +209,66 @@
     });
   });
   $('f-reset').addEventListener('click',function(){ resetAll(); sel.altyapi.focus(); });
+  /* ── Görünüm (Kart / Tablo) ── */
+  var gKart=$('gor-kart'), gTablo=$('gor-tablo'), tabloKap=document.querySelector('.pn-tablo');
+  function gorunum(tablo){
+    kartlar.hidden=tablo; tabloKap.hidden=!tablo;
+    gKart.setAttribute('aria-pressed',tablo?'false':'true'); gTablo.setAttribute('aria-pressed',tablo?'true':'false');
+  }
+  gKart.addEventListener('click',function(){ gorunum(false); }); gTablo.addEventListener('click',function(){ gorunum(true); });
+
+  /* ── Ayrıntı çekmecesi (sağdan; açılış yaylı, kapanış 200 ms; azaltılmış harekette yalnız solma) ── */
+  var cek=$('cekmece'), scrim=document.querySelector('.pn-scrim'), cekTutucu=null, cekZaman=0;
+  document.body.appendChild(scrim); document.body.appendChild(cek); /* sabit konum: dönüştürülmüş üst öğelerden bağımsız */
+  var COPY='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>';
+  var CLOSE='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+  function krow(et,val){ return '<div class="v-cr"><div><small>'+et+'</small><span class="mono">'+esc(val)+'</span></div><button type="button" class="v-cp" data-kopya="'+esc(val)+'" aria-label="'+et+' kopyala">'+COPY+'</button></div>'; }
+  function cekDoldur(r){
+    var d=r.detay, harf=esc(r.ad.charAt(0).toLocaleUpperCase('tr'));
+    var ilk=new Date(Date.now()-r.gun*864e5).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+    var ic=krow('E-posta',r.eposta||'İletişim sayfası')+krow('Telefon',r.tel||'İletişim sayfası');
+    if(d.sosyal&&d.sosyal.indexOf('Instagram')>-1) ic+=krow('Instagram',r.instagram);
+    cek.innerHTML='<div class="v-dh"><span class="v-mono" aria-hidden="true">'+harf+'</span><div><h3 id="cek-baslik">'+esc(r.site)+'</h3><span class="v-chip">'+esc(r.altyapi)+'</span></div><button type="button" class="v-x" data-kapat aria-label="Ayrıntıyı kapat">'+CLOSE+'</button></div>'
+      +'<div class="pn-cg"><span class="v-lbl2">GENEL BİLGİLER</span><dl class="pn-dl"><div><dt>Mağaza</dt><dd>'+esc(r.ad)+'</dd></div><div><dt>Sektör</dt><dd>'+esc(r.sektor)+'</dd></div><div><dt>Şehir</dt><dd>'+esc(r.sehir)+'</dd></div><div><dt>İlk görülme</dt><dd>'+esc(ilk)+'</dd></div></dl>'
+      +'<span class="v-lbl2">İLETİŞİM</span>'+ic+'<span class="v-lbl2">DAYANAK</span>'+bloklar(r,true)
+      +'<p class="detay-not">Ana sayfa kodunda görünmüyor, kullanılmadığı anlamına gelmez; mağazanın etiket yöneticisinde (GTM) kurulu olabilir. Bu görünümdeki veriler örnektir.</p></div>';
+  }
+  function cekAc(i,tut){
+    var r=current[i]; if(!r) return; clearTimeout(cekZaman); cekTutucu=tut||null; cekDoldur(r);
+    cek.hidden=false; scrim.hidden=false; void cek.offsetWidth;
+    cek.classList.add('is-open'); scrim.classList.add('is-open'); root.classList.add('cek-acik');
+    var k=cek.querySelector('[data-kapat]'); if(k) k.focus({preventScroll:true});
+  }
+  function cekKapat(){
+    if(cek.hidden||!cek.classList.contains('is-open')) return;
+    cek.classList.remove('is-open'); scrim.classList.remove('is-open'); root.classList.remove('cek-acik');
+    clearTimeout(cekZaman); cekZaman=setTimeout(function(){ cek.hidden=true; scrim.hidden=true; },reduce?160:260);
+    if(cekTutucu&&document.body.contains(cekTutucu)) cekTutucu.focus({preventScroll:true});
+  }
+  var kopyaT;
+  function kopyala(txt,btn){
+    var ok=function(){ btn.classList.add('ok'); clearTimeout(kopyaT); kopyaT=setTimeout(function(){ btn.classList.remove('ok'); },1400); toast('Kopyalandı (örnek veri).'); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,function(){ toast('Kopyalanamadı.'); }); } else toast('Kopyalanamadı.');
+  }
+  cek.addEventListener('click',function(e){
+    var k=e.target.closest('[data-kapat]'); if(k){ cekKapat(); return; }
+    var c=e.target.closest('[data-kopya]'); if(c) kopyala(c.getAttribute('data-kopya'),c);
+  });
+  scrim.addEventListener('click',cekKapat);
+  document.addEventListener('keydown',function(e){
+    if(!cek.classList.contains('is-open')) return;
+    if(e.key==='Escape'){ e.stopPropagation(); cekKapat(); return; }
+    if(e.key==='Tab'){ var f=cek.querySelectorAll('button,[href],input,select,[tabindex]:not([tabindex="-1"])'); if(!f.length) return; var ilk=f[0], son=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===ilk){ e.preventDefault(); son.focus(); } else if(!e.shiftKey&&document.activeElement===son){ e.preventDefault(); ilk.focus(); } }
+  });
+  kartlar.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act="temizle"]'); if(b){ resetAll(); sel.altyapi.focus(); return; }
+    var k=e.target.closest('.pn-card'); if(k) cekAc(+k.getAttribute('data-i'),k);
+  });
   tbody.addEventListener('click',function(e){
     var b=e.target.closest('[data-act="temizle"]'); if(b){ resetAll(); sel.altyapi.focus(); return; }
     var tr=e.target.closest('tr.r-main'); if(!tr) return;
-    var btn=tr.querySelector('.ac-btn'), det=document.getElementById(btn.getAttribute('aria-controls')), ac=btn.getAttribute('aria-expanded')!=='true';
-    btn.setAttribute('aria-expanded',ac?'true':'false'); tr.classList.toggle('is-open',ac); det.hidden=!ac;
+    cekAc(+tr.getAttribute('data-i'),tr.querySelector('.rowbtn'));
   });
 
   /* ── Örnek CSV indirme ── */

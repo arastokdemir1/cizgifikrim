@@ -900,3 +900,75 @@ main > .vitrin{padding-top:var(--sec)}
 .v-tall .v-dim{opacity:.5}
 @media (max-width:640px){.table td{padding:0}.v-grid .v-card:nth-child(n+4){display:none}.v-fig:not(.v-tall) .v-grid{gap:8px}}
 .th-sort{min-height:44px;margin-block:-12px}.ac-btn{min-height:44px}
+
+/* ── Hero demosu: panelin kendisi (kart ızgarası, çip süzgeçler, Kart/Tablo, ayrıntı çekmecesi) ── */
+.mock-body.pn{display:block;padding:0}
+.pn-app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:560px}
+.pn-side{display:flex;flex-direction:column;gap:2px;padding:16px;border-right:1px solid var(--line);background:var(--surface)}
+.pn-main{min-width:0;display:flex;flex-direction:column}
+.pn-top{display:flex;align-items:center;height:56px;padding:0 20px;border-bottom:1px solid var(--line)}
+.pn-top .search{flex:0 1 380px}.pn-top .search input{min-height:36px;padding-block:6px}
+.pn-pad{padding:24px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.pn-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pn-h{margin:0;font-size:28px;line-height:34px;letter-spacing:-.75px;font-weight:600}
+.pn-hd .results-count{margin:0;font-size:13px;font-weight:500;text-align:right;letter-spacing:0}
+.pn-hd .results-count small{font-size:12px;color:var(--muted)}
+.pn-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 4px}
+.pn-tools .f-field{display:block}
+.pn-tools .f-field label{position:absolute;left:12px;top:50%;transform:translateY(-50%);margin:0;font-size:12px;color:var(--muted);pointer-events:none;z-index:1}
+.pn-tools .f-field{position:relative}
+.pn-tools .f-wrap select{width:auto;min-height:40px;border-radius:var(--r-pill);padding:0 32px 0 12px;font-size:13px;background:var(--bg)}
+.pn-tools .f-wrap.is-set select{padding-left:12px;border-color:var(--ink)}
+.pn-tools .f-wrap{border-radius:var(--r-pill)}
+.pn-tools .f-field label{display:none}
+.pn-tools .f-wrap select{padding-left:12px}
+.pn-sp{flex:1 1 0;min-width:0}
+.pn-seg{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface-2)}
+.pn-seg button{min-height:36px;padding:0 14px;border:0;border-radius:var(--r-s);background:transparent;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;transition:background-color .15s,color .15s}
+.pn-seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+.pn-seg button:focus-visible,.pn-card:focus-visible,.rowbtn:focus-visible,.v-cp:focus-visible,.v-x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pn-tools .dl-btn{min-height:40px}
+.pn-tools .f-reset{min-height:40px;padding:0 8px}
+.pn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;transition:opacity .16s}
+.pn-grid.is-updating{opacity:.3}.pn-grid[hidden],.pn-tablo[hidden]{display:none}
+.pn-card{appearance:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+.pn-card .v-ct{width:100%}
+.pn-card .v-cf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pn-card .new{margin:0;padding:1px 8px;font-size:11px}
+.pn-card .new.olasi{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (hover:hover){.pn-card:hover{border-color:var(--ink)}}
+.pn-card:active{transform:scale(.99)}
+.pn-empty{grid-column:1/-1;padding:32px 16px;text-align:center;border:1px dashed var(--line);border-radius:var(--r-l)}
+.pn-empty p{margin:4px 0 12px;color:var(--muted)}
+.pn-tablo{overflow-x:auto}
+.pn-tablo .table td,.pn-tablo .table th{padding-block:12px}
+.rowbtn{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:24px}
+.pn .detay-not{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.pn-scrim{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--bg) 55%,transparent);opacity:0;transition:opacity .2s ease}
+.pn-scrim.is-open{opacity:1}
+.pn-drawer{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(440px,100%);overflow-y:auto;overscroll-behavior:contain;padding:20px;background:var(--bg);border-left:1px solid var(--line);box-shadow:-24px 0 64px rgb(10 10 10 / .12);transform:translateX(105%);transition:transform .2s cubic-bezier(.4,0,1,1);color:var(--ink);font-size:13px}
+.pn-drawer.is-open{transform:none;transition:transform .45s cubic-bezier(.34,1.32,.64,1)}
+.pn-drawer .v-dh{margin-bottom:16px}.pn-drawer .v-dh h3{margin:0;font-size:15px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pn-drawer .v-x,.pn-drawer .v-cp{width:44px;height:44px}.pn-drawer .v-x{width:44px;height:44px}
+.pn-drawer .v-lbl2{margin:16px 0 8px}
+.pn-drawer .v-cr{margin-bottom:8px}
+.pn-drawer .v-cp{background:none;border:0;border-radius:var(--r-m)}.pn-drawer .v-x{background:var(--bg);color:var(--ink)}.v-cp.ok{color:var(--ink)}
+.pn-dl{margin:0;display:grid}.pn-dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.pn-dl dt{color:var(--muted)}.pn-dl dd{margin:0;font-weight:500;text-align:right}
+.bl4.bl-drawer{grid-template-columns:minmax(0,1fr)}
+body:has(.pn-drawer.is-open){overflow:hidden}
+@media (max-width:1000px){.pn-app{grid-template-columns:1fr}.pn-side{display:none}.pn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .pn-app{min-height:0}.pn-top{padding:0 16px}.pn-pad{padding:16px}.pn-h{font-size:24px;line-height:30px}
+  .pn-hd .results-count{text-align:left}
+  .pn-tools{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none}.pn-tools::-webkit-scrollbar{display:none}
+  .pn-tools>*{flex:none}.pn-sp{display:none}
+  .pn-tools .f-wrap select,.pn-seg button,.pn-tools .dl-btn,.pn-tools .f-reset{min-height:44px}
+  .pn-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pn-card{padding:14px}.pn-card b{margin-top:8px}.pn-card .v-cf{margin-top:8px;padding-top:8px}
+  .pn-drawer{padding:16px}
+  .pn-tablo .table tr.r-main{cursor:default}
+}
+@media (prefers-reduced-motion:reduce){
+  .pn-drawer,.pn-drawer.is-open{transition:opacity .15s linear;transform:none;opacity:0;pointer-events:none}.pn-drawer.is-open{opacity:1;pointer-events:auto}
+  .pn-card:active{transform:none}.pn-grid{transition:none}
+}

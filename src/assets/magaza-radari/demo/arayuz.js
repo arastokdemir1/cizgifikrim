@@ -156,6 +156,14 @@ function satirEl(m, o) {
 }
 var KOLON = [["Mağaza", "ad", ["ad", "ad-"]], ["Altyapı", "platform", ["platform", "platform-"]], ["Kategori", "kategori", ["kategori", "kategori-"]], ["Şehir", "sehir", ["sehir", "sehir-"]], ["İletişim", "grup", ["grup", "grup-"]], ["İlk görülme", "tarih", ["yeni", "eski"]], ["Kanal türleri", null, null]];
 function siralaTikla(par) { S.sira = S.sira === par[0] ? par[1] : par[0]; T.sayfa = 1; kaydet(); sonucCiz(); }
+function goreli(iso) { var g = Math.round((Date.parse(MR.BUGUN) - Date.parse(iso)) / 864e5); return g <= 0 ? "bugün" : g < 7 ? g + " gün önce" : g < 30 ? Math.floor(g / 7) + " hafta önce" : Math.floor(g / 30) + " ay önce"; }
+function kartEl(m) {
+  return h("button", { "class": "mkart", type: "button", "data-id": m.id, "aria-haspopup": "dialog", "aria-label": m.ad + ", ayrıntıyı aç", onclick: function () { cekAc(m.id); } },
+    h("span", { "class": "mkart-ust" }, h("span", { "class": "mkart-av", "aria-hidden": "true" }, m.ad.charAt(0).toLocaleUpperCase("tr")), h("span", { "class": "chip" }, m.platform)),
+    h("b", { "class": "mkart-alan" }, m.alan), h("small", null, m.kategori + " · " + m.sehir),
+    h("span", { "class": "mkart-alt" }, h("small", null, goreli(m.ilk_gorulme)), durumChip(m)));
+}
+function kartlar(ms) { return h("div", { "class": "mkartlar" }, ms.map(kartEl)); }
 function tablo(ms, o) {
   var secIds = ms.map(function (m) { return m.id; }), hepsi = ms.length && secIds.every(secMi);
   var bas = h("div", { "class": "tr baslik", role: "row" }, h("div", { role: "columnheader" }, h("input", { type: "checkbox", id: "hepsi", checked: !!hepsi, "aria-label": "Sayfadakilerin hepsini seç", onchange: function (e) { secIds.forEach(function (id) { var i = T.sec.indexOf(id); if (e.target.checked && i < 0) T.sec.push(id); if (!e.target.checked && i >= 0) T.sec.splice(i, 1); }); o.yenile(); } })),
@@ -191,7 +199,13 @@ function listeOlustur(ad, ids) {
 
 /* ---- çekmece (sağdan) ---- */
 function cekAc(id) { T.cekmece = id; T.zil = false; T.kul = false; cekCiz(); ustCiz(); var k = CEK.all ? null : null; var b = doc.getElementById("cek-kapat"); if (b && b.focus) b.focus(); }
-function cekKapat() { T.cekmece = ""; cekCiz(); }
+var cekKapaniyor = false;
+function cekKapat() {
+  var a = doc.getElementById("cekmece"), bitir = function () { cekKapaniyor = false; T.cekmece = ""; cekCiz(); };
+  if (!a || cekKapaniyor) { if (!a) bitir(); return; }
+  cekKapaniyor = true; a.classList.add("cik"); var o = a.previousSibling; if (o && o.classList) o.classList.add("cik");
+  setTimeout(bitir, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 120 : 210);
+}
 function cekCiz() {
   var m = T.cekmece ? magaza(T.cekmece) : null;
   if (!T.cekmece) { koy(CEK); return; }
@@ -294,12 +308,16 @@ function ekranMagazalar() {
     secici("f-kanal", "İletişim kanalı türü", Object.keys(MR.KANALLAR).map(function (k) { return [k, MR.KANALLAR[k]]; }), f.kanal, function (v) { suzgecDegis("kanal", v); }, "Hepsi"), secici("f-durum", "Durum", [["yeni", "Yeni"], ["olasi", "Olası yeni"], ["ilk", "İlk görülme"]], f.durum, function (v) { suzgecDegis("durum", v); }, "Hepsi"),
     h("label", { "class": "alan", "for": "f-bas" }, "İlk görülme: en erken", h("input", { id: "f-bas", type: "date", value: f.bas, min: "2026-10-01", max: MR.BUGUN, onchange: function (e) { suzgecDegis("bas", e.target.value); } })),
     h("label", { "class": "alan", "for": "f-bit" }, "İlk görülme: en geç", h("input", { id: "f-bit", type: "date", value: f.bit, min: "2026-10-01", max: MR.BUGUN, onchange: function (e) { suzgecDegis("bit", e.target.value); } }))) : null;
-  return [baslik("Mağazalar", "Satıra tıklayınca ayrıntı sağdan açılır. Birden çok satır seçip listeye ekleyebilir ya da CSV alabilirsiniz.", ornekChip()), kvkkBant(),
+  return [baslik("Mağazalar", "Karta ya da satıra tıklayınca ayrıntı sağdan açılır. Tablo görünümünde birden çok satır seçip listeye ekleyebilir ya da CSV alabilirsiniz.", ornekChip()), kvkkBant(),
     h("div", { "class": "arac-cubugu" }, h("div", { "class": "arama" },
       h("label", { "class": "alan", "for": "ara" }, "Mağaza ara", h("input", { id: "ara", type: "search", value: f.q, placeholder: "Ad, alan adı, kategori veya şehir", oninput: function (e) { suzgecDegis("q", e.target.value); } })),
       h("div", { "class": "sirala" }, secici("sirala", "Sırala", [["yeni", "İlk görülme: yeniden eskiye"], ["eski", "İlk görülme: eskiden yeniye"], ["ad", "Alan adı A-Z"], ["ad-", "Alan adı Z-A"], ["kategori", "Kategori"], ["platform", "Altyapı"], ["sehir", "Şehir"], ["grup", "İletişim"]], S.sira, function (v) { S.sira = v; T.sayfa = 1; kaydet(); sonucCiz(); })),
       h("button", { "class": "btn", type: "button", id: "suz-ac", "aria-expanded": String(T.suzAcik), onclick: function () { T.suzAcik = !T.suzAcik; ciz(); } }, ikon("suz"), "Filtreler" + (aktifSuzgec() ? " (" + aktifSuzgec() + ")" : ""))), panel,
       h("div", { id: "sonuc" }))];
+}
+function gorunumSeg() {
+  function d(ad, k) { return h("button", { type: "button", "aria-pressed": String((T.gor || "kart") === k), onclick: function () { T.gor = k; sonucCiz(); } }, ad); }
+  return h("span", { "class": "gor-seg", role: "group", "aria-label": "Görünüm" }, d("Kart", "kart"), d("Tablo", "tablo"));
 }
 function sonucCiz() {
   var kap = doc.getElementById("sonuc"); if (!kap) return;
@@ -309,8 +327,8 @@ function sonucCiz() {
   var cipler = Object.keys(SUZ_AD).filter(function (k) { return S.f[k]; }).map(function (k) { return h("span", { "class": "chip olasi", "data-suz": k }, SUZ_AD[k] + ": " + suzDeger(k, S.f[k]), h("button", { type: "button", "aria-label": SUZ_AD[k] + " süzgecini kaldır", style: "border:0;background:none;padding:0;color:inherit;display:inline-grid", onclick: function () { suzgecDegis(k, ""); } }, ikon("kapat", "x"))); });
   var govde;
   if (!tum.length) govde = bosKutu("Bu süzgeçlere uyan mağaza yok", "Süzgeçleri gevşetin ya da temizleyin.", h("button", { "class": "btn ana", type: "button", onclick: function () { S.f = Object.assign({}, MR.BOS_SUZGEC); T.sayfa = 1; kaydet(); ciz(); } }, "Süzgeçleri temizle"));
-  else govde = h("div", null, tablo(p.ogeler, o), sayfalama(p));
-  koy(kap, h("div", { "class": "yatay", style: "margin:4px 0 10px" }, h("b", { id: "sonuc-baslik", "aria-live": "polite" }, "Sonuç: " + p.toplam + " mağaza"), hizli("durum", "yeni", "Yeni"), hizli("durum", "olasi", "Olası yeni"), hizli("grup", "acik", "İletişim gösterilir"), hizli("grup", "kisili", "Kişi ifadeli, gösterilmez"), cipler,
+  else govde = h("div", null, T.gor === "tablo" ? tablo(p.ogeler, o) : kartlar(p.ogeler), sayfalama(p));
+  koy(kap, h("div", { "class": "yatay", style: "margin:4px 0 10px" }, h("b", { id: "sonuc-baslik", "aria-live": "polite" }, "Sonuç: " + p.toplam + " mağaza"), gorunumSeg(), hizli("durum", "yeni", "Yeni"), hizli("durum", "olasi", "Olası yeni"), hizli("grup", "acik", "İletişim gösterilir"), hizli("grup", "kisili", "Kişi ifadeli, gösterilmez"), cipler,
     (aktifSuzgec() || S.f.q) ? h("button", { "class": "btn kucuk", type: "button", id: "temizle", onclick: function () { S.f = Object.assign({}, MR.BOS_SUZGEC); T.sayfa = 1; kaydet(); ciz(); } }, "Süzgeçleri temizle") : null,
     h("button", { "class": "btn kucuk", type: "button", id: "kural-kur", onclick: function () { T.taslakKural = { platform: S.f.platform, kategori: S.f.kategori, sehir: S.f.sehir, grup: S.f.grup, kanal: S.f.kanal }; git("alarmlar"); } }, ikon("zil"), "Bu süzgeçle alarm kur")), topluBar(o), govde);
 }
