@@ -2,12 +2,12 @@
 (function (g) {
 "use strict";
 var BUGUN = "2026-12-16";
-var KVKK = "KVKK nedeniyle şahıs işletmelerinin iletişim bilgilerini yazamıyoruz ama iletişim bilgilerini içeren sayfanın linkini paylaşıyoruz.";
+var KVKK = "Mağazanın kendi sitesinde herkese açık yayımladığı iletişim bilgileri gösterilir; yanında kişi adı ya da unvanı yazılı olanlar gösterilmez.";
 var PLATFORMLAR = ["Ticimax", "IdeaSoft", "WooCommerce", "Shopify"];
 var KATEGORILER = ["Giyim", "Kozmetik", "Ev ve yaşam", "Gıda", "Elektronik", "Spor", "Bebek ve çocuk", "Takı ve aksesuar", "Evcil hayvan", "Kitap ve hobi"];
 var SEHIRLER = ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Gaziantep", "Adana", "Eskişehir", "Trabzon", "Mersin", "Kayseri"];
 var KANALLAR = { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp" };
-var GRUPLAR = { kurumsal: "Kurumsal", dogrulanmadi: "Kurumsal iletişimi doğrulanmadı" };
+var GRUPLAR = { acik: "İletişim gösterilir", kisili: "Kişi ifadeli, gösterilmez" };
 var DURUMLAR = { yeni: "Yeni", olasi: "Olası yeni", ilk: "İlk görülme" };
 var ARACLAR = [["eposta", "E-posta aracı"], ["reklam", "Reklam etiketi"], ["analitik", "Analitik"], ["canlidestek", "Canlı destek"], ["whatsapp", "WhatsApp düğmesi"], ["pazaryeri", "Pazaryeri bağlantısı"]];
 var PAKETLER = {
@@ -30,7 +30,7 @@ function gunFark(a, b) { return Math.round((new Date(a + "T00:00:00Z") - new Dat
 function trTarih(iso) { var p = String(iso).split("-"); return p[2] + "." + p[1] + "." + p[0]; }
 
 /* ~150 KURGUSAL mağaza. Gerçek ad/alan/e-posta/telefon yok; alan adları .example.
-   Kurumsal iletişimi doğrulanmamış kanallarda `deger` alanı VERİDE de yoktur (yalnız tür + kaynak_url). */
+   Yanında kişi adı/unvanı yazılı (kisili) kanallarda `deger` alanı VERİDE de yoktur (yalnız tür + kaynak_url); kişi ifadesi örnekleri uydurmadır. */
 function veriUret() {
   var r = tohum(20261216), n = 150, out = [];
   var ON = ["Kuzey", "Deniz", "Orman", "Güneş", "Bulut", "Çınar", "Lale", "Pınar", "Toprak", "Rüzgar", "Yıldız", "Nehir", "Gül", "Zeytin", "Badem", "Defne", "Kiraz", "Mercan", "İpek", "Kilim", "Ahşap", "Bakır", "Sedir", "Menekşe"];
@@ -40,7 +40,7 @@ function veriUret() {
   for (var i = 0; i < n; i++) {
     var ad = sec(ON) + " " + sec(SON), alan = kat(ad).replace(/ /g, "-") + "-" + (i + 1) + ".example";
     var pr = r(), platform = pr < .35 ? "Ticimax" : pr < .55 ? "IdeaSoft" : pr < .8 ? "WooCommerce" : "Shopify";
-    var gr = r(), grup = gr < .42 ? "kurumsal" : "dogrulanmadi";
+    var gr = r(), grup = gr < .03 ? "kisili" : "acik";
     var dr = r(), durum = dr < .4 ? "yeni" : dr < .65 ? "olasi" : "ilk";
     var gun = Math.floor(r() * 60), ilk = gunEkle(BUGUN, -gun);
     var sehir = sec(SEHIRLER), neden = [];
@@ -65,7 +65,7 @@ function veriUret() {
       var turler = ["eposta", "telefon", "whatsapp"].filter(function (t, k) { return k === 0 || r() < .55; });
       turler.forEach(function (t, k) {
         var kn = { tur: t, kaynak_url: "https://" + alan + "/" + YOL[(i + k) % YOL.length] };
-        if (grup === "kurumsal") {
+        if (grup === "acik") {
           var nn = 10 + Math.floor(r() * 89);
           kn.deger = t === "eposta" ? "bilgi@" + alan : t === "telefon" ? "+90 212 555 01 " + nn : "0850 555 01 " + nn;
         }
@@ -117,11 +117,11 @@ function csvKac(v) {
   if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
   return /[",\n\r;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 }
-/* CSV: YALNIZ kurumsal mağazaların açık kanalları + kaynak linkleri. */
+/* CSV: herkese açık kanallar + kaynak linkleri; yanında kişi ifadesi olanlar dışarıda kalır. */
 function csvUret(magazalar, limit) {
-  var satirlar = [], haric = { dogrulanmadi: 0 }, kurumsal = 0;
+  var satirlar = [], haric = { kisili: 0 }, kurumsal = 0;
   magazalar.forEach(function (m) {
-    if (m.grup !== "kurumsal") { haric[m.grup]++; return; }
+    if (m.grup === "kisili") { haric.kisili++; return; }
     kurumsal++;
     m.kanallar.forEach(function (k) { if (k.deger) satirlar.push([m.alan, m.platform, KANALLAR[k.tur], k.deger, k.kaynak_url]); });
   });
@@ -129,7 +129,7 @@ function csvUret(magazalar, limit) {
   if (kesildi) satirlar = satirlar.slice(0, limit);
   var baslik = ["alan_adi", "platform", "kanal_turu", "deger", "kaynak_url"];
   var metin = "﻿" + [baslik].concat(satirlar).map(function (s) { return s.map(csvKac).join(","); }).join("\r\n") + "\r\n";
-  return { satirlar: satirlar, toplam: toplam, kesildi: !!kesildi, haric: haric, kurumsal: kurumsal, metin: metin };
+  return { satirlar: satirlar, toplam: toplam, kesildi: !!kesildi, haric: haric, acik: kurumsal, metin: metin };
 }
 function kuralUyar(m, k) { return suz([m], { platform: k.platform, kategori: k.kategori, sehir: k.sehir, grup: k.grup, kanal: k.kanal }).length === 1; }
 function bildirimler(veri, kurallar, gun) {
@@ -167,7 +167,7 @@ function durumTemizle(s) {
     boyut: [10, 25, 50].indexOf(s.boyut) >= 0 ? s.boyut : 25,
     fav: dizi(s.fav).filter(function (x) { return typeof x === "string"; }),
     listeler: dizi(s.listeler).filter(function (l) { return l && typeof l.id === "string" && typeof l.ad === "string"; }).map(function (l) { return { id: l.id, ad: l.ad.slice(0, 60), ids: dizi(l.ids).filter(function (x) { return typeof x === "string"; }) }; }),
-    kurallar: dizi(s.kurallar).filter(function (k) { return k && typeof k.id === "string"; }).map(function (k) { return { id: k.id, ad: str(k.ad).slice(0, 60), platform: str(k.platform), kategori: str(k.kategori), sehir: str(k.sehir), grup: str(k.grup), kanal: str(k.kanal), aktif: k.aktif !== false }; }),
+    kurallar: dizi(s.kurallar).filter(function (k) { return k && typeof k.id === "string"; }).map(function (k) { return { id: k.id, ad: str(k.ad).slice(0, 60), platform: str(k.platform), kategori: str(k.kategori), sehir: str(k.sehir), grup: GRUPLAR[k.grup] ? str(k.grup) : "", kanal: str(k.kanal), aktif: k.aktif !== false }; }),
     okundu: dizi(s.okundu).filter(function (x) { return typeof x === "string"; }),
     dar: s.dar === true,
     tema: ["oto", "acik", "koyu"].indexOf(s.tema) >= 0 ? s.tema : "oto",
@@ -180,7 +180,7 @@ function durumTemizle(s) {
 }
 
 /* ---------- Panolar için türetilen sayılar (hepsi örnek veriden hesaplanır) ---------- */
-function kur(m) { return m.grup === "kurumsal"; }
+function kur(m) { return m.grup === "acik"; }
 function seri(veri, gun, pred) { var a = [], i; for (i = 0; i < gun; i++) a.push(0); veri.forEach(function (m) { var d = gunFark(BUGUN, m.ilk_gorulme); if (d >= 0 && d < gun && (!pred || pred(m))) a[gun - 1 - d]++; }); return a; }
 function topla(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
 function degisim(a, b) { return b > 0 ? Math.round((a - b) / b * 100) : null; }
@@ -202,7 +202,7 @@ function dagilim(veri, alan, n) {
 function donemOzet(veri, gun) {
   var pen = pencere(veri, 0, gun - 1), once = 2 * gun - 1 <= 59 ? pencere(veri, gun, 2 * gun - 1).length : null;
   return { gun: gun, toplam: pen.length, onceki: once, degisim: once != null ? degisim(pen.length, once) : null, seri: seri(veri, gun), gunluk: Math.round(pen.length / gun * 10) / 10,
-    kurumsal: pen.filter(function (m) { return m.grup === "kurumsal"; }).length, dogrulanmadi: pen.filter(function (m) { return m.grup === "dogrulanmadi"; }).length,
+    acik: pen.filter(function (m) { return m.grup === "acik"; }).length, kisili: pen.filter(function (m) { return m.grup === "kisili"; }).length,
     platform: dagilim(pen, "platform"), kategori: dagilim(pen, "kategori", 6), sehir: dagilim(pen, "sehir", 6) };
 }
 function teknolojiOran(veri, platform) {
