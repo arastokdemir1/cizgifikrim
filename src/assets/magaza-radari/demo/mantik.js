@@ -6,7 +6,7 @@ var KVKK = "KVKK nedeniyle şahıs işletmelerinin iletişim bilgilerini yazamı
 var PLATFORMLAR = ["Ticimax", "IdeaSoft", "WooCommerce", "Shopify"];
 var KATEGORILER = ["Giyim", "Kozmetik", "Ev ve yaşam", "Gıda", "Elektronik", "Spor", "Bebek ve çocuk", "Takı ve aksesuar", "Evcil hayvan", "Kitap ve hobi"];
 var SEHIRLER = ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Gaziantep", "Adana", "Eskişehir", "Trabzon", "Mersin", "Kayseri"];
-var KANALLAR = { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp", adres: "Adres" };
+var KANALLAR = { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp" };
 var GRUPLAR = { kurumsal: "Kurumsal", dogrulanmadi: "Kurumsal iletişimi doğrulanmadı" };
 var DURUMLAR = { yeni: "Yeni", olasi: "Olası yeni", ilk: "İlk görülme" };
 var ARACLAR = [["eposta", "E-posta aracı"], ["reklam", "Reklam etiketi"], ["analitik", "Analitik"], ["canlidestek", "Canlı destek"], ["whatsapp", "WhatsApp düğmesi"], ["pazaryeri", "Pazaryeri bağlantısı"]];
@@ -60,7 +60,7 @@ function veriUret() {
       ARACLAR.forEach(function (a) { (r() < .45 ? yok : gor).push(a[1]); });
       m.araclar = { gorulen: gor, gorunmeyen: yok };
       m.teknoloji = {}; Object.keys(TEK).forEach(function (k) { m.teknoloji[k] = TEK[k].filter(function () { return r() < .5; }); });
-      var turler = ["eposta", "telefon", "whatsapp", "adres"].filter(function (t, k) { return k === 0 || r() < .55; });
+      var turler = ["eposta", "telefon", "whatsapp"].filter(function (t, k) { return k === 0 || r() < .55; }); r(); /* adres kanalı kaldırıldı; rastgele dizi aynı kalsın */
       turler.forEach(function (t, k) {
         var kn = { tur: t, kaynak_url: "https://" + alan + "/" + YOL[(i + k) % YOL.length] };
         if (grup === "kurumsal") {

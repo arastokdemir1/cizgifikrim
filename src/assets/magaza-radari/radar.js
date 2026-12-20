@@ -117,20 +117,21 @@
   function nk(k,txt,alt){ return '<li class="rv"><i class="nk '+k+'" aria-hidden="true"></i><span class="t">'+esc(txt)+'</span>'+(alt?'<small>'+esc(alt)+'</small>':'')+'</li>'; }
   var CHEVRON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
   function blok(no,baslik,ne,icerik,karar){ return '<section class="bl"><span class="no">'+no+'</span><h4>'+baslik+'</h4><p class="ne">'+ne+'</p>'+icerik+(karar?'<p class="karar">'+karar+'</p>':'')+'</section>'; }
+  function ulas(r){ var d=r.detay, ep=r.eposta||'İletişim sayfası', tl=r.tel||'İletişim sayfası'; return '<dl class="il"><div><dt>E-posta</dt><dd>'+esc(ep).replace('@','<wbr>@')+'</dd></div><div><dt>Telefon</dt><dd>'+esc(tl)+'</dd></div>'+((d.sosyal||[]).indexOf('Instagram')>-1?'<div><dt>Instagram</dt><dd>'+esc(r.instagram)+'</dd></div>':'')+'</dl>'; }
   function bloklar(r){
-    var d=r.detay, yok='<p class="bos">— Shopify mağazalarında toplanmaz.</p>';
+    var d=r.detay, yok='<p class="bos">— Bu altyapıda gösterilmiyor.</p>';
     var nedenL=[cap(d.dayanak)+'.']; if(d.etiket!=='İlk görülme') nedenL.push('Radarda ilk görülme: '+once(r.gun)+'.');
     var dy={'Yeni':'Dayanaklar mağazanın yeni olduğunu gösteriyor.','Olası yeni':'Bazı dayanaklar eksik; yeni olma ihtimali var.','İlk görülme':'Yeni açıldığını söyleyemeyiz.'}[d.etiket];
     var b1=blok(1,'Neden yeni görünüyor','Dayanak olarak topladığımız tarihler.','<ul class="ck">'+nedenL.map(function(x){return '<li>'+CHECK+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul>',dy);
     var b2,b3,b4;
-    if(d.sinirli){ b2=blok(2,'Reklam veriyor mu','Reklam verdiğini bilmeyiz; yalnız izini görürüz.',yok,''); b3=blok(3,'Hangi araçlar görünüyor','Ana sayfa kodunda görünenler.',yok,''); b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.','<p class="bos">—</p>',''); }
+    if(d.sinirli){ b2=blok(2,'Reklam veriyor mu','Reklam verdiğini bilmeyiz; yalnız izini görürüz.',yok,''); b3=blok(3,'Hangi araçlar görünüyor','Ana sayfa kodunda görünenler.',yok,''); b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.',ulas(r),''); }
     else{
       var n=0; var rl=d.reklam.map(function(x){ if(x[1]!=='yok') n++; return nk(x[1]==='sayfada'?'var':x[1]==='yonetici'?'etiket':'yok',x[0],x[1]==='sayfada'?'':DURUM_ADI[x[1]]); }).join('');
       b2=blok(2,'Reklam veriyor mu','Reklam verdiğini bilmeyiz; yalnız izini görürüz.','<ul class="rl">'+rl+'</ul>',n?n+' reklam izi ana sayfa kodunda bulundu':'Reklam izi ana sayfa kodunda görünmüyor');
       var m=0, al=d.arac.map(function(x){ if(x[1]==='yok'){ m++; return nk('yok',x[0],'kodda görünmüyor'); } return nk('var',x[1]==='var'?x[0]:x[0]+': '+x[1],''); }).join('');
       var ek='<p class="ek"><b>Pazaryeri bağlantısı:</b> '+(d.pazar.length?esc(d.pazar.join(', ')):'görünmüyor')+'</p><p class="ek"><b>Sosyal hesap bağlantısı:</b> '+(d.sosyal.length?esc(d.sosyal.join(', ')):'görünmüyor')+'</p>'+(d.urun!=null?'<p class="ek"><b>Ürün sayısı:</b> '+d.urun+'</p>':'');
       b3=blok(3,'Hangi araçlar görünüyor','Ana sayfa kodunda görünenler; görünmeyen kurulu değil demek değildir.','<ul class="rl">'+al+'</ul>'+ek,m?m+' araç ana sayfa kodunda görünmüyor':'Listelenen araçların hepsi bulundu');
-      b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.','<dl class="il"><div><dt>E-posta</dt><dd>'+esc(r.eposta).replace('@','<wbr>@')+'</dd></div><div><dt>Telefon</dt><dd>'+esc(r.tel)+'</dd></div>'+(d.sosyal.indexOf('Instagram')>-1?'<div><dt>Instagram</dt><dd>'+esc(r.instagram)+'</dd></div>':'')+'</dl>','');
+      b4=blok(4,'Nereden ulaşılır','İlk mesajı doğru kanala gönderin.',ulas(r),'');
     }
     return '<div class="bl4">'+b1+b2+b3+b4+'</div>';
   }
@@ -169,8 +170,8 @@
       var rozet='<span class="new'+(d.etiket==='Olası yeni'?' olasi':d.etiket==='İlk görülme'?' ilk':'')+'">'+esc(d.etiket)+'</span>';
       html+='<tr class="r-main '+cls.trim()+'" style="--r:'+i+'"><td class="store"><span class="store-name"><b>'+esc(r.ad)+'</b>'+rozet+'</span><span class="s-d">'+esc(r.site)+' · '+esc(r.sektor)+'</span><span class="s-m">'+esc(r.altyapi)+' · '+esc(r.sehir)+' · '+esc(r.sektor)+'</span></td>'
         +'<td class="col-plat"><span class="chip">'+esc(r.altyapi)+'</span></td><td class="col-city">'+esc(r.sehir)+'</td>'
-        +'<td class="col-mail"><div class="mail"><span>'+(shop?'—':esc(r.eposta))+'</span></div></td>'
-        +'<td class="col-phone mono">'+(shop?'—':esc(r.tel))+'</td>'
+        +'<td class="col-mail"><div class="mail"><span>'+esc(r.eposta||'İletişim sayfası')+'</span></div></td>'
+        +'<td class="col-phone mono">'+esc(r.tel||'İletişim sayfası')+'</td>'
         +'<td class="col-ac"><button type="button" class="ac-btn" aria-expanded="false" aria-controls="dt'+i+'"><span>Ayrıntı</span>'+CHEVRON+'</button></td></tr>'
         +'<tr class="detail '+cls.trim()+'" id="dt'+i+'" hidden><td colspan="6">'+bloklar(r)+'</td></tr>';
     });
@@ -227,7 +228,7 @@
     var lines=[head.join(';')];
     current.forEach(function(r){
       var d=new Date(today.getTime()-r.gun*864e5);
-      lines.push([r.ad,r.site,r.altyapi,r.sektor,r.sehir,r.altyapi==='Shopify'?'—':r.eposta,r.altyapi==='Shopify'?'—':r.tel,r.unvan,r.instagram,d.toISOString().slice(0,10),r.detay.etiket,r.detay.dayanak,ozet(r.detay),r.detay.sinirli?'—':(r.detay.pazar.join(', ')||'görünmüyor'),r.detay.sinirli?'—':(r.detay.sosyal.join(', ')||'görünmüyor'),r.detay.sinirli||r.detay.urun==null?'—':r.detay.urun,'ÖRNEK VERİ: hayali mağaza'].map(csvCell).join(';'));
+      lines.push([r.ad,r.site,r.altyapi,r.sektor,r.sehir,r.eposta||'İletişim sayfası',r.tel||'İletişim sayfası',r.unvan,r.instagram,d.toISOString().slice(0,10),r.detay.etiket,r.detay.dayanak,ozet(r.detay),r.detay.sinirli?'—':(r.detay.pazar.join(', ')||'görünmüyor'),r.detay.sinirli?'—':(r.detay.sosyal.join(', ')||'görünmüyor'),r.detay.sinirli||r.detay.urun==null?'—':r.detay.urun,'ÖRNEK VERİ: hayali mağaza'].map(csvCell).join(';'));
     });
     var f=filters(), name='ornek-magaza-radari-'+['altyapi','sektor','sehir','tarih'].map(function(k){return f[k]===TUMU?'tumu':f[k].split(/\s+/).map(slug).filter(Boolean).join('-');}).filter(function(x,i){return !(i===3&&x==='tumu');}).join('-')+'.csv';
     var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
