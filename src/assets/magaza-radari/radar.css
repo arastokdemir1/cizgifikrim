@@ -120,7 +120,7 @@ main{padding-bottom:clamp(64px,5.6vw,80px)}
 .nav a.nav-link[aria-current]{color:var(--ink)}
 .nav a.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:var(--r-pill);color:var(--muted);font-weight:550;font-size:15.5px;text-decoration:none}
 .nav a.nav-link:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.nav .btn{margin-left:8px}
+.nav .btn{margin-left:8px}.nav .nav-sep{margin:0 4px;color:var(--line-strong);font-size:24px;font-weight:300;line-height:1;user-select:none}.nav .nav-sep+.btn{margin-left:0}.nav .nav-giris{border-width:1.5px}.nav .nav-giris:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}.nav .btn-primary:hover{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--ink) 55%,transparent)}.nav .btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 
 /* ── Hero ── */
 .hero{position:relative;padding-top:clamp(48px,6.7vw,96px);padding-bottom:0;text-align:center;isolation:isolate}
@@ -624,3 +624,7 @@ section:focus{outline:none}
   .kota-fill{transition:opacity .3s}
   .spin{animation-duration:1.6s}
 }
+
+@media (max-width:640px){.nav .btn,.brand-text{white-space:nowrap}.nav .btn.btn-sm{padding:10px 14px;font-size:14.5px}.nav{gap:4px}.nav .nav-sep{margin:0 2px}.brand{min-width:0}.brand-text{min-width:0}}
+@media (max-width:430px){.nav .nav-sep{display:none}.nav .btn{margin-left:6px}}
+@media (max-width:340px){.nav .btn.btn-sm{padding:10px 11px;font-size:13.5px}.brand-text{display:none}}
