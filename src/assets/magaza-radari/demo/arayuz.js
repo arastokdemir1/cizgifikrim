@@ -46,7 +46,7 @@ function darDegis() { S.dar = !S.dar; kaydet(); kabukDurum(); yanCiz(); }
 
 /* ---- ortak bileşenler ---- */
 function durumChip(m) { return h("span", { "class": "chip " + (m.durum === "yeni" ? "yeni" : m.durum === "olasi" ? "olasi" : "") }, MR.DURUMLAR[m.durum]); }
-function grupChip(m) { return h("span", { "class": "chip " + (m.toplanmaz ? "" : m.grup === "kurumsal" ? "kurumsal" : "uyari") }, m.toplanmaz ? "İletişim: —" : MR.GRUPLAR[m.grup]); }
+function grupChip(m) { return h("span", { "class": "chip " + (m.grup === "kurumsal" ? "kurumsal" : "uyari") }, MR.GRUPLAR[m.grup]); }
 function ornekChip() { return h("span", { "class": "chip uyari" }, "Örnek veri"); }
 function bosKutu(b, m, e) { return h("div", { "class": "kart bos", role: "status" }, h("h2", null, b), h("p", null, m), e || null); }
 function iskeletler(n) { var a = []; for (var i = 0; i < n; i++) a.push(h("div", { "class": "iskelet" })); return h("div", { role: "status", "aria-label": "Yükleniyor" }, a); }
@@ -137,7 +137,7 @@ function ustCiz() {
 function okuIsaretle(id) { if (S.okundu.indexOf(id) < 0) { S.okundu.push(id); kaydet(); } }
 
 /* ---- satır ve tablo ---- */
-function kanalMetni(m) { return m.toplanmaz ? "—" : m.kanallar.map(function (k) { return MR.KANALLAR[k.tur]; }).join(", "); }
+function kanalMetni(m) { return m.kanallar.map(function (k) { return MR.KANALLAR[k.tur]; }).join(", "); }
 function favDugme(id) {
   var b = h("button", { "class": "fav", type: "button", "aria-pressed": String(favMi(id)), "aria-label": favMi(id) ? "Favorilerden çıkar" : "Favorilere ekle", onclick: function (e) { e.stopPropagation(); favDegis(id); b.setAttribute("aria-pressed", String(favMi(id))); b.setAttribute("aria-label", favMi(id) ? "Favorilerden çıkar" : "Favorilere ekle"); bildir(favMi(id) ? "Favorilere eklendi" : "Favorilerden çıkarıldı"); yanCiz(); if (T.rota[0] === "listeler" && T.rota[1] === "fav") ciz(); } }, ikon("yildiz"));
   return b;
@@ -202,8 +202,8 @@ function cekCiz() {
   var araclar = h("section", { "class": "kart" }, h("h2", null, "Ana sayfa kodunda görünenler"), m.araclar ? [
     h("p", { "class": "muted", style: "font-size:13.5px" }, "Sitede izi görülen araçlar"), h("div", { "class": "yatay", style: "margin:4px 0 10px" }, m.araclar.gorulen.length ? m.araclar.gorulen.map(function (a) { return h("span", { "class": "chip" }, a); }) : h("span", { "class": "muted" }, "Hiçbiri görünmüyor")),
     h("p", { "class": "muted", style: "font-size:13.5px" }, "Ana sayfa kodunda görünmeyenler"), h("div", { "class": "yatay", style: "margin:4px 0" }, m.araclar.gorunmeyen.length ? m.araclar.gorunmeyen.map(function (a) { return h("span", { "class": "chip olasi" }, a); }) : h("span", { "class": "muted" }, "Hepsinin izi görünüyor")),
-    h("p", { "class": "muted", style: "font-size:13.5px" }, "Başka sayfalarda ya da başka yolla kullanılıyor olabilir.")] : [h("p", null, "—"), h("p", { "class": "muted", style: "font-size:13.5px" }, "Bu altyapıda araç bilgisi toplanmıyor.")]);
-  var kimlik = h("section", { "class": "kart" }, h("h2", null, "Kimlik"), h("dl", { "class": "ozet" }, h("dt", null, "Alan adı"), h("dd", { "class": "mono" }, m.alan), h("dt", null, "Altyapı"), h("dd", null, m.platform), h("dt", null, "Kategori"), h("dd", null, m.kategori), h("dt", null, "Şehir"), h("dd", null, m.sehir), h("dt", null, "İşletme türü"), h("dd", null, m.toplanmaz ? "—" : MR.GRUPLAR[m.grup]), h("dt", null, "Radarda ilk görülme"), h("dd", { "class": "mono" }, MR.trTarih(m.ilk_gorulme)), m.urun_sayisi != null ? [h("dt", null, "Ürün sayısı"), h("dd", { "class": "mono" }, String(m.urun_sayisi))] : null));
+    h("p", { "class": "muted", style: "font-size:13.5px" }, "Başka sayfalarda ya da başka yolla kullanılıyor olabilir.")] : [h("p", null, "—"), h("p", { "class": "muted", style: "font-size:13.5px" }, "Bu altyapıda araç bilgisi gösterilmiyor.")]);
+  var kimlik = h("section", { "class": "kart" }, h("h2", null, "Kimlik"), h("dl", { "class": "ozet" }, h("dt", null, "Alan adı"), h("dd", { "class": "mono" }, m.alan), h("dt", null, "Altyapı"), h("dd", null, m.platform), h("dt", null, "Kategori"), h("dd", null, m.kategori), h("dt", null, "Şehir"), h("dd", null, m.sehir), h("dt", null, "İşletme türü"), h("dd", null, MR.GRUPLAR[m.grup]), h("dt", null, "Radarda ilk görülme"), h("dd", { "class": "mono" }, MR.trTarih(m.ilk_gorulme)), m.urun_sayisi != null ? [h("dt", null, "Ürün sayısı"), h("dd", { "class": "mono" }, String(m.urun_sayisi))] : null));
   koy(CEK, h("div", { "class": "ort", onclick: cekKapat }),
     h("aside", { "class": "cekmece", id: "cekmece", role: "dialog", "aria-modal": "true", "aria-label": m.ad + " ayrıntısı" },
       h("div", { "class": "cek-ust" }, h("div", { style: "flex:1;min-width:0" }, h("h2", { style: "font-size:19px" }, m.ad), h("div", { "class": "muted mono", style: "font-size:13.5px" }, m.alan), h("div", { "class": "yatay", style: "margin-top:8px" }, durumChip(m), grupChip(m), ornekChip())), h("button", { "class": "ikon-btn", type: "button", id: "cek-kapat", "aria-label": "Ayrıntıyı kapat", onclick: cekKapat }, ikon("kapat"))),
@@ -214,7 +214,6 @@ function teknolojiKart(m) {
   return h("section", { "class": "kart" }, kartBas("Ödeme, kargo ve pazarlama izleri"), Object.keys(MR.TEK).map(function (k) { return h("div", { style: "margin-top:6px" }, h("p", { "class": "muted", style: "font-size:13.5px" }, MR.TEK_AD[k]), h("div", { "class": "yatay", style: "margin-top:3px" }, m.teknoloji[k].length ? m.teknoloji[k].map(function (a) { return h("span", { "class": "chip" }, a); }) : h("span", { "class": "muted" }, "İzi görünmüyor"))); }));
 }
 function iletisimGovde(m) {
-  if (m.toplanmaz) return [h("p", null, "—"), h("p", { "class": "muted", style: "font-size:13.5px" }, "Bu altyapıda iletişim bilgisi toplanmıyor.")];
   if (m.grup === "kurumsal") return m.kanallar.map(function (k) { return h("div", { "class": "kanal" }, h("b", null, MR.KANALLAR[k.tur]), h("span", { "class": "mono" }, k.deger), h("a", { href: k.kaynak_url, target: "_blank", rel: "noopener noreferrer" }, "Bilginin bulunduğu sayfa")); });
   return [h("p", { "class": "kvkk muted", style: "font-size:13.5px;margin-bottom:4px" }, MR.KVKK), m.kanallar.map(function (k) { return h("div", { "class": "kanal" }, h("b", null, MR.KANALLAR[k.tur]), h("span", { "class": "muted" }, "Değer yazılmaz"), h("a", { href: k.kaynak_url, target: "_blank", rel: "noopener noreferrer" }, "Bilginin bulunduğu sayfa")); })];
 }
@@ -344,7 +343,7 @@ function ekranTeknoloji() {
   var b = veriBekle(); if (b) return [baslik("Teknoloji Takibi"), b];
   var R = MR.teknolojiOran(T.veri, T.tekPlat);
   return [baslik("Teknoloji Takibi", "Mağazaların ana sayfa kodunda izi görülen ödeme, kargo ve pazarlama araçlarının oranı.", ornekChip()),
-    h("div", { "class": "bant bilgi" }, "Oranlar kurgusal örnek mağazalardan hesaplanır, gerçek bir ölçüm değildir. Shopify mağazaları için araç bilgisi toplanmaz; oranlara girmez."),
+    h("div", { "class": "bant bilgi" }, "Oranlar kurgusal örnek mağazalardan hesaplanır, gerçek bir ölçüm değildir. Shopify mağazaları araç oranlarına girmez."),
     h("div", { "class": "yatay" }, h("div", { style: "min-width:200px" }, secici("tek-platform", "Altyapı", MR.PLATFORMLAR.filter(function (p) { return p !== "Shopify"; }), T.tekPlat, function (v) { T.tekPlat = v; ciz(); }, "Tüm altyapılar")), h("span", { "class": "muted", id: "tek-taban" }, "Taban: " + R.taban + " mağaza")),
     R.taban ? h("div", { "class": "izgara3" }, Object.keys(R.gruplar).map(function (k) { return h("section", { "class": "kart", "data-grup": k }, kartBas(MR.TEK_AD[k]), hbListe(R.gruplar[k], R.taban, "oran")); })) : bosKutu("Bu altyapıda mağaza yok", "Başka bir altyapı seçin.")];
 }
@@ -401,7 +400,7 @@ function ekranDisaAktar() {
   var deger = kap.ad === "Mevcut süzgeç sonucu" ? "suzgec" : kap.ad === "Seçili mağazalar" ? "secim" : T.disaKap;
   return [baslik("Dışa Aktar", "CSV dosyasına yalnız kurumsal işletmelerin açık kanalları ve bilginin bulunduğu sayfa bağlantısı girer.", ornekChip()), kvkkBant(),
     h("section", { "class": "kart yigin" }, secici("kapsam", "Neyi dışa aktaralım?", sec, deger, function (v) { T.disaKap = v; ciz(); }),
-      h("dl", { "class": "ozet", id: "csv-ozet" }, h("dt", null, "Seçilen mağaza"), h("dd", { "class": "mono" }, String(kap.ms.length)), h("dt", null, "Kurumsal mağaza"), h("dd", { "class": "mono" }, String(c.kurumsal)), h("dt", null, "Dosyadaki satır"), h("dd", { "class": "mono" }, String(c.satirlar.length)), h("dt", null, "Dışarıda kalan"), h("dd", null, "Kurumsal iletişimi doğrulanmadı " + c.haric.dogrulanmadi + ", iletişim toplanmayan " + c.haric.toplanmaz)),
+      h("dl", { "class": "ozet", id: "csv-ozet" }, h("dt", null, "Seçilen mağaza"), h("dd", { "class": "mono" }, String(kap.ms.length)), h("dt", null, "Kurumsal mağaza"), h("dd", { "class": "mono" }, String(c.kurumsal)), h("dt", null, "Dosyadaki satır"), h("dd", { "class": "mono" }, String(c.satirlar.length)), h("dt", null, "Dışarıda kalan"), h("dd", null, "Kurumsal iletişimi doğrulanmadı " + c.haric.dogrulanmadi)),
       c.kesildi ? h("div", { "class": "bant" }, "Paketinizin sınırı " + paket().csv.toLocaleString("tr-TR") + " satır; " + c.toplam + " satırdan ilk " + c.satirlar.length + " tanesi aktarılır.") : null,
       c.satirlar.length ? h("div", { "class": "tablo-kap" }, h("table", { "class": "onizle" }, h("thead", null, h("tr", null, ["Alan adı", "Kanal", "Değer", "Kaynak sayfa"].map(function (x) { return h("th", { scope: "col" }, x); }))), h("tbody", null, onizle.map(function (s) { return h("tr", null, h("td", null, s[0]), h("td", null, s[2]), h("td", null, s[3]), h("td", null, s[4])); })))) : bosKutu("Aktarılacak kurumsal kanal yok", "Seçimde kurumsal mağaza bulunmuyor ya da liste boş."),
       h("div", { "class": "yatay" }, h("button", { "class": "btn ana", type: "button", id: "csv-indir", disabled: c.satirlar.length ? null : true, onclick: function () { csvIndir(c); } }, ikon("indir"), "CSV indir"), h("span", { "class": "muted" }, "UTF-8, virgülle ayrılmış")))];
@@ -449,7 +448,7 @@ function mcpOrnekler() {
   var d7 = MR.suz(T.veri, Object.assign({}, MR.BOS_SUZGEC, { platform: "Ticimax", sehir: "İzmir" })), gun = 7;
   var a7 = d7.filter(function (m) { return MR.gunFark(MR.BUGUN, m.ilk_gorulme) <= 6; });
   if (!a7.length) { gun = 30; a7 = d7.filter(function (m) { return MR.gunFark(MR.BUGUN, m.ilk_gorulme) <= 29; }); }
-  var ilk = MR.sirala(T.veri.filter(function (m) { return !m.toplanmaz && m.grup === "dogrulanmadi" && m.kanallar.length; }), "yeni")[0] || null;
+  var ilk = MR.sirala(T.veri.filter(function (m) { return m.grup === "dogrulanmadi" && m.kanallar.length; }), "yeni")[0] || null;
   return { gun: gun, liste: MR.sirala(a7, "yeni").slice(0, 4), dogrulanmadi: ilk };
 }
 function ekranMcp() {

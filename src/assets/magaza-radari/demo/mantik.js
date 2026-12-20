@@ -53,19 +53,21 @@ function veriUret() {
       neden.push({ tur: "magaza-ici", tarih: gunEkle(ilk, -(1 + Math.floor(r() * 9))), metin: "Mağaza içindeki en eski tarih" });
     }
     neden.push({ tur: "radar", tarih: ilk, metin: "Radarda ilk görülme" });
-    var m = { id: "m" + String(i + 1).padStart(3, "0"), ad: ad, alan: alan, platform: platform, kategori: sec(KATEGORILER), sehir: sehir, grup: grup, durum: durum, ilk_gorulme: ilk, neden: neden, toplanmaz: platform === "Shopify", kanallar: [], araclar: null, teknoloji: null, urun_sayisi: null };
+    var m = { id: "m" + String(i + 1).padStart(3, "0"), ad: ad, alan: alan, platform: platform, kategori: sec(KATEGORILER), sehir: sehir, grup: grup, durum: durum, ilk_gorulme: ilk, neden: neden, aracYok: platform === "Shopify", kanallar: [], araclar: null, teknoloji: null, urun_sayisi: null };
     if (platform === "WooCommerce") m.urun_sayisi = 8 + Math.floor(r() * 390);
-    if (!m.toplanmaz) {
+    if (!m.aracYok) {
       var gor = [], yok = [];
       ARACLAR.forEach(function (a) { (r() < .45 ? yok : gor).push(a[1]); });
       m.araclar = { gorulen: gor, gorunmeyen: yok };
       m.teknoloji = {}; Object.keys(TEK).forEach(function (k) { m.teknoloji[k] = TEK[k].filter(function () { return r() < .5; }); });
-      var turler = ["eposta", "telefon", "whatsapp"].filter(function (t, k) { return k === 0 || r() < .55; }); r(); /* adres kanalı kaldırıldı; rastgele dizi aynı kalsın */
+    }
+    {
+      var turler = ["eposta", "telefon", "whatsapp"].filter(function (t, k) { return k === 0 || r() < .55; });
       turler.forEach(function (t, k) {
         var kn = { tur: t, kaynak_url: "https://" + alan + "/" + YOL[(i + k) % YOL.length] };
         if (grup === "kurumsal") {
           var nn = 10 + Math.floor(r() * 89);
-          kn.deger = t === "eposta" ? "bilgi@" + alan : t === "telefon" ? "+90 212 555 01 " + nn : t === "whatsapp" ? "0850 555 01 " + nn : "Örnek Mah. Deneme Sk. No:" + (1 + Math.floor(r() * 80)) + ", " + sehir;
+          kn.deger = t === "eposta" ? "bilgi@" + alan : t === "telefon" ? "+90 212 555 01 " + nn : "0850 555 01 " + nn;
         }
         m.kanallar.push(kn);
       });
@@ -117,9 +119,8 @@ function csvKac(v) {
 }
 /* CSV: YALNIZ kurumsal mağazaların açık kanalları + kaynak linkleri. */
 function csvUret(magazalar, limit) {
-  var satirlar = [], haric = { dogrulanmadi: 0, toplanmaz: 0 }, kurumsal = 0;
+  var satirlar = [], haric = { dogrulanmadi: 0 }, kurumsal = 0;
   magazalar.forEach(function (m) {
-    if (m.toplanmaz) { haric.toplanmaz++; return; }
     if (m.grup !== "kurumsal") { haric[m.grup]++; return; }
     kurumsal++;
     m.kanallar.forEach(function (k) { if (k.deger) satirlar.push([m.alan, m.platform, KANALLAR[k.tur], k.deger, k.kaynak_url]); });
@@ -179,7 +180,7 @@ function durumTemizle(s) {
 }
 
 /* ---------- Panolar için türetilen sayılar (hepsi örnek veriden hesaplanır) ---------- */
-function kur(m) { return m.grup === "kurumsal" && !m.toplanmaz; }
+function kur(m) { return m.grup === "kurumsal"; }
 function seri(veri, gun, pred) { var a = [], i; for (i = 0; i < gun; i++) a.push(0); veri.forEach(function (m) { var d = gunFark(BUGUN, m.ilk_gorulme); if (d >= 0 && d < gun && (!pred || pred(m))) a[gun - 1 - d]++; }); return a; }
 function topla(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
 function degisim(a, b) { return b > 0 ? Math.round((a - b) / b * 100) : null; }
@@ -205,7 +206,7 @@ function donemOzet(veri, gun) {
     platform: dagilim(pen, "platform"), kategori: dagilim(pen, "kategori", 6), sehir: dagilim(pen, "sehir", 6) };
 }
 function teknolojiOran(veri, platform) {
-  var taban = veri.filter(function (m) { return !m.toplanmaz && m.teknoloji && (!platform || m.platform === platform); }), out = {};
+  var taban = veri.filter(function (m) { return !m.aracYok && m.teknoloji && (!platform || m.platform === platform); }), out = {};
   Object.keys(TEK).forEach(function (k) { out[k] = TEK[k].map(function (ad) { var n = taban.filter(function (m) { return m.teknoloji[k].indexOf(ad) >= 0; }).length; return { ad: ad, n: n, oran: taban.length ? Math.round(n / taban.length * 100) : 0 }; }).sort(function (a, b) { return b.oran - a.oran; }); });
   return { taban: taban.length, gruplar: out };
 }
