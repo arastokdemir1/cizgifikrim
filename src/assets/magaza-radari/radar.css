@@ -109,7 +109,7 @@ main{padding-bottom:clamp(64px,5.6vw,80px)}
 .header.is-compact::after{opacity:1}
 .header.is-compact .header-inner{transform:translateY(-6px)}
 .brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--ink)}
-.brand-mark{width:34px;height:auto;flex:none;border-radius:8px}.plan-baslik{display:flex;align-items:center;gap:10px}.plan-ikon{width:28px;height:28px;flex:none;border-radius:7px}
+.brand-mark{width:34px;height:auto;flex:none;border-radius:8px}.price-note del{color:var(--muted);text-decoration-thickness:1.5px}.plan-baslik{display:flex;align-items:center;gap:10px}.plan-ikon{width:28px;height:28px;flex:none;border-radius:7px}
 .brand-text{display:flex;align-items:center;gap:12px;line-height:1.1}
 .brand-word{font-size:19px;font-weight:750;letter-spacing:-.03em}
 .brand-sep{width:1px;height:20px;background:var(--line-strong)}
