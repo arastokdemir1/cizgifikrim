@@ -4,8 +4,8 @@ description: "Mağaza Radarı’nın 21 Aralık itibarıyla son 7 günde tespit 
 date: 2026-12-21
 etiket: Haftalık veri
 okuma: 2
-kapakOg: /assets/v1/img/og/bu-hafta-acilan-e-ticaret-magazalari-2026-12-14.png
-kapak: src/assets/img/blog/bu-hafta-acilan-e-ticaret-magazalari-2026-12-14-kapak.png
+kapakOg: /assets/v1/img/og/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21.png
+kapak: src/assets/img/blog/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21-kapak.png
 kapakAlt: "21 Aralık itibarıyla son 7 günde tespit edilen e-ticaret mağazalarının altyapıya göre dağılımı"
 ---
 <p class="ozet">Mağaza Radarı’nın 21 Aralık itibarıyla son 7 günde tespit ettiği e-ticaret mağazalarında altyapı dağılımı: WooCommerce %40, Ticimax %36, ikas %20, IdeaSoft %4. Aşağıda sektör ve şehir dağılımı da var; mağaza adı, alan adı ve iletişim bilgisi paylaşılmaz.</p>
