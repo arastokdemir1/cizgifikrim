@@ -1169,6 +1169,56 @@ function ekranGBYonetici(alt) {
   if (YG.yuk === "") ygYukle();
   return ygListe();
 }
+/* ---- sessiz yenileme (60 sn): menü rozetleri + geri bildirim ekranları. Sekme gizliyken durur; hata sessiz, geri çekilmeli ---- */
+var YEN = { t: null, adim: 60000, calisiyor: false }, YEN_ARA = 60000, YEN_TAVAN = 300000;
+function yenDur() { if (YEN.t) { g.clearTimeout(YEN.t); YEN.t = null; } }
+function yenPlanla(ms) { yenDur(); if (doc.hidden) return; YEN.t = g.setTimeout(yenTik, ms); if (YEN.t && YEN.t.unref) YEN.t.unref(); }
+function rozetImza() { var b = T.ben || {}; return [b.geri_bildirim_okunmamis | 0, b.geri_bildirim_yonetici_okunmamis | 0].join("/"); }
+function sessizCiz() {
+  var a = doc.activeElement, odak = a && a.getAttribute ? a.getAttribute("id") : null, s0 = a ? a.selectionStart : null, s1 = a ? a.selectionEnd : null;
+  var kon = ANA ? ANA.scrollTop : 0, pg = g.pageYOffset || 0;
+  var log = ["gb-liste", "yg-mesajlar"].map(function (i) { var e = doc.getElementById(i); return e ? [i, e.scrollTop, e.scrollHeight - e.clientHeight - e.scrollTop <= 24] : null; }).filter(Boolean);
+  ciz();
+  if (ANA) ANA.scrollTop = kon; if (g.scrollTo && pg) g.scrollTo(0, pg);
+  log.forEach(function (l) { var e = doc.getElementById(l[0]); if (e) e.scrollTop = l[2] ? e.scrollHeight : l[1]; });
+  var ea = odak ? doc.getElementById(odak) : null; if (ea && s0 != null && ea.setSelectionRange) { try { ea.setSelectionRange(s0, s1); } catch (e) { /* seçim yok */ } }
+}
+function yenBirlestir(eski, yeni) { var ilk = yeni.length ? yeni[0].id : null; return (ilk == null ? eski : eski.filter(function (m) { return m.id < ilk; })).concat(yeni); }
+function yenEkran() {
+  var r = T.rota, a0 = r[0], a1 = r[1];
+  if (a0 === "geri-bildirim" && GB.yuk === "hazir" && !GB.gonderiyor && !GB.eskiYuk) {
+    return API.geriBildirimGetir().then(function (x) {
+      if (T.rota[0] !== "geri-bildirim" || GB.gonderiyor || !x) return; var yeni = x.mesajlar || [], son = GB.mesajlar.length ? GB.mesajlar[GB.mesajlar.length - 1].id : null, ysn = yeni.length ? yeni[yeni.length - 1].id : null;
+      if (ysn === son && x.durum === GB.durum) return; GB.mesajlar = yenBirlestir(GB.mesajlar, yeni); GB.durum = x.durum; GB.okunmamis = x.okunmamis || 0; sessizCiz(); gbAltaIn("gb-liste"); gbOkundu();
+    });
+  }
+  if (a0 === "geri-bildirimler" && !a1 && YG.yuk === "hazir") {
+    return API.yoneticiGBListe(YG.durum, YG.sayfa, YG_LIMIT).then(function (x) {
+      if (T.rota[0] !== "geri-bildirimler" || T.rota[1] || !x) return; var yl = x.konusmalar || []; if (JSON.stringify(yl) === JSON.stringify(YG.liste) && x.toplam === YG.toplam) return;
+      YG.liste = yl; YG.toplam = x.toplam || 0; if (T.ben && x.okunmamis_konusma != null) T.ben.geri_bildirim_yonetici_okunmamis = x.okunmamis_konusma; yanCiz(); sessizCiz();
+    });
+  }
+  if (a0 === "geri-bildirimler" && a1 && YG.dYuk === "hazir" && YG.dId === a1 && !YG.gonderiyor && !YG.eskiYuk) {
+    return API.yoneticiGBDetay(a1).then(function (x) {
+      if (T.rota[1] !== a1 || YG.gonderiyor || !x) return; var yeni = x.mesajlar || [], son = YG.mesajlar.length ? YG.mesajlar[YG.mesajlar.length - 1].id : null, ysn = yeni.length ? yeni[yeni.length - 1].id : null;
+      if (ysn === son && (x.konusma || {}).durum === (YG.konusma || {}).durum) return; YG.mesajlar = yenBirlestir(YG.mesajlar, yeni); YG.konusma = x.konusma || YG.konusma; sessizCiz(); gbAltaIn("yg-mesajlar");
+      API.yoneticiGBOkundu(a1).then(function () { benYenile(function () { yanCiz(); }); }, function () { /* sonraki turda */ });
+    });
+  }
+  return Promise.resolve();
+}
+function yenIs() {
+  var onceki = rozetImza();
+  return API.ben().then(function (b) { if (!T.ben) return; T.ben = b; if (rozetImza() !== onceki) yanCiz(); return yenEkran(); });
+}
+function yenTik() {
+  YEN.t = null; if (doc.hidden) return;
+  if (!T.ben || YEN.calisiyor) { yenPlanla(YEN_ARA); return; }
+  YEN.calisiyor = true;
+  yenIs().then(function () { YEN.calisiyor = false; YEN.adim = YEN_ARA; yenPlanla(YEN.adim); },
+    function (e) { YEN.calisiyor = false; var sn = e && e.durum === 429 && e.tekrar_sn ? e.tekrar_sn * 1000 : 0; YEN.adim = Math.min(Math.max(YEN.adim * 2, sn), YEN_TAVAN); yenPlanla(YEN.adim); });
+}
+function yenGorunurluk() { if (doc.hidden) { yenDur(); return; } yenDur(); YEN.adim = YEN_ARA; yenTik(); }
 function ekranYonetici() {
   var Y = T.yon || (T.yon = { yuk: "yukleniyor", liste: [], eslesmeyen: [], testler: [], sec: {}, denetim: [], hata: "", onay: "", son: "", sonHata: false });
   if (Y.yuk === "yukleniyor" && !Y.istendi) yonYukle();
@@ -1301,6 +1351,7 @@ function basla() {
   g.addEventListener("hashchange", function () { ciz(); if (ANA.focus) ANA.focus({ preventScroll: true }); });
   doc.addEventListener("keydown", tusBas); doc.addEventListener("click", disTik);
   T.benYuk = "yukleniyor"; oturumYukle();
+  doc.addEventListener("visibilitychange", yenGorunurluk); g.addEventListener("pagehide", yenDur); yenPlanla(YEN_ARA);
 }
 g.MRUI = { siteUrl: siteUrl, trZaman: trZaman, S: function () { return S; }, T: T, PN: function () { return PN; }, ciz: ciz, temaDegis: temaDegis, darDegis: darDegis, cekAc: cekAc, cekKapat: cekKapat, paletAc: paletAc, paletKapat: paletKapat, tusBas: tusBas, basla: basla };
 if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", basla); else basla();
