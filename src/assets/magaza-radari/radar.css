@@ -838,6 +838,6 @@ main > .mock-sec{padding-top:clamp(32px,4vw,48px)}
 .panel-alt{display:none;justify-content:center;gap:12px;margin-top:16px}
 @media (max-width:900px){
   .panel-alt{display:flex}
-  .panel-iframe{height:560px;min-height:0;pointer-events:none}
+  .panel-iframe{height:640px;min-height:0;pointer-events:none}
   .panel-iframe.etkin{pointer-events:auto}
 }
