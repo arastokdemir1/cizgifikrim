@@ -1,6 +1,6 @@
 // CizgiFikrim — birinci taraf ziyaretçi analitiği (v1 vitrin sürümü).
 // Fark (eski assets/js/analytics.js'e göre): sessiz catch YOK, ağ hatası ve HTTP 2xx dışı yanıt console.warn ile görünür;
-// sayfa yolu yalnız pathname (sorgu dizesi gönderilmez; Backend-2 page regex'i ?/= karakterlerini kabul etmez, gizlilik için de daha iyi).
+// sayfa yolu yalnız pathname (sorgu dizesi gönderilmez; tek istisna: doğrulanmış `kaynak` etiketi ayrı alanda; Backend-2 page regex'i ?/= karakterlerini kabul etmez, gizlilik için de daha iyi).
 // Üçüncü taraf reklam/analitik servisi YOK; veri yalnızca kendi Supabase
 // projemize gider, kimseyle paylaşılmaz. Çerez kullanmaz; kalıcı yerel depolama (localStorage) kullanmaz.
 // Tarayıcıda yalnız sekme kapanınca silinen oturum kimliği (sessionStorage cf_sid) tutulur; rastgele bir dizedir,
@@ -45,6 +45,14 @@
       return r.origin === location.origin ? null : document.referrer.slice(0, 300);
     } catch (_) { return document.referrer.slice(0, 300); }
   };
+  // Bağlantı kaynağı etiketi (?kaynak=eposta-…, blog-haftalik, seo-…): YALNIZ ^[a-z0-9-]{3,40}$ ise alınır; başka her parametre
+  // (utm, e-posta, kimlik vb.) yok sayılır ve hiçbir yere yazılmaz. Geçersiz/yoksa alan hiç gönderilmez.
+  const kaynak = () => {
+    try {
+      const v = new URLSearchParams(location.search).get('kaynak');
+      return v && /^[a-z0-9-]{3,40}$/.test(v) ? v : null;
+    } catch (_) { return null; }
+  };
   const viewport = () => (matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop');
 
   // Sessiz bozulma yok: ağ hatası ve 2xx dışı yanıt görünür uyarı üretir.
@@ -70,10 +78,19 @@
   const currentReferrer = referrer();
   const currentViewport = viewport();
   const visitId = rid();
-  send('POST', 'site_visits', {
+  const currentKaynak = kaynak();
+  const visitRow = {
     id: visitId, visitor_id: visitorId, session_id: sessionId, page: currentPage,
     referrer: currentReferrer, viewport: currentViewport,
-  }).catch(uyar);
+  };
+  if (currentKaynak) {
+    // Sütun henüz canlıda yoksa sunucu 400 döner: görüntüleme kaybolmasın diye kaynaksız bir kez daha dene (migrasyon önce yayınlanmalı).
+    send('POST', 'site_visits', { ...visitRow, kaynak: currentKaynak }).then((yanit) => {
+      if (yanit && yanit.status === 400) return send('POST', 'site_visits', visitRow);
+    }).catch(uyar);
+  } else {
+    send('POST', 'site_visits', visitRow).catch(uyar);
+  }
 
   const start = Date.now();
   let durationSent = false;
