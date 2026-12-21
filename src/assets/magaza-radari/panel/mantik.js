@@ -99,7 +99,7 @@ function apiGercek(f) {
     }, function () { throw apiHata(0, "ag", "Sunucuya ulaşılamadı. Bağlantınızı kontrol edin."); });
   }
   return {
-    kayit: function (eposta, sifre, kvkk, kosul, hatirla) { return cagir("POST", "/api/kayit", { eposta: String(eposta || "").trim(), sifre: sifre, kvkk_onay: kvkk === true, kosul_onay: kosul === true, hatirla: hatirla !== false }); },
+    kayit: function (eposta, sifre, kvkk, kosul, hatirla, kaynak) { var gv = { eposta: String(eposta || "").trim(), sifre: sifre, kvkk_onay: kvkk === true, kosul_onay: kosul === true, hatirla: hatirla !== false }; if (typeof kaynak === "string" && /^[a-z0-9-]{1,40}$/.test(kaynak)) gv.kaynak = kaynak; return cagir("POST", "/api/kayit", gv); },
     giris: function (eposta, sifre, hatirla) { return cagir("POST", "/api/giris", { eposta: String(eposta || "").trim(), sifre: sifre, hatirla: hatirla !== false }); },
     sifreIste: function (eposta) { return cagir("POST", "/api/sifre-sifirla-iste", { eposta: String(eposta || "").trim() }); },
     sifreOnayla: function (token, yeni, hatirla) { return cagir("POST", "/api/sifre-sifirla-onayla", { token: String(token || ""), yeni_sifre: yeni, hatirla: hatirla !== false }); },
@@ -138,6 +138,7 @@ function apiGercek(f) {
     },
     panelAyar: function () { return cagir("GET", "/api/sabah-eposta"); },
     panelAyarKaydet: function (g2) { return cagir("POST", "/api/sabah-eposta", g2); },
+    yoneticiKaynaklar: function (gun) { return cagir("GET", "/api/yonetici/kaynaklar" + qs({ gun: gun })); },
     yoneticiBekleyenler: function () { return cagir("GET", "/api/yonetici/bekleyenler"); },
     yoneticiOdemeIsaretle: function (referans, odemeId) { var g2 = { referans: referans }; if (odemeId) g2.odeme_id = odemeId; return cagir("POST", "/api/yonetici/odeme-isaretle", g2); },
     geriBildirimGetir: function (once, limit) { return cagir("GET", "/api/panel/geri-bildirim" + qs({ once: once, limit: limit })); },

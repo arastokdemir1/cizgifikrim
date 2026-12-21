@@ -175,7 +175,7 @@ function yanCiz() {
       h("div", { "class": "kul-kart" }, h("span", { "class": "avatar", "aria-hidden": "true" }, bas()), h("span", { "class": "kul-metin" }, h("b", null, adGoster()), h("span", null, T.ben ? T.ben.eposta : "")))));
 }
 function ustCiz() {
-  var cur = T.rota[0], ad = (menuDuz().filter(function (o) { return o.r === cur; })[0] || ({ ad: ({ plan: "Plan seçimi", yonetici: "Yönetici", giris: "Giriş", "geri-bildirim": "Geri bildirim", "geri-bildirimler": "Geri bildirimler" })[cur] || "Genel Bakış" })).ad;
+  var cur = T.rota[0], ad = (menuDuz().filter(function (o) { return o.r === cur; })[0] || ({ ad: ({ plan: "Plan seçimi", yonetici: "Yönetici", giris: "Giriş", "geri-bildirim": "Geri bildirim", "geri-bildirimler": "Geri bildirimler", kaynaklar: "Kaynaklar" })[cur] || "Genel Bakış" })).ad;
   koy(UST, 
     h("button", { "class": "ikon-btn menu-ac", type: "button", id: "menu-ac", "aria-label": "Menüyü aç", "aria-expanded": String(T.menu), onclick: function () { T.menu = !T.menu; kabukDurum(); } }, ikon("menu")),
     h("nav", { "class": "kirinti", "aria-label": "Konum" }, h("span", null, "Mağaza Radarı"), h("span", { "class": "ayr" }, "/"), h("b", { id: "kirinti-son" }, ad)),
@@ -659,6 +659,7 @@ function rotaIzni(r0) {
   if (r0 === "yonetici") return yoneticiMi() ? null : "hesap";
   if (r0 === "geri-bildirim") return null;
   if (r0 === "geri-bildirimler") return yoneticiMi() ? null : "geri-bildirim";
+  if (r0 === "kaynaklar") return yoneticiMi() ? null : "hesap";
   return o.erisim ? null : "hesap";
 }
 function girisSonrasi() {
@@ -768,8 +769,8 @@ function ekranGiris() {
       if (sorun.length) { var hk = doc.getElementById("giris-hata"); if (hk) { koy(hk, sorun.length === 1 ? sorun[0] : h("div", null, h("b", null, "Devam etmek için şunları düzeltin:"), h("ul", null, sorun.map(function (x) { return h("li", null, x); })))); hk.style.display = ""; } G.hata = ""; hataOdak("giris-hata"); return; }
     }
     G.hata = ""; G.kodu = ""; G.durum = "yukleniyor"; ciz();
-    var istek = kayit ? API.kayit(G.e, sf, G.k, G.s, true) : API.giris(G.e, sf, G.hatirla);
-    istek.then(function () { sf = ""; benYenile(function () { girisSonrasi(); }); }, function (e) { sunucuHata(G, e, kayit); ciz(); if (kayit) { var si = doc.getElementById("giris-sifre"); if (si) si.value = sf; } sf = ""; hataOdak("giris-hata"); });
+    var istek = kayit ? API.kayit(G.e, sf, G.k, G.s, true, kaynakOku()) : API.giris(G.e, sf, G.hatirla);
+    istek.then(function () { sf = ""; if (kayit) kaynakTemizle(); benYenile(function () { girisSonrasi(); }); }, function (e) { sunucuHata(G, e, kayit); ciz(); if (kayit) { var si = doc.getElementById("giris-sifre"); if (si) si.value = sf; } sf = ""; hataOdak("giris-hata"); });
   }
   var govde = h("form", { id: "giris-form", novalidate: true, onsubmit: gonder },
     h("label", { "class": "alan", "for": "giris-eposta" }, "E-posta", h("input", { type: "email", id: "giris-eposta", name: kayit ? "email" : "username", value: G.e, autocomplete: kayit ? "email" : "username", inputmode: "email", autocapitalize: "off", placeholder: "ornek@alanadi.com", "aria-describedby": G.hata ? "giris-hata" : null, "aria-invalid": G.hata ? "true" : null, oninput: function (e) { G.e = e.target.value; } })),
@@ -1219,6 +1220,35 @@ function yenTik() {
     function (e) { YEN.calisiyor = false; var sn = e && e.durum === 429 && e.tekrar_sn ? e.tekrar_sn * 1000 : 0; YEN.adim = Math.min(Math.max(YEN.adim * 2, sn), YEN_TAVAN); yenPlanla(YEN.adim); });
 }
 function yenGorunurluk() { if (doc.hidden) { yenDur(); return; } yenDur(); YEN.adim = YEN_ARA; yenTik(); }
+/* ---- Kaynaklar (yalnız yönetici): kayıt kaynağı başına hesap + ödenmiş sayısı ---- */
+var KY = { yuk: "", gun: 30, veri: null, hata: "" }, KY_GUNLER = [7, 30, 90, 365];
+function kyYukle() {
+  if (KY.yuk === "yukleniyor") return; KY.yuk = "yukleniyor";
+  API.yoneticiKaynaklar(KY.gun).then(function (r) { KY.veri = r || null; KY.yuk = "hazir"; KY.hata = ""; ciz(); },
+    function (e) { if (e && e.durum === 401) { T.ben = null; git("giris"); ciz(); return; } if (e && e.durum === 403) { git("hesap"); return; } KY.yuk = "hata"; KY.hata = gbHataMetni(e); ciz(); });
+}
+function kyOran(k, o) { return k > 0 ? "%" + (Math.round(o * 1000 / k) / 10).toLocaleString("tr-TR") : "—"; }
+function ekranKaynaklar() {
+  var bas = baslik("Kaynaklar", "Kayıt bağlantısındaki etikete göre açılan hesaplar.", h("span", { "class": "chip uyari" }, "Yalnız yönetici görünümü"));
+  var geri = h("a", { "class": "btn kucuk gb-geri", href: "#/yonetici", id: "ky-geri" }, ikon("geri"), "Yönetici paneli");
+  if (KY.yuk === "") kyYukle();
+  var suz = h("div", { "class": "segment kucuk gb-suz", role: "group", "aria-label": "Dönem" }, KY_GUNLER.map(function (d) { return h("button", { "class": "sekme", type: "button", "data-gun": String(d), "aria-pressed": String(KY.gun === d), onclick: function () { KY.gun = d; KY.yuk = ""; T.odak = ["data-gun", String(d)]; ciz(); } }, d + " gün"); }));
+  var govde;
+  if (KY.yuk === "hata") govde = h("div", { "class": "bant hata", role: "alert", id: "ky-hata" }, KY.hata + " ", h("button", { "class": "btn kucuk", type: "button", id: "ky-yeniden", onclick: function () { KY.yuk = ""; ciz(); } }, "Tekrar dene"));
+  else if (KY.yuk !== "hazir" || !KY.veri) govde = iskeletler(3);
+  else {
+    var v = KY.veri, sat = (v.kaynaklar || []).map(function (x) { return [String(x.kaynak), x.kayit | 0, x.odenmis | 0]; });
+    var ks = v.kaynaksiz || { kayit: 0, odenmis: 0 }, top = v.toplam || { kayit: 0, odenmis: 0 };
+    if ((ks.kayit | 0) > 0) sat.push(["(kaynaksız)", ks.kayit | 0, ks.odenmis | 0]);
+    if (!(top.kayit | 0)) govde = h("p", { "class": "muted", id: "ky-bos" }, "Bu dönemde yeni kayıt yok.");
+    else govde = [h("div", { "class": "tablo-kap" }, h("table", { "class": "onizle ky-tablo", id: "ky-tablo" },
+        h("thead", null, h("tr", null, h("th", { scope: "col" }, "Kaynak"), h("th", { scope: "col", "class": "sayi" }, "Kayıt"), h("th", { scope: "col", "class": "sayi" }, "Ödenmiş"), h("th", { scope: "col", "class": "sayi" }, "Oran"))),
+        h("tbody", null, sat.map(function (x) { return h("tr", { "data-kaynak": x[0] }, h("td", { "class": "mono ky-ad" }, x[0]), h("td", { "class": "sayi" }, String(x[1])), h("td", { "class": "sayi" }, String(x[2])), h("td", { "class": "sayi muted" }, kyOran(x[1], x[2]))); })),
+        h("tfoot", null, h("tr", { id: "ky-toplam" }, h("th", { scope: "row" }, "Toplam"), h("td", { "class": "sayi" }, String(top.kayit | 0)), h("td", { "class": "sayi" }, String(top.odenmis | 0)), h("td", { "class": "sayi muted" }, kyOran(top.kayit | 0, top.odenmis | 0)))))),
+      h("p", { "class": "muted ky-not" }, "Dönem başlangıcı: " + (v.baslangic ? MR.trTarih(String(v.baslangic).slice(0, 10)) : "—") + ". Ödenmiş: o hesaplardan işlenmiş ödemesi olanlar. Yalnız sayılar; kişi bilgisi yok.")];
+  }
+  return [bas, h("section", { "class": "kart yigin ky-kart" }, h("div", { "class": "gb-d-ust" }, geri), suz, govde)];
+}
 function ekranYonetici() {
   var Y = T.yon || (T.yon = { yuk: "yukleniyor", liste: [], eslesmeyen: [], testler: [], sec: {}, denetim: [], hata: "", onay: "", son: "", sonHata: false });
   if (Y.yuk === "yukleniyor" && !Y.istendi) yonYukle();
@@ -1243,6 +1273,7 @@ function ekranYonetici() {
   return [baslik("Yönetici paneli", "Eşleşmeyen Shopier siparişlerini hesaba bağlayın.", h("span", { "class": "chip uyari" }, "Yalnız yönetici görünümü")),
     h("div", { "class": "bant bilgi", role: "note" }, "Eşleştirme üyeliği bir dönem (bir ay) uzatır. Hesap hâlâ aktifse kalan günün üstüne eklenir; süre dolmuşsa ya da ilk ödemeyse bugünden başlar. Alıcı e-postaları maskeli gösterilir."),
     Y.son ? h("div", { "class": "bant" + (Y.sonHata ? " hata" : ""), role: Y.sonHata ? "alert" : "status", id: "yon-son" }, Y.son) : null,
+    h("section", { "class": "kart yatay ky-kisayol" }, h("div", null, h("h3", null, "Kayıt kaynakları"), h("span", { "class": "muted" }, "Hangi bağlantıdan kaç hesap açıldı, kaçı ödedi.")), h("a", { "class": "btn", href: "#/kaynaklar", id: "yon-kaynaklar" }, "Kaynakları aç")),
     h("section", { "class": "kart yigin" }, kartB("Siparişler ve ödemeler"), icerik)];
 }
 function trZaman(iso) {
@@ -1301,10 +1332,15 @@ var PLAN_DEPO = "mr.plan.sec";
 function planGecerli(x) { return typeof x === "string" && PLAN_ANAHTARLAR.indexOf(x) >= 0 ? x : ""; }
 function secPlanYaz(x) { x = planGecerli(x); if (!x) return; T.secPlan = x; try { g.sessionStorage.setItem(PLAN_DEPO, x); } catch (e) {} }
 function secPlan() { var x = planGecerli(T.secPlan); if (x) return x; try { x = planGecerli(g.sessionStorage.getItem(PLAN_DEPO)); } catch (e) { x = ""; } return x; }
+var KAYNAK_DEPO = "mr.kaynak";
+function kaynakGecerli(x) { x = typeof x === "string" ? x.toLowerCase() : ""; return /^[a-z0-9-]{1,40}$/.test(x) ? x : ""; }
+function kaynakYaz(x) { x = kaynakGecerli(x); if (!x) return; try { g.sessionStorage.setItem(KAYNAK_DEPO, x); } catch (e) { T.kaynak = x; } }
+function kaynakOku() { var x = ""; try { x = kaynakGecerli(g.sessionStorage.getItem(KAYNAK_DEPO)); } catch (e) { x = ""; } return x || kaynakGecerli(T.kaynak); }
+function kaynakTemizle() { T.kaynak = ""; try { g.sessionStorage.removeItem(KAYNAK_DEPO); } catch (e) {} }
 function secPlanTemizle() { T.secPlan = ""; try { g.sessionStorage.removeItem(PLAN_DEPO); } catch (e) {} }
 function rotaOku() {
   var hs = String(g.location.hash || ""), qi = hs.indexOf("?");
-  if (qi >= 0) { var m = /(?:^|&)plan=([a-z]+)(?:&|$)/.exec(hs.slice(qi + 1).replace(/\?/g, "&")); if (m) secPlanYaz(m[1]); hs = hs.slice(0, qi); }
+  if (qi >= 0) { var sorgu = hs.slice(qi + 1).replace(/\?/g, "&"), m = /(?:^|&)plan=([a-z]+)(?:&|$)/.exec(sorgu); if (m) secPlanYaz(m[1]); var mk = /(?:^|&)kaynak=([A-Za-z0-9-]{1,40})(?:&|$)/.exec(sorgu); if (mk) kaynakYaz(mk[1]); hs = hs.slice(0, qi); }
   var p = hs.replace(/^#\/?/, "").split("/"); return [p[0] || "", p[1] || ""];
 }
 function odakAnahtari() { var e = doc.activeElement; if (!e || e === doc.body || !e.getAttribute) return null; var k = ["id", "data-iptal", "data-iptal-onay", "data-kaldir", "data-satin"]; for (var i = 0; i < k.length; i++) { var v = e.getAttribute(k[i]); if (v) return [k[i], v]; } return null; }
@@ -1318,14 +1354,14 @@ function ciz() {
   if (r[0] !== onceRota) { if (r[0] === "geri-bildirim") GB.yuk = ""; if (r[0] === "geri-bildirimler") { YG.yuk = ""; YG.dYuk = ""; } }
   var yon = rotaIzni(r[0]); if (yon !== null) { g.location.hash = "#/" + yon; T.rota = rotaOku(); r = T.rota; }
   APP.setAttribute("data-auth", (r[0] === "giris" || r[0] === "kayit" || r[0] === "sifremi-unuttum" || r[0] === "sifre-sifirla" || r[0] === "sifre-belirle") ? "1" : "0");
-  if (r[0] === "kayit" && T.giris) { if (T.giris.mod !== "kayit") { T.giris.hata = ""; T.giris.kodu = ""; } T.giris.mod = "kayit"; } if (r[0] === "kayit" && !T.giris) { T.giris = GIRIS0(); T.giris.mod = "kayit"; } if (r[0] === "giris" || r[0] === "kayit") ic = ekranGiris(); else if (r[0] === "sifremi-unuttum") ic = ekranSifremiUnuttum(); else if (r[0] === "sifre-sifirla") ic = ekranSifreSifirla(r[1]); else if (r[0] === "sifre-belirle") ic = ekranSifreBelirle(r[1]); else if (r[0] === "odeme" || r[0] === "plan") ic = ekranPlan(); else if (r[0] === "hesap") ic = [].concat(ekranHesap(), sifreDegistirKart(), hesapSilKart()); else if (r[0] === "yonetici") ic = ekranYonetici(); else if (r[0] === "yeni") ic = ekranYeni(); else if (r[0] === "magazalar") ic = ekranMagazalar();
+  if (r[0] === "kayit" && T.giris) { if (T.giris.mod !== "kayit") { T.giris.hata = ""; T.giris.kodu = ""; } T.giris.mod = "kayit"; } if (r[0] === "kayit" && !T.giris) { T.giris = GIRIS0(); T.giris.mod = "kayit"; } if (r[0] === "giris" || r[0] === "kayit") ic = ekranGiris(); else if (r[0] === "sifremi-unuttum") ic = ekranSifremiUnuttum(); else if (r[0] === "sifre-sifirla") ic = ekranSifreSifirla(r[1]); else if (r[0] === "sifre-belirle") ic = ekranSifreBelirle(r[1]); else if (r[0] === "odeme" || r[0] === "plan") ic = ekranPlan(); else if (r[0] === "hesap") ic = [].concat(ekranHesap(), sifreDegistirKart(), hesapSilKart()); else if (r[0] === "yonetici") ic = ekranYonetici(); else if (r[0] === "kaynaklar") ic = ekranKaynaklar(); else if (r[0] === "yeni") ic = ekranYeni(); else if (r[0] === "magazalar") ic = ekranMagazalar();
   else if (r[0] === "geri-bildirim") ic = ekranGeriBildirim(); else if (r[0] === "geri-bildirimler") ic = ekranGBYonetici(r[1]); else if (r[0] === "listeler") ic = ekranYakinda("Listeler", "Mağazaları listelere ayırıp saklama."); else if (r[0] === "alarmlar") ic = ekranYakinda("Alarmlar", "Süzgecinize uyan yeni mağazalar için alarm."); else if (r[0] === "disa-aktar") ic = ekranDisaAktar(); else if (r[0] === "ayarlar") ic = ekranAyarlar(r[1]); else if (r[0] === "mcp") ic = ekranMcp(); else { r[0] = ""; ic = ekranGenel(); }
   var sayfaDegisti = r[0] !== onceRota || (r[0] === "ayarlar" && r[1] !== onceAlt);
   koy(ANA, h("div", { "class": "icerik" + (sayfaDegisti && onceRota ? " sayfa-gir" : "") }, ic));
   if (T.panelGecis && APP.getAttribute("data-auth") === "0") { T.panelGecis = false; APP.className = "app panel-giren"; g.setTimeout(function () { APP.className = "app"; }, 400); }
   var gc = gecisAktif(); if (gc && gc.y) kartYukGecis(gc.y);
   yanCiz(); ustCiz(); kabukDurum(); sayacBaslat();
-  var ayni = r[0] === onceRota && (r[0] === "ayarlar" || r[0] === "mcp" || r[0] === "yonetici" || r[0] === "geri-bildirim" || r[0] === "geri-bildirimler") && r[1] === onceAlt;
+  var ayni = r[0] === onceRota && (r[0] === "ayarlar" || r[0] === "mcp" || r[0] === "yonetici" || r[0] === "kaynaklar" || r[0] === "geri-bildirim" || r[0] === "geri-bildirimler") && r[1] === onceAlt;
   if (T.odak) { var oz = T.odak; T.odak = null; odakGeri(oz); } else if (ayni && oncekiOdak) odakGeri(oncekiOdak);
 }
 function kabuk() {

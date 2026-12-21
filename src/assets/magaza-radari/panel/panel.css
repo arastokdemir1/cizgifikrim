@@ -531,3 +531,4 @@ input:not([type=checkbox]):not([type=radio]),textarea{min-height:44px;border-rad
 .gb-k-alt .chip.vurgu{background:var(--ink);color:var(--bg);box-shadow:none}
 .menu .rozet.vurgu{background:var(--ink);color:var(--bg);box-shadow:none}
 .gb-k-ust .gb-zaman{flex:none;white-space:nowrap}
+.ky-tablo th.sayi,.ky-tablo td.sayi{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ky-tablo td.ky-ad{overflow-wrap:anywhere;word-break:break-word}.ky-tablo tfoot th,.ky-tablo tfoot td{border-top:2px solid var(--line);font-weight:600}.ky-tablo{min-width:0}.tablo-kap table.ky-tablo{min-width:0}.ky-not{margin:0;font-size:13px}.ky-kisayol{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
