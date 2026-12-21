@@ -298,13 +298,13 @@ function kartKanallar(m) {
   return h("div", { "class": "mk-kanal" }, ogeler);
 }
 function magazaKarti(m, i, anim) {
-  var site = siteUrl(m.alan_adi), ad = m.alan_adi == null ? "" : String(m.alan_adi), gt = goreliTarih(m.ilk_gorulme), yazi = [m.sektor, m.sehir].filter(Boolean).join(" · ");
+  var ad = m.alan_adi == null ? "" : String(m.alan_adi), gt = goreliTarih(m.ilk_gorulme), yazi = [m.sektor, m.sehir].filter(Boolean).join(" · ");
   return h("article", { "class": "mk satir-tikla" + (anim ? " mk-anim" : ""), style: "--i:" + Math.min(i, 11), "data-alan": ad, tabindex: "0", "aria-label": ad + " ayrıntısını aç", "aria-haspopup": "dialog",
     onclick: function () { cekAc(m); },
     onkeydown: function (e) { if (e && e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || e.key === "Spacebar")) { if (e.preventDefault) e.preventDefault(); cekAc(m); } } },
     h("div", null,
       h("div", { "class": "mk-ust" }, h("span", { "class": "avatar " + avatarRenk(m), "aria-hidden": "true" }, avatarHarf(ad)), m.altyapi ? h("span", { "class": "rozet-alt" }, m.altyapi) : null),
-      h("h3", { "class": "mk-baslik" }, site ? h("a", { "class": "mk-ad", href: site, target: "_blank", rel: "noopener noreferrer", "data-site": ad, "aria-label": ad + " sitesini yeni sekmede aç", onclick: durdur, onkeydown: durdur }, ad) : h("span", { "class": "mk-ad" }, ad || "—")),
+      h("h3", { "class": "mk-baslik" }, h("span", { "class": "mk-ad" }, ad || "—")),
       yazi ? h("p", { "class": "mk-yazi" }, yazi) : null),
     h("footer", { "class": "mk-alt" }, h("span", { "class": "mk-zaman", title: m.ilk_gorulme ? MR.trTarih(m.ilk_gorulme) : null }, gt || "—"), kartKanallar(m)));
 }
@@ -328,11 +328,10 @@ function bilgiAcilir(metin, id) {
 function magazaTablo(ms) {
   return h("div", { "class": "tablo-kap" }, h("table", { "class": "onizle mag", id: "mag-tablo" }, h("thead", null, h("tr", null, ["Alan adı", "Altyapı", "Sektör", "Şehir", "İlk görülme"].concat(["İletişim"]).map(function (t) { return h("th", { scope: "col" }, t); }))),
     h("tbody", null, ms.map(function (m) {
-      var site = siteUrl(m.alan_adi);
       return h("tr", { "class": "satir-tikla", "data-alan": m.alan_adi, tabindex: "0", "aria-label": m.alan_adi + " ayrıntısını aç", "aria-haspopup": "dialog",
         onclick: function () { cekAc(m); },
         onkeydown: function (e) { if (e && e.target === e.currentTarget && (e.key === "Enter" || e.key === " " || e.key === "Spacebar")) { if (e.preventDefault) e.preventDefault(); cekAc(m); } } },
-        h("td", { "data-et": "Alan adı" }, site ? h("a", { "class": "baglanti-dugme mono", href: site, target: "_blank", rel: "noopener noreferrer", "data-site": m.alan_adi, "aria-label": m.alan_adi + " sitesini yeni sekmede aç", onclick: durdur, onkeydown: durdur }, m.alan_adi) : h("span", { "class": "mono" }, m.alan_adi)),
+        h("td", { "data-et": "Alan adı" }, h("span", { "class": "mono alan-ad" }, m.alan_adi)),
         h("td", { "data-et": "Altyapı" }, m.altyapi || "—"), h("td", { "data-et": "Sektör" }, m.sektor || "—"), h("td", { "data-et": "Şehir" }, m.sehir || "—"), h("td", { "class": "mono", "data-et": "İlk görülme" }, MR.trTarih(m.ilk_gorulme)), h("td", { "data-et": "İletişim" }, kanalHucre(m)));
     }))));
 }
@@ -509,6 +508,7 @@ function cekCiz() {
         h("button", { "class": "ikon-btn", type: "button", id: "cek-kapat", "aria-label": "Ayrıntıyı kapat", onclick: cekKapat }, ikon("kapat"))),
       h("div", { "class": "cek-ic" },
         h("dl", { "class": "ozet" }, h("dt", null, "Altyapı"), h("dd", null, m.altyapi || "—"), h("dt", null, "Sektör"), h("dd", null, m.sektor || "—"), h("dt", null, "Şehir"), h("dd", null, m.sehir || "—"), h("dt", null, "İlk görülme"), h("dd", { "class": "mono" }, MR.trTarih(m.ilk_gorulme))),
+        siteUrl(m.alan_adi) ? h("div", { "class": "yatay" }, h("a", { "class": "btn", href: siteUrl(m.alan_adi), target: "_blank", rel: "noopener noreferrer", id: "cek-site" }, "Siteyi aç")) : null,
         (m.etiketler && m.etiketler.length) ? h("div", { "class": "yatay" }, m.etiketler.slice(0, 12).map(function (e) { return h("span", { "class": "chip" }, e); })) : null,
         h("section", { "class": "kart yigin", id: "cek-iletisim" }, h("h3", null, "İletişim"), kanal,
           httpsMi(m.iletisim_sayfasi_url) ? h("a", { "class": "btn", href: m.iletisim_sayfasi_url, target: "_blank", rel: "noopener noreferrer", id: "cek-sayfa" }, "İletişim sayfasını aç") : null),
