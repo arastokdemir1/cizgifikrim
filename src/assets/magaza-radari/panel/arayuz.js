@@ -217,6 +217,7 @@ function suzgecCip(k) {
   var kanalSec = ["eposta", "telefon", "whatsapp"].map(function (x) { return [x, MR.KANALLAR[x]]; });
   function cipSec(id, et, ops, alan) { var l = secici(id, et, ops, L.f[alan], function (v) { degis(alan, v); }, et); l.className = "alan cip-sec" + (L.f[alan] ? " dolu" : ""); return l; }
   var etkin = Object.keys(L.f).filter(function (a) { return a !== "q" && !!L.f[a]; }).length + (L.f.q ? 1 : 0);
+  var tarihEtkin = (L.f.bas ? 1 : 0) + (L.f.bit ? 1 : 0);
   var gelAcik = L.gelAcik === undefined ? !!(L.f.bas || L.f.bit) : L.gelAcik;
   function temizle() { Object.keys(L.f).forEach(function (a) { L.f[a] = ""; }); L.sayfa = 1; L.yuk = ""; L.veri = null; ciz(); }
   var ara = h("label", { "class": "alan arama", "for": k + "-q" }, h("span", { "class": "gorunmez" }, "Alan adında ara"), ikon("ara"), h("input", { type: "search", id: k + "-q", value: L.f.q, placeholder: "Alan adında ara (en az 2 harf)", autocomplete: "off" }));
@@ -227,7 +228,7 @@ function suzgecCip(k) {
         cipSec(k + "-altyapi", "Altyapı", sec(F.altyapi), "altyapi"), cipSec(k + "-sektor", "Sektör", sec(F.sektor), "sektor"),
         cipSec(k + "-sehir", "Şehir", sec(F.sehir), "sehir"), cipSec(k + "-kanal", "İletişim türü", kanalSec, "kanal"),
       h("button", { "class": "btn kucuk gel-dugme", type: "button", id: k + "-gelismis", "aria-expanded": String(gelAcik), "aria-controls": k + "-gel", onclick: function () { L.gelAcik = !gelAcik; ciz(); } },
-        ikon("suz"), "Tarih", etkin ? h("span", { "class": "etkin-say", id: k + "-etkin", "aria-label": etkin + " etkin süzgeç" }, String(etkin)) : null))),
+        ikon("suz"), "Tarih", tarihEtkin ? h("span", { "class": "etkin-say", id: k + "-etkin", "aria-label": tarihEtkin + " etkin tarih süzgeci" }, String(tarihEtkin)) : null))),
     h("div", { "class": "gel-panel" + (gelAcik ? " acik" : ""), id: k + "-gel", hidden: gelAcik ? null : "" },
       h("div", { "class": "formgrid" },
         tarihAlan(k + "-bas", k === "yeni" ? "Başlangıç" : "İlk görülme: başlangıç", L.f.bas, function (v) { degis("bas", v); }),
