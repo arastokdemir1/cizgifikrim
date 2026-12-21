@@ -210,24 +210,19 @@
   /* ---------- DOM: bilgi notu, çıkış düğmesi → "Hesap oluştur", dış bağlantılar ---------- */
   var NOT_EL = null, NOT_ZAMAN = 0;
   function kayitaGit() { try { g.open(AYAR.kayitUrl, "_top"); } catch (e) { g.location.href = AYAR.kayitUrl; } }
-  function notStili() {
-    var d = g.document; if (d.getElementById("mrd-stil")) return;
-    var s = d.createElement("style"); s.id = "mrd-stil";
-    s.textContent = ".mrd-not{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;width:max-content;max-width:min(92vw,520px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px 10px 16px;border-radius:12px;background:var(--ink,#0A0A0A);color:var(--bg,#fff);font:500 14px/20px var(--font,system-ui,sans-serif);box-shadow:0 8px 24px rgba(10,10,10,.18)}"
-      + ".mrd-not a,.mrd-not button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}"
-      + ".mrd-act{display:flex;flex:none;margin-left:auto}.mrd-yazi{flex:1 1 220px}.mrd-not a:focus-visible,.mrd-not button:focus-visible{outline:2px solid currentColor;outline-offset:2px}"
-      + "@media (prefers-reduced-motion:no-preference){.mrd-not{animation:mrd-gir .2s cubic-bezier(.2,0,0,1)}@keyframes mrd-gir{from{opacity:0;transform:translate(-50%,8px)}}}";
-    d.head.appendChild(s);
-  }
+  /* Stil yalnız CSSOM ile (el.style.setProperty): <style> elemanı / setAttribute("style") yok; CSP style-src'den etkilenmez. */
+  function st(el, o) { Object.keys(o).forEach(function (k) { try { el.style.setProperty(k, o[k]); } catch (e) { } }); }
+  var ST_NOT = { "box-sizing": "border-box", position: "fixed", left: "50%", bottom: "16px", transform: "translateX(-50%)", "z-index": "1000", width: "max-content", "max-width": "min(92vw,520px)", display: "flex", "flex-wrap": "wrap", "align-items": "center", gap: "4px 12px", padding: "10px 12px 10px 16px", "border-radius": "12px", background: "var(--ink,#0A0A0A)", color: "var(--bg,#fff)", font: "500 14px/20px var(--font,system-ui,sans-serif)", "box-shadow": "0 8px 24px rgba(10,10,10,.18)" };
+  var ST_DUGME = { display: "inline-flex", "align-items": "center", "justify-content": "center", "min-height": "44px", "min-width": "44px", padding: "0 12px", border: "0", "border-radius": "8px", background: "transparent", color: "inherit", font: "inherit", "font-weight": "600", "text-decoration": "underline", cursor: "pointer" };
+  function odak(el) { el.addEventListener("focus", function () { try { if (el.matches(":focus-visible")) { el.style.setProperty("outline", "2px solid currentColor"); el.style.setProperty("outline-offset", "2px"); } } catch (e) { } }); el.addEventListener("blur", function () { el.style.removeProperty("outline"); el.style.removeProperty("outline-offset"); }); }
   function bildir(metin) {
     var d = g.document; if (!d || !d.body) return;
-    notStili();
     if (!NOT_EL) {
-      NOT_EL = d.createElement("div"); NOT_EL.className = "mrd-not"; NOT_EL.setAttribute("role", "status"); NOT_EL.setAttribute("aria-live", "polite");
-      var y = d.createElement("span"); y.className = "mrd-yazi"; NOT_EL.appendChild(y);
-      var ak = d.createElement("span"); ak.className = "mrd-act"; NOT_EL.appendChild(ak);
-      var a = d.createElement("a"); a.href = AYAR.kayitUrl; a.target = "_top"; a.textContent = "Hesap oluştur"; ak.appendChild(a);
-      var k = d.createElement("button"); k.type = "button"; k.setAttribute("aria-label", "Notu kapat"); k.textContent = "Kapat"; k.addEventListener("click", function () { notuKapat(); }); ak.appendChild(k);
+      NOT_EL = d.createElement("div"); NOT_EL.className = "mrd-not"; st(NOT_EL, ST_NOT); NOT_EL.setAttribute("role", "status"); NOT_EL.setAttribute("aria-live", "polite");
+      var y = d.createElement("span"); y.className = "mrd-yazi"; st(y, { flex: "1 1 220px" }); NOT_EL.appendChild(y);
+      var ak = d.createElement("span"); ak.className = "mrd-act"; st(ak, { display: "flex", flex: "none", "margin-left": "auto" }); NOT_EL.appendChild(ak);
+      var a = d.createElement("a"); a.href = AYAR.kayitUrl; a.target = "_top"; a.textContent = "Hesap oluştur"; st(a, ST_DUGME); odak(a); ak.appendChild(a);
+      var k = d.createElement("button"); k.type = "button"; k.setAttribute("aria-label", "Notu kapat"); k.textContent = "Kapat"; st(k, ST_DUGME); odak(k); k.addEventListener("click", function () { notuKapat(); }); ak.appendChild(k);
     }
     NOT_EL.firstChild.textContent = metin || "Örnek görünüm: hesap açınca çalışır.";
     if (!NOT_EL.parentNode) d.body.appendChild(NOT_EL);
