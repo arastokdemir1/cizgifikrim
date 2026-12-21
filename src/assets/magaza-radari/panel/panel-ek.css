@@ -1,0 +1,5 @@
+/* Panel sayfasına eklenen tek öğe: tanıtım sayfasına dönüş bağlantısı (panel dosyasında yoktur). Çerçeve içinde gizlenir. */
+.siteye-don{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;box-shadow:var(--shadow)}
+.gomulu .siteye-don{display:none}
+.siteye-don:hover{border-color:var(--ink)}
+.siteye-don:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

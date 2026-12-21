@@ -1,7 +1,4 @@
-/* Demo ek betiği (uygulama dosyasına dokunulmaz; uygulamadan ÖNCE çalışır).
-   1) Tanıtım sayfasında iframe içindeyse dön bağlantısı gizlenir.
-   2) Başlangıç teması Açık: uygulamanın kayıt anahtarı "mr.durum.v1" (alan: tema = oto|acik|koyu). Kayıt yoksa tema "acik" yazılır;
-      eskiden kayıtlı "oto" (ziyaretçi seçmemiş, uygulama varsayılanı) bir kez "acik"a çekilir. Sonraki seçimler (koyu/oto) aynen korunur. */
+/* Panel ek betiği (panel dosyasına dokunulmaz; panelden ÖNCE çalışır): tanıtım sayfasında çerçeve içindeyse dönüş bağlantısı gizlenir; başlangıç teması Açık. */
 try { if (window.self !== window.top) document.documentElement.classList.add('gomulu'); } catch (e) { document.documentElement.classList.add('gomulu'); }
 try {
   var depo = window.localStorage, ANAHTAR = 'mr.durum.v1', ISARET = 'mr.demo.tema-acik-v1';
@@ -11,4 +8,4 @@ try {
     if (s.tema !== 'koyu' && s.tema !== 'acik') { s.tema = 'acik'; depo.setItem(ANAHTAR, JSON.stringify(s)); }
     depo.setItem(ISARET, '1');
   }
-} catch (e) { /* depo yoksa: uygulama bellek yedeğiyle Otomatik açılır */ }
+} catch (e) { /* depo yoksa panel bellek yedeğiyle Otomatik açılır */ }
