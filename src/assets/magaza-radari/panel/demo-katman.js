@@ -67,9 +67,13 @@
   function tamam(j) { return { durum: 200, govde: j }; }
   var DEMO_MESAJ = "Örnek görünüm. Bu işlem hesap açınca çalışır.";
   function vz() { return new Date(Date.now() - 36 * 60000).toISOString().replace(/\.\d+Z$/, "Z"); }
+  function ornekGeriBildirim() {
+    var t = function (dk) { return new Date(Date.now() - dk * 60000).toISOString().replace(/\.\d+Z$/, "Z"); };
+    return [{ id: 1, yon: "uye", metin: "Mağazaları sektöre göre toplu indirebilir miyim?", konu: "soru", zaman: t(26 * 60) }, { id: 2, yon: "yonetim", metin: "Evet: Mağazalar sayfasında Sektör süzgecini seçin, sonra Dışa Aktar'dan CSV indirin.", konu: null, zaman: t(25 * 60) }];
+  }
   function ben() {
     var b = veri() && BUGUN, bit = gunEkle(b, 23), ay = b.slice(0, 7), ayB = gunEkle(ay + "-01", 32).slice(0, 7) + "-01";
-    return { eposta: "demo@ornek.example", rol: "musteri", durum: "aktif", erisim: true, plan: "radar", bitis: bit, ek_sure_bitis: null, kalan_gun: 23, yenileme_yaklasiyor: false, erken_kayit: false,
+    return { eposta: "demo@ornek.example", rol: "musteri", yonetici: false, geri_bildirim_okunmamis: 0, geri_bildirim_yonetici_okunmamis: 0, durum: "aktif", erisim: true, plan: "radar", bitis: bit, ek_sure_bitis: null, kalan_gun: 23, yenileme_yaklasiyor: false, erken_kayit: false,
       iptal_edildi: false, erisim_bitis: bit, otomatik_yenileme: false, abonelik_durumu: "aktif", satin_al_linki: null, abonelik_modu: "baglanti", varsayilan_sayfa: "panel",
       kupon_kodu: null, kupon_gecerli_bitis: null, erken_fiyat: null, bekleyen_odeme: null, indirme: { kullanilan: 1240, limit: 10000, ay: ay, ay_bitis: ayB } };
   }
@@ -149,7 +153,7 @@
   }
 
   /* Tek giriş: (yontem, yol[?sorgu], govdeMetni) -> { durum, govde } | null (tanınmayan). Ağa çıkmaz. */
-  var ENGEL_POST = /^\/api\/(panel\/csv|odeme-baglantisi|abonelik\/(iptal|yeniden-baslat)|sifre-degistir|hesap\/sil|sabah-eposta|giris|kayit|sifre-[a-z-]+|yonetici\/[a-z-]+)$/;
+  var ENGEL_POST = /^\/api\/(panel\/csv|panel\/geri-bildirim|odeme-baglantisi|abonelik\/(iptal|yeniden-baslat)|sifre-degistir|hesap\/sil|sabah-eposta|giris|kayit|sifre-[a-z-]+|yonetici\/[a-z-]+)$/;
   function api(yontem, url) {
     var i = url.indexOf("?"), yol = i < 0 ? url : url.slice(0, i), q = parcala(i < 0 ? "" : url.slice(i + 1)); yontem = String(yontem || "GET").toUpperCase();
     if (yontem === "GET") {
@@ -165,12 +169,13 @@
         case "/api/panel/magazalar": return magazalar(q);
         case "/api/panel/filtre-secenekleri": return tamam(filtre());
         case "/api/panel/csv-bilgi": return tamam(csvBilgi(q));
+        case "/api/panel/geri-bildirim": return tamam({ mesajlar: ornekGeriBildirim(), okunmamis: 0, durum: "acik", sonraki: null });
         case "/api/panel/magaza": { var m = veri().filter(function (x) { return x.alan_adi === q.alan_adi; })[0]; return m ? tamam({ veri_zamani: vz(), magaza: kopya(m) }) : hata(404, "bulunamadi", "Bu alan adı kayıtlı değil."); }
       }
       return null;
     }
     if (yontem === "POST") {
-      if (yol === "/api/cikis") return { durum: 204, govde: null };
+      if (yol === "/api/cikis" || yol === "/api/panel/geri-bildirim/okundu") return { durum: 204, govde: null };
       if (ENGEL_POST.test(yol)) return { durum: 403, govde: { hata: "demo", mesaj: DEMO_MESAJ }, engel: true };
     }
     return null;

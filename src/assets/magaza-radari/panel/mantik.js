@@ -140,6 +140,14 @@ function apiGercek(f) {
     panelAyarKaydet: function (g2) { return cagir("POST", "/api/sabah-eposta", g2); },
     yoneticiBekleyenler: function () { return cagir("GET", "/api/yonetici/bekleyenler"); },
     yoneticiOdemeIsaretle: function (referans, odemeId) { var g2 = { referans: referans }; if (odemeId) g2.odeme_id = odemeId; return cagir("POST", "/api/yonetici/odeme-isaretle", g2); },
+    geriBildirimGetir: function (once, limit) { return cagir("GET", "/api/panel/geri-bildirim" + qs({ once: once, limit: limit })); },
+    geriBildirimGonder: function (metin, konu, istemciId) { var g2 = { metin: metin }; if (konu) g2.konu = konu; if (istemciId) g2.istemci_id = istemciId; return cagir("POST", "/api/panel/geri-bildirim", g2); },
+    geriBildirimOkundu: function () { return cagir("POST", "/api/panel/geri-bildirim/okundu", {}); },
+    yoneticiGBListe: function (durum, sayfa, limit) { return cagir("GET", "/api/yonetici/geri-bildirim" + qs({ durum: durum, sayfa: sayfa, limit: limit })); },
+    yoneticiGBDetay: function (id, once, limit) { return cagir("GET", "/api/yonetici/geri-bildirim/" + encodeURIComponent(id) + qs({ once: once, limit: limit })); },
+    yoneticiGBOkundu: function (id) { return cagir("POST", "/api/yonetici/geri-bildirim/" + encodeURIComponent(id) + "/okundu", {}); },
+    yoneticiGBCevap: function (id, metin, istemciId) { var g2 = { metin: metin }; if (istemciId) g2.istemci_id = istemciId; return cagir("POST", "/api/yonetici/geri-bildirim/" + encodeURIComponent(id) + "/cevap", g2); },
+    yoneticiGBDurum: function (id, durum) { return cagir("POST", "/api/yonetici/geri-bildirim/" + encodeURIComponent(id) + "/durum", { durum: durum }); },
     yoneticiDenetim: function () { return cagir("GET", "/api/yonetici/denetim").then(function (r) { return ((r && r.kayitlar) || []).map(function (k) { return { zaman: String(k.zaman || ""), yonetici: String(k.kim || ""), islem: String(k.islem || ""), referans: String(k.hedef || ""), eposta: String(k.kim || "") }; }); }); }
   };
 }

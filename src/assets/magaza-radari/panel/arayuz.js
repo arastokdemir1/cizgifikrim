@@ -149,11 +149,11 @@ function yigilBar(parcalar, toplam) {
 /* ---- menü ---- */
 function menuGruplari() {
   var uo = T.ben ? MR.uyeOzet(T.ben) : null;
-  if (!uo || !uo.erisim) return [{ g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "plan", ad: "Plan seçimi", ik: "liste" }] }];
+  if (!uo || !uo.erisim) return [{ g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "plan", ad: "Plan seçimi", ik: "liste" }, gbMenuOge()].concat(yoneticiMi() ? [gbYonMenuOge()] : []) }];
   return [{ g: "Radar", o: [{ r: "", ad: "Genel Bakış", ik: "panel" }, { r: "yeni", ad: "Yeni Mağazalar", ik: "radar" }, { r: "magazalar", ad: "Mağazalar", ik: "tablo" }] },
     { g: "Çalışma", o: [{ r: "listeler", ad: "Listeler", ik: "liste", yakinda: true }, { r: "alarmlar", ad: "Alarmlar", ik: "zil", yakinda: true }, { r: "disa-aktar", ad: "Dışa Aktar", ik: "indir" }] },
     { g: "Entegrasyon", o: [{ r: "mcp", ad: "MCP / Yapay zekâ", ik: "mcp", yakinda: true }] },
-    { g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "ayarlar", ad: "Ayarlar", ik: "ayar" }].concat(T.ben && T.ben.rol === "yonetici" ? [{ r: "yonetici", ad: "Yönetici", ik: "ayar" }] : []) }];
+    { g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "ayarlar", ad: "Ayarlar", ik: "ayar" }, gbMenuOge()].concat(yoneticiMi() ? [{ r: "yonetici", ad: "Yönetici", ik: "ayar" }, gbYonMenuOge()] : []) }];
 }
 function menuDuz() { var o = []; menuGruplari().forEach(function (x) { x.o.forEach(function (i) { o.push(i); }); }); return o; }
 function kabukDurum() { APP.setAttribute("data-dar", S.dar ? "1" : "0"); APP.setAttribute("data-menu", T.menu ? "1" : "0"); }
@@ -167,7 +167,7 @@ function yanCiz() {
     h("nav", { "class": "menu", "aria-label": "Ana gezinme" }, menuGruplari().map(function (gr) {
       return h("div", null, h("div", { "class": "grup-ad" }, gr.g), gr.o.map(function (o) {
         if (o.yakinda) return h("span", { "class": "yakinda-oge", "aria-disabled": "true", title: o.ad + " yakında" }, ikon(o.ik), h("span", { "class": "ad" }, o.ad), h("span", { "class": "rozet" }, "Yakında"));
-        return h("a", { href: "#/" + o.r, title: S.dar ? o.ad : null, "aria-current": cur === o.r ? "page" : null, onclick: function () { T.menu = false; kabukDurum(); } }, ikon(o.ik), h("span", { "class": "ad" }, o.ad), o.rz ? h("span", { "class": "rozet" + (o.v && o.r === "alarmlar" ? " vurgu" : ""), "aria-label": o.rz + " adet" }, String(o.rz)) : null);
+        return h("a", { href: "#/" + o.r, title: S.dar ? o.ad : null, "aria-current": cur === o.r ? "page" : null, onclick: function () { T.menu = false; kabukDurum(); } }, ikon(o.ik), h("span", { "class": "ad" }, o.ad), o.rz ? o.rzAd ? [h("span", { "class": "rozet vurgu", "aria-hidden": "true" }, String(o.rz)), h("span", { "class": "gorunmez" }, o.rzAd)] : h("span", { "class": "rozet" + (o.v && o.r === "alarmlar" ? " vurgu" : ""), "aria-label": o.rz + " adet" }, String(o.rz)) : null);
       }));
     })),
     h("div", { "class": "yan-alt yan-kul" },
@@ -175,7 +175,7 @@ function yanCiz() {
       h("div", { "class": "kul-kart" }, h("span", { "class": "avatar", "aria-hidden": "true" }, bas()), h("span", { "class": "kul-metin" }, h("b", null, adGoster()), h("span", null, T.ben ? T.ben.eposta : "")))));
 }
 function ustCiz() {
-  var cur = T.rota[0], ad = (menuDuz().filter(function (o) { return o.r === cur; })[0] || ({ ad: ({ plan: "Plan seçimi", yonetici: "Yönetici", giris: "Giriş" })[cur] || "Genel Bakış" })).ad;
+  var cur = T.rota[0], ad = (menuDuz().filter(function (o) { return o.r === cur; })[0] || ({ ad: ({ plan: "Plan seçimi", yonetici: "Yönetici", giris: "Giriş", "geri-bildirim": "Geri bildirim", "geri-bildirimler": "Geri bildirimler" })[cur] || "Genel Bakış" })).ad;
   koy(UST, 
     h("button", { "class": "ikon-btn menu-ac", type: "button", id: "menu-ac", "aria-label": "Menüyü aç", "aria-expanded": String(T.menu), onclick: function () { T.menu = !T.menu; kabukDurum(); } }, ikon("menu")),
     h("nav", { "class": "kirinti", "aria-label": "Konum" }, h("span", null, "Mağaza Radarı"), h("span", { "class": "ayr" }, "/"), h("b", { id: "kirinti-son" }, ad)),
@@ -656,7 +656,9 @@ function rotaIzni(r0) {
   if (r0 === "giris" || r0 === "kayit" || r0 === "sifremi-unuttum") return varsayilanSayfa();
   if (r0 === "odeme") return o.erisim || (T.ben && T.ben.rol === "yonetici") ? varsayilanSayfa() : null;
   if (r0 === "plan" || r0 === "hesap") return null;
-  if (r0 === "yonetici") return T.ben.rol === "yonetici" ? null : "hesap";
+  if (r0 === "yonetici") return yoneticiMi() ? null : "hesap";
+  if (r0 === "geri-bildirim") return null;
+  if (r0 === "geri-bildirimler") return yoneticiMi() ? null : "geri-bildirim";
   return o.erisim ? null : "hesap";
 }
 function girisSonrasi() {
@@ -1027,6 +1029,146 @@ function yonYukle() {
   API.yoneticiBekleyenler().then(function (r) { Y.liste = r.bekleyenler; Y.eslesmeyen = Array.isArray(r.eslesmeyen_odemeler) ? r.eslesmeyen_odemeler : []; Y.testler = Array.isArray(r.shopier_testler) ? r.shopier_testler : []; Y.kupon = kuponSayac(r); Y.gecis = Array.isArray(r.fiyat_gecisleri) ? r.fiyat_gecisleri : []; return API.yoneticiDenetim(); }).then(function (d) { Y.denetim = d; Y.yuk = "hazir"; ciz(); },
     function (e) { Y.yuk = "hata"; Y.hata = (e && e.mesaj) || "Liste alınamadı"; ciz(); });
 }
+/* ---- Geri bildirim (air-27a): üyeyle birebir yazışma + yönetici konuşma listesi. Metinler düz metin, yalnız textContent ---- */
+var GB_LIMIT = 2000, GB_SAYAC_ESIK = 1800, KONU_AD = { oneri: "Öneri", hata: "Hata", soru: "Soru", diger: "Diğer" };
+var GB = { yuk: "", mesajlar: [], durum: null, sonraki: null, okunmamis: 0, metin: "", konu: "", gonderiyor: false, hata: "", istemci: "", eskiYuk: false };
+var YG = { yuk: "", liste: [], toplam: 0, durum: "tumu", sayfa: 1, hata: "", dYuk: "", dId: "", konusma: null, mesajlar: [], sonraki: null, dHata: "", metin: "", gonderiyor: false, not: "", istemci: "", eskiYuk: false };
+function yoneticiMi() { return !!(T.ben && (T.ben.yonetici === true || T.ben.rol === "yonetici")); }
+function gbMenuOge() { var n = T.ben && T.ben.geri_bildirim_okunmamis > 0 ? T.ben.geri_bildirim_okunmamis : 0; return { r: "geri-bildirim", ad: "Geri bildirim", ik: "sohbet", rz: n || null, rzAd: n ? n + " okunmamış cevap" : null }; }
+function gbYonMenuOge() { var n = T.ben && T.ben.geri_bildirim_yonetici_okunmamis > 0 ? T.ben.geri_bildirim_yonetici_okunmamis : 0; return { r: "geri-bildirimler", ad: "Geri bildirimler", ik: "sohbet", rz: n || null, rzAd: n ? n + " okunmamış konuşma" : null }; }
+function gbIstemciId() { return "gb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10); }
+function zamanGoreli(iso) {
+  var t = String(iso || ""); if (!t) return ""; var d = new Date(/(Z|[+-]\d{2}:?\d{2})$/.test(t) ? t : t + "Z"); if (isNaN(d.getTime())) return "";
+  var sn = Math.round((Date.now() - d.getTime()) / 1000); if (sn < 45) return "az önce"; if (sn < 3600) return Math.max(1, Math.round(sn / 60)) + " dk önce"; if (sn < 86400) return Math.floor(sn / 3600) + " sa önce";
+  if (sn < 172800) return "dün"; if (sn < 7 * 86400) return Math.floor(sn / 86400) + " gün önce"; return trZaman(t).slice(0, 10);
+}
+function gbHataMetni(e) { var m = (e && e.mesaj) || "İstek tamamlanamadı."; if (e && e.durum === 429) m += bekleNot(e); return m; }
+function gbBalon(m, benim, etiket) {
+  return h("div", { "class": "gb-satir " + (benim ? "benim" : "karsi") }, h("div", { "class": "gb-balon" }, etiket ? h("b", { "class": "gb-etiket" }, etiket) : null, h("p", { "class": "gb-metin" }, String(m.metin == null ? "" : m.metin)),
+    h("span", { "class": "gb-zaman", title: trZaman(m.zaman) }, (m.konu && KONU_AD[m.konu] ? KONU_AD[m.konu] + " · " : "") + zamanGoreli(m.zaman))));
+}
+function gbAltaIn(id) { g.setTimeout(function () { var e = doc.getElementById(id); if (e) e.scrollTop = e.scrollHeight; }, 0); }
+function gbSayacGuncelle(on, uzunluk, dugmeId, bos) {
+  var sy = doc.getElementById(on), d = doc.getElementById(dugmeId);
+  if (sy) { if (uzunluk >= GB_SAYAC_ESIK) { sy.removeAttribute("hidden"); sy.textContent = uzunluk.toLocaleString("tr-TR") + " / " + GB_LIMIT.toLocaleString("tr-TR"); } else sy.setAttribute("hidden", ""); }
+  if (d) { if (bos) d.setAttribute("disabled", ""); else d.removeAttribute("disabled"); }
+}
+function gbYazma(durum, metin, konuSec, onInput, onGonder, gonderiyor, hata, etiket, dugme, idler) {
+  var ta = h("textarea", { id: idler.ta, rows: "4", maxlength: String(GB_LIMIT), "aria-describedby": idler.sayac + (hata ? " " + idler.hata : ""), autocomplete: "off", "aria-invalid": hata ? "true" : null, value: metin,
+    oninput: function (e) { var v = e.target.value; onInput(v); gbSayacGuncelle(idler.sayac, v.length, idler.btn, !v.trim() || gonderiyor); },
+    onkeydown: function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); onGonder(); } } });
+  return h("form", { "class": "gb-yaz", novalidate: "", onsubmit: function (e) { if (e && e.preventDefault) e.preventDefault(); onGonder(); } },
+    h("div", { "class": "alan" }, h("label", { "for": idler.ta }, etiket), konuSec || null, ta),
+    h("p", { "class": "muted gb-uyari" }, "Lütfen kişisel veri, şifre veya kart bilgisi yazmayın."),
+    h("div", { "class": "gb-alt" }, h("span", { "class": "muted gb-sayac", id: idler.sayac, hidden: metin.length >= GB_SAYAC_ESIK ? null : "" }, metin.length >= GB_SAYAC_ESIK ? metin.length.toLocaleString("tr-TR") + " / " + GB_LIMIT.toLocaleString("tr-TR") : ""),
+      h("span", { "class": "muted gb-ipucu" }, "Ctrl/⌘ + Enter ile gönderin"),
+      h("button", { "class": "btn ana", type: "submit", id: idler.btn, disabled: (!metin.trim() || gonderiyor) ? true : null, "aria-busy": gonderiyor ? "true" : null }, gonderiyor ? "Gönderiliyor…" : dugme)),
+    hata ? h("p", { "class": "gb-hata", id: idler.hata, role: "alert" }, hata) : null);
+}
+function gbYukle() {
+  if (GB.yuk === "yukleniyor") return; GB.yuk = "yukleniyor";
+  API.geriBildirimGetir().then(function (r) { GB.mesajlar = (r && r.mesajlar) || []; GB.durum = r ? r.durum : null; GB.sonraki = r && r.sonraki != null ? r.sonraki : null; GB.okunmamis = (r && r.okunmamis) || 0; GB.yuk = "hazir"; GB.hata = ""; ciz(); gbAltaIn("gb-liste"); gbOkundu(); },
+    function (e) { if (e && e.durum === 401) { T.ben = null; git("giris"); ciz(); return; } GB.yuk = "hata"; GB.hata = gbHataMetni(e); ciz(); });
+}
+function gbOkundu() {
+  if (!(GB.okunmamis > 0 || (T.ben && T.ben.geri_bildirim_okunmamis > 0))) return;
+  API.geriBildirimOkundu().then(function () { GB.okunmamis = 0; if (T.ben) T.ben.geri_bildirim_okunmamis = 0; yanCiz(); }, function () { /* sayaç sonra yenilenir */ });
+}
+function gbEski() {
+  if (GB.eskiYuk || GB.sonraki == null) return; GB.eskiYuk = true; ciz();
+  API.geriBildirimGetir(GB.sonraki).then(function (r) { GB.mesajlar = ((r && r.mesajlar) || []).concat(GB.mesajlar); GB.sonraki = r && r.sonraki != null ? r.sonraki : null; GB.eskiYuk = false; T.odak = ["id", "gb-eski"]; ciz(); }, function (e) { GB.eskiYuk = false; GB.hata = gbHataMetni(e); ciz(); });
+}
+function gbGonder() {
+  var m = GB.metin.trim(); if (!m || GB.gonderiyor || m.length > GB_LIMIT) return;
+  if (!GB.istemci) GB.istemci = gbIstemciId(); GB.gonderiyor = true; GB.hata = ""; T.odak = ["id", "gb-metin"]; ciz();
+  API.geriBildirimGonder(m, GB.konu, GB.istemci).then(function (r) { GB.gonderiyor = false; GB.istemci = ""; if (r && r.mesaj) GB.mesajlar.push(r.mesaj); GB.durum = (r && r.durum) || "acik"; GB.metin = ""; GB.konu = ""; GB.hata = ""; T.odak = ["id", "gb-metin"]; ciz(); gbAltaIn("gb-liste"); },
+    function (e) { GB.gonderiyor = false; if (e && e.durum === 401) { T.ben = null; git("giris"); ciz(); return; } GB.hata = gbHataMetni(e); T.odak = ["id", "gb-metin"]; ciz(); });
+}
+function ekranGeriBildirim() {
+  var bas = baslik("Geri bildirim", "Fikir, hata ya da soru yazın; buradan cevaplarız.");
+  if (GB.yuk === "") gbYukle();
+  if (GB.yuk === "yukleniyor" || GB.yuk === "") return [bas, h("section", { "class": "kart gb-kart" }, iskeletler(3))];
+  if (GB.yuk === "hata") return [bas, h("section", { "class": "kart bos gb-kart", id: "gb-yuk-hata", role: "alert" }, h("h2", null, "Mesajlar yüklenemedi"), h("p", null, GB.hata), h("button", { "class": "btn ana", type: "button", id: "gb-yeniden", onclick: function () { GB.yuk = ""; ciz(); } }, "Tekrar dene"))];
+  var konuSec = h("div", { "class": "gb-konular", role: "group", "aria-label": "Konu (isteğe bağlı)" }, Object.keys(KONU_AD).map(function (k) { return h("button", { "class": "chip gb-konu", type: "button", "data-konu": k, "aria-pressed": String(GB.konu === k), onclick: function () { GB.konu = GB.konu === k ? "" : k; T.odak = ["data-konu", k]; ciz(); } }, KONU_AD[k]); }));
+  var liste = GB.mesajlar.length ? h("div", { "class": "gb-liste", id: "gb-liste", role: "log", "aria-label": "Yazışma", tabindex: "0" },
+    GB.sonraki != null ? h("button", { "class": "btn kucuk gb-eski", type: "button", id: "gb-eski", disabled: GB.eskiYuk ? true : null, onclick: gbEski }, GB.eskiYuk ? "Yükleniyor…" : "Daha eski mesajlar") : null,
+    GB.mesajlar.map(function (m) { return m.yon === "uye" ? gbBalon(m, true, null) : gbBalon(m, false, "Mağaza Radarı"); }),
+    GB.durum === "cozuldu" ? h("p", { "class": "gb-durum muted" }, "Bu konuşma çözüldü olarak işaretli. Yeni mesaj yazarsanız yeniden açılır.") : null)
+    : h("div", { "class": "gb-bos", id: "gb-bos" }, ikon("sohbet"), h("p", null, "Fikir, hata ya da soru… Bize yazın, buradan cevaplarız."));
+  return [bas, h("section", { "class": "kart gb-kart" }, liste,
+    gbYazma(GB.durum, GB.metin, konuSec, function (v) { GB.metin = v; }, gbGonder, GB.gonderiyor, GB.hata, "Mesajınız", "Gönder", { ta: "gb-metin", sayac: "gb-sayac", btn: "gb-gonder", hata: "gb-hata" }))];
+}
+/* yönetici konuşma listesi */
+var YG_DURUMLAR = [["tumu", "Tümü"], ["okunmadi", "Okunmadı"], ["acik", "Açık"], ["cozuldu", "Çözüldü"]], YG_LIMIT = 25;
+function ygYukle() {
+  if (YG.yuk === "yukleniyor") return; YG.yuk = "yukleniyor";
+  API.yoneticiGBListe(YG.durum, YG.sayfa, YG_LIMIT).then(function (r) { YG.liste = (r && r.konusmalar) || []; YG.toplam = (r && r.toplam) || 0; if (T.ben && r && r.okunmamis_konusma != null) T.ben.geri_bildirim_yonetici_okunmamis = r.okunmamis_konusma; YG.yuk = "hazir"; YG.hata = ""; ciz(); },
+    function (e) { if (e && e.durum === 401) { T.ben = null; git("giris"); ciz(); return; } if (e && e.durum === 403) { git("geri-bildirim"); return; } YG.yuk = "hata"; YG.hata = gbHataMetni(e); ciz(); });
+}
+function ygListe() {
+  var sekmeler = h("div", { "class": "segment kucuk gb-suz", role: "group", "aria-label": "Durum süzgeci" }, YG_DURUMLAR.map(function (d) { return h("button", { "class": "sekme", type: "button", "data-durum": d[0], "aria-pressed": String(YG.durum === d[0]), onclick: function () { YG.durum = d[0]; YG.sayfa = 1; YG.yuk = ""; T.odak = ["data-durum", d[0]]; ciz(); } }, d[1]); }));
+  var govde;
+  if (YG.yuk === "hata") govde = h("div", { "class": "bant hata", role: "alert", id: "yg-hata" }, YG.hata + " ", h("button", { "class": "btn kucuk", type: "button", id: "yg-yeniden", onclick: function () { YG.yuk = ""; ciz(); } }, "Tekrar dene"));
+  else if (YG.yuk !== "hazir") govde = iskeletler(3);
+  else if (!YG.liste.length) govde = h("p", { "class": "muted", id: "yg-bos" }, "Bu süzgeçle konuşma yok.");
+  else govde = h("ul", { "class": "gb-konusmalar", id: "yg-liste" }, YG.liste.map(function (k) {
+    return h("li", null, h("a", { "class": "gb-konusma" + (k.okunmadi ? " okunmadi" : ""), href: "#/geri-bildirimler/" + encodeURIComponent(k.id), "data-id": String(k.id) },
+      h("span", { "class": "gb-k-ust" }, h("b", { "class": "gb-k-eposta" }, k.eposta || ""), h("span", { "class": "gb-zaman", title: trZaman(k.son_zaman) }, zamanGoreli(k.son_zaman))),
+      h("span", { "class": "gb-k-ozet" }, k.son_ozet || ""),
+      h("span", { "class": "gb-k-alt" }, k.okunmadi ? h("span", { "class": "chip vurgu" }, "Okunmadı") : null, h("span", { "class": "chip" }, k.durum === "cozuldu" ? "Çözüldü" : "Açık"), h("span", { "class": "muted" }, (k.mesaj_sayisi || 0) + " mesaj"))));
+  }));
+  var sn = Math.max(1, Math.ceil(YG.toplam / YG_LIMIT));
+  var say = YG.yuk === "hazir" && sn > 1 ? h("nav", { "class": "gb-sayfa", "aria-label": "Sayfalar" },
+    h("button", { "class": "btn kucuk", type: "button", id: "yg-onceki", disabled: YG.sayfa <= 1 ? true : null, onclick: function () { YG.sayfa--; YG.yuk = ""; ciz(); } }, "Önceki"), h("span", { "class": "muted" }, "Sayfa " + YG.sayfa + " / " + sn),
+    h("button", { "class": "btn kucuk", type: "button", id: "yg-sonraki", disabled: YG.sayfa >= sn ? true : null, onclick: function () { YG.sayfa++; YG.yuk = ""; ciz(); } }, "Sonraki")) : null;
+  return [baslik("Geri bildirimler", "Üyelerden gelen yazışmalar."), h("section", { "class": "kart gb-kart" }, sekmeler, govde, say)];
+}
+function ygDetayYukle(id) {
+  if (YG.dYuk === "yukleniyor") return; YG.dYuk = "yukleniyor"; YG.dId = id;
+  API.yoneticiGBDetay(id).then(function (r) { YG.konusma = r && r.konusma; YG.mesajlar = (r && r.mesajlar) || []; YG.sonraki = r && r.sonraki != null ? r.sonraki : null; YG.dYuk = "hazir"; YG.dHata = ""; YG.metin = ""; YG.not = ""; ciz(); gbAltaIn("yg-mesajlar");
+      API.yoneticiGBOkundu(id).then(function () { benYenile(function () { yanCiz(); }); }, function () {}); },
+    function (e) { if (e && e.durum === 401) { T.ben = null; git("giris"); ciz(); return; } if (e && e.durum === 403) { git("geri-bildirim"); return; } YG.dYuk = "hata"; YG.dHata = e && e.durum === 404 ? "Konuşma bulunamadı." : gbHataMetni(e); ciz(); });
+}
+function ygEposta(r) {
+  var d = r && r.eposta_durum; if (r && r.eposta_gonderildi) return "Cevap kaydedildi, üyeye e-posta bildirimi gitti.";
+  var n = { kapali: "e-posta bildirimi kapalı", hatirlatma_bekliyor: "üyeye az önce bildirim gitmişti, yeni e-posta gönderilmedi", test_alici_disi: "e-posta bildirimi test modunda gitmedi", kota: "e-posta kotası doldu", gonderilemedi: "e-posta gönderilemedi" }[d];
+  if (d === "kapali") return "Cevap kaydedildi. Üye e-postayla bilgilendirilmedi, menü rozetinden görecek.";
+  return "Cevap kaydedildi" + (n ? "; " + n : "") + ". Üye paneli açınca görür.";
+}
+function ygCevapla() {
+  var m = YG.metin.trim(); if (!m || YG.gonderiyor || m.length > GB_LIMIT) return;
+  if (!YG.istemci) YG.istemci = gbIstemciId(); YG.gonderiyor = true; YG.dHata = ""; YG.not = ""; T.odak = ["id", "yg-metin"]; ciz();
+  API.yoneticiGBCevap(YG.dId, m, YG.istemci).then(function (r) { YG.gonderiyor = false; YG.istemci = ""; if (r && r.mesaj) YG.mesajlar.push(r.mesaj); if (r && r.durum && YG.konusma) YG.konusma.durum = r.durum; YG.metin = ""; YG.not = ygEposta(r); T.odak = ["id", "yg-metin"]; ciz(); gbAltaIn("yg-mesajlar"); },
+    function (e) { YG.gonderiyor = false; YG.dHata = gbHataMetni(e); T.odak = ["id", "yg-metin"]; ciz(); });
+}
+function ygDurumDegis() {
+  var yeni = YG.konusma && YG.konusma.durum === "cozuldu" ? "acik" : "cozuldu";
+  API.yoneticiGBDurum(YG.dId, yeni).then(function (r) { YG.konusma.durum = (r && r.durum) || yeni; YG.yuk = ""; T.odak = ["id", "yg-durum"]; ciz(); }, function (e) { YG.dHata = gbHataMetni(e); ciz(); });
+}
+function ygEski() {
+  if (YG.eskiYuk || YG.sonraki == null) return; YG.eskiYuk = true; ciz();
+  API.yoneticiGBDetay(YG.dId, YG.sonraki).then(function (r) { YG.mesajlar = ((r && r.mesajlar) || []).concat(YG.mesajlar); YG.sonraki = r && r.sonraki != null ? r.sonraki : null; YG.eskiYuk = false; T.odak = ["id", "yg-eski"]; ciz(); }, function (e) { YG.eskiYuk = false; YG.dHata = gbHataMetni(e); ciz(); });
+}
+function ygDetay(id) {
+  var geri = h("a", { "class": "btn kucuk gb-geri", href: "#/geri-bildirimler", id: "yg-geri" }, ikon("geri"), "Tüm konuşmalar");
+  if (YG.dId !== id) { YG.dYuk = ""; YG.konusma = null; YG.mesajlar = []; }
+  if (YG.dYuk === "") ygDetayYukle(id);
+  if (YG.dYuk === "" || YG.dYuk === "yukleniyor") return [baslik("Geri bildirim"), h("section", { "class": "kart gb-kart" }, geri, iskeletler(3))];
+  if (YG.dYuk === "hata") return [baslik("Geri bildirim"), h("section", { "class": "kart bos gb-kart", role: "alert", id: "yg-d-hata" }, geri, h("p", null, YG.dHata), h("button", { "class": "btn ana", type: "button", id: "yg-d-yeniden", onclick: function () { YG.dYuk = ""; ciz(); } }, "Tekrar dene"))];
+  var k = YG.konusma || {}, coz = k.durum === "cozuldu";
+  return [baslik("Geri bildirim", k.eposta || "", null), h("section", { "class": "kart gb-kart" },
+    h("div", { "class": "gb-d-ust" }, geri, h("span", { "class": "chip", id: "yg-durum-chip" }, coz ? "Çözüldü" : "Açık"), h("button", { "class": "btn kucuk", type: "button", id: "yg-durum", onclick: ygDurumDegis }, coz ? "Yeniden aç" : "Çözüldü olarak işaretle")),
+    h("div", { "class": "gb-liste", id: "yg-mesajlar", role: "log", "aria-label": "Yazışma", tabindex: "0" },
+      YG.sonraki != null ? h("button", { "class": "btn kucuk gb-eski", type: "button", id: "yg-eski", disabled: YG.eskiYuk ? true : null, onclick: ygEski }, YG.eskiYuk ? "Yükleniyor…" : "Daha eski mesajlar") : null,
+      YG.mesajlar.map(function (m) { return m.yon === "uye" ? gbBalon(m, false, k.eposta || "Üye") : gbBalon(m, true, "Siz"); })),
+    gbYazma(k.durum, YG.metin, null, function (v) { YG.metin = v; }, ygCevapla, YG.gonderiyor, YG.dHata, "Cevabınız", "Cevapla", { ta: "yg-metin", sayac: "yg-sayac", btn: "yg-cevapla", hata: "yg-hata-m" }),
+    YG.not ? h("p", { "class": "gb-not", id: "yg-not", role: "status" }, YG.not) : null)];
+}
+function ekranGBYonetici(alt) {
+  if (alt) return ygDetay(alt);
+  if (YG.yuk === "") ygYukle();
+  return ygListe();
+}
 function ekranYonetici() {
   var Y = T.yon || (T.yon = { yuk: "yukleniyor", liste: [], eslesmeyen: [], testler: [], sec: {}, denetim: [], hata: "", onay: "", son: "", sonHata: false });
   if (Y.yuk === "yukleniyor" && !Y.istendi) yonYukle();
@@ -1123,16 +1265,17 @@ function ciz() {
   if (T.cekmece && r[0] !== onceRota) cekKapat(true); /* sayfa değişince ayrıntı çekmecesi açık kalmaz */
   if (!(r[0] === "ayarlar" && r[1] === "anahtarlar")) { T.yeniAnahtar = null; T.iptalId = ""; }
   if (T.benYuk !== "hazir") { APP.setAttribute("data-auth", "0"); koy(ANA, h("div", { "class": "icerik" }, iskeletler(3))); yanCiz(); ustCiz(); return; }
+  if (r[0] !== onceRota) { if (r[0] === "geri-bildirim") GB.yuk = ""; if (r[0] === "geri-bildirimler") { YG.yuk = ""; YG.dYuk = ""; } }
   var yon = rotaIzni(r[0]); if (yon !== null) { g.location.hash = "#/" + yon; T.rota = rotaOku(); r = T.rota; }
   APP.setAttribute("data-auth", (r[0] === "giris" || r[0] === "kayit" || r[0] === "sifremi-unuttum" || r[0] === "sifre-sifirla" || r[0] === "sifre-belirle") ? "1" : "0");
   if (r[0] === "kayit" && T.giris) { if (T.giris.mod !== "kayit") { T.giris.hata = ""; T.giris.kodu = ""; } T.giris.mod = "kayit"; } if (r[0] === "kayit" && !T.giris) { T.giris = GIRIS0(); T.giris.mod = "kayit"; } if (r[0] === "giris" || r[0] === "kayit") ic = ekranGiris(); else if (r[0] === "sifremi-unuttum") ic = ekranSifremiUnuttum(); else if (r[0] === "sifre-sifirla") ic = ekranSifreSifirla(r[1]); else if (r[0] === "sifre-belirle") ic = ekranSifreBelirle(r[1]); else if (r[0] === "odeme" || r[0] === "plan") ic = ekranPlan(); else if (r[0] === "hesap") ic = [].concat(ekranHesap(), sifreDegistirKart(), hesapSilKart()); else if (r[0] === "yonetici") ic = ekranYonetici(); else if (r[0] === "yeni") ic = ekranYeni(); else if (r[0] === "magazalar") ic = ekranMagazalar();
-  else if (r[0] === "listeler") ic = ekranYakinda("Listeler", "Mağazaları listelere ayırıp saklama."); else if (r[0] === "alarmlar") ic = ekranYakinda("Alarmlar", "Süzgecinize uyan yeni mağazalar için alarm."); else if (r[0] === "disa-aktar") ic = ekranDisaAktar(); else if (r[0] === "ayarlar") ic = ekranAyarlar(r[1]); else if (r[0] === "mcp") ic = ekranMcp(); else { r[0] = ""; ic = ekranGenel(); }
+  else if (r[0] === "geri-bildirim") ic = ekranGeriBildirim(); else if (r[0] === "geri-bildirimler") ic = ekranGBYonetici(r[1]); else if (r[0] === "listeler") ic = ekranYakinda("Listeler", "Mağazaları listelere ayırıp saklama."); else if (r[0] === "alarmlar") ic = ekranYakinda("Alarmlar", "Süzgecinize uyan yeni mağazalar için alarm."); else if (r[0] === "disa-aktar") ic = ekranDisaAktar(); else if (r[0] === "ayarlar") ic = ekranAyarlar(r[1]); else if (r[0] === "mcp") ic = ekranMcp(); else { r[0] = ""; ic = ekranGenel(); }
   var sayfaDegisti = r[0] !== onceRota || (r[0] === "ayarlar" && r[1] !== onceAlt);
   koy(ANA, h("div", { "class": "icerik" + (sayfaDegisti && onceRota ? " sayfa-gir" : "") }, ic));
   if (T.panelGecis && APP.getAttribute("data-auth") === "0") { T.panelGecis = false; APP.className = "app panel-giren"; g.setTimeout(function () { APP.className = "app"; }, 400); }
   var gc = gecisAktif(); if (gc && gc.y) kartYukGecis(gc.y);
   yanCiz(); ustCiz(); kabukDurum(); sayacBaslat();
-  var ayni = r[0] === onceRota && (r[0] === "ayarlar" || r[0] === "mcp" || r[0] === "yonetici") && r[1] === onceAlt;
+  var ayni = r[0] === onceRota && (r[0] === "ayarlar" || r[0] === "mcp" || r[0] === "yonetici" || r[0] === "geri-bildirim" || r[0] === "geri-bildirimler") && r[1] === onceAlt;
   if (T.odak) { var oz = T.odak; T.odak = null; odakGeri(oz); } else if (ayni && oncekiOdak) odakGeri(oncekiOdak);
 }
 function kabuk() {
