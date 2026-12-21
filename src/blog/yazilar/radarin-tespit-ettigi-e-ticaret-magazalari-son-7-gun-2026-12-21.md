@@ -2,7 +2,7 @@
 title: "Radarın tespit ettiği e-ticaret mağazaları: son 7 gün"
 description: "Mağaza Radarı’nın 21 Aralık itibarıyla son 7 günde tespit ettiği e-ticaret mağazalarının altyapı, sektör ve şehir dağılımı. Yalnız toplu veri."
 date: 2026-12-21
-etiket: Haftalık veri
+etiket: Veri
 okuma: 2
 kapakOg: /assets/v1/img/og/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21.png
 kapak: src/assets/img/blog/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21-kapak.png
