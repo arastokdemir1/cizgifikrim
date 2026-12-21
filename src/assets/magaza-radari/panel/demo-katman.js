@@ -175,7 +175,7 @@
       return null;
     }
     if (yontem === "POST") {
-      if (yol === "/api/cikis" || yol === "/api/panel/geri-bildirim/okundu") return { durum: 204, govde: null };
+      if (yol === "/api/cikis" || yol === "/api/panel/geri-bildirim/okundu" || yol === "/api/panel/huni") return { durum: 204, govde: null };
       if (ENGEL_POST.test(yol)) return { durum: 403, govde: { hata: "demo", mesaj: DEMO_MESAJ }, engel: true };
     }
     return null;

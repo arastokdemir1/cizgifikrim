@@ -606,7 +606,7 @@ function ayarEposta() {
   function sec(a) { return a.map(function (x) { return [x.ad, x.ad + " (" + x.adet.toLocaleString("tr-TR") + ")"]; }); }
   function kaydetAyar() { A.durum = "kaydediliyor"; ciz(); API.panelAyarKaydet({ acik: A.sabah_eposta, filtre: A.filtre }).then(function () { A.durum = "kaydedildi"; ciz(); }, function (e) { A.durum = "hata:" + ((e && e.mesaj) || "Kaydedilemedi."); ciz(); }); }
   return [h("section", { "class": "kart yigin", id: "sabah-kart" }, kartBas("Sabah e-postası", T.ben && T.ben.eposta_acik === false ? h("span", { "class": "chip", id: "sabah-yakinda" }, "Yakında") : null),
-      seceneksatir("Sabah e-postası", T.ben && T.ben.eposta_acik === false ? "Müşteri e-postaları şu an kapalı; bu seçenek açıldığında buradan yönetebilirsiniz. Yeni mağazaları panelde görürsünüz." : "Her sabah 08:30'da önceki gün ilk kez görülen mağazalar e-postanıza gelir (en fazla 50 satır); istediğiniz zaman kapatabilirsiniz. Açık olduğunda gönderilir.", anahtarDugme("sabah-ac", A.sabah_eposta, function (v) { A.sabah_eposta = v; A.durum = ""; ciz(); }, "Sabah e-postası", T.ben && T.ben.eposta_acik === false)),
+      seceneksatir("Sabah e-postası", T.ben && T.ben.eposta_acik === false ? "Müşteri e-postaları şu an kapalı; bu seçenek açıldığında buradan yönetebilirsiniz. Yeni mağazaları panelde görürsünüz." : "Önceki gün ilk kez görülen mağazalar e-postanıza gönderilir (en fazla 50 satır); istediğiniz zaman kapatabilirsiniz. Açık olduğunda gönderilir.", anahtarDugme("sabah-ac", A.sabah_eposta, function (v) { A.sabah_eposta = v; A.durum = ""; ciz(); }, "Sabah e-postası", T.ben && T.ben.eposta_acik === false)),
       h("p", { "class": "muted" }, "İsterseniz e-postayı süzgeçleyin; boş bırakılan alan süzgeç uygulamaz."),
       h("div", { "class": "formgrid" }, secici("sabah-altyapi", "Altyapı", sec(F.altyapi), A.filtre.altyapi, function (v) { A.filtre.altyapi = v; A.durum = ""; }, "Tümü"), secici("sabah-sektor", "Sektör", sec(F.sektor), A.filtre.sektor, function (v) { A.filtre.sektor = v; A.durum = ""; }, "Tümü"), secici("sabah-sehir", "Şehir", sec(F.sehir), A.filtre.sehir, function (v) { A.filtre.sehir = v; A.durum = ""; }, "Tümü")),
       A.durum.indexOf("hata:") === 0 ? h("div", { "class": "bant hata", role: "alert", id: "ayar-hata" }, A.durum.slice(5)) : null,
@@ -918,20 +918,38 @@ function izleBandi() {
 }
 function izleBasla() { if (T.ben && T.ben.durum === "odeme_bekliyor" && !T.izleBitti && !T.izleVar) { T.izleSessiz = true; odemeIzle(); } }
 function odemeAcildi() { var hizlan = T.izleVar && !T.odemeAcik; T.odemeAcik = true; T.izleBitti = false; if (hizlan) { if (T.izleZ && typeof g.clearTimeout === "function") g.clearTimeout(T.izleZ); T.izleVar = false; T.izleZ = null; } odemeIzle(); if (typeof g.setTimeout === "function") g.setTimeout(ciz, 0); }
+/* ---- huni ölçümü: sessiz, fire-and-forget (yalnız plan + olay; adres/içerik YOK). Hata satın almayı ASLA engellemez ---- */
+function huniGonder(olay, plan) {
+  try {
+    plan = planGecerli(plan); if (!plan || !T.ben || typeof g.fetch !== "function") return;
+    var p = g.fetch("/api/panel/huni", { method: "POST", credentials: "same-origin", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ olay: olay, plan: plan }) });
+    if (p && p.catch) p.catch(function () { /* sessiz */ });
+  } catch (e) { /* sessiz */ }
+}
+function huniPlanGoruldu() {
+  if (!T.ben) return; T.huniGor = T.huniGor || {};
+  Object.keys(MR.PAKETLER).forEach(function (id) {
+    if (T.huniGor[id]) return; var kayit = "";
+    try { kayit = g.sessionStorage.getItem("mr.huni.gor." + id) || ""; } catch (e) { kayit = ""; }
+    T.huniGor[id] = true; if (kayit) return;
+    try { g.sessionStorage.setItem("mr.huni.gor." + id, "1"); } catch (e) { /* bellekte kalır */ }
+    huniGonder("plan_goruldu", id);
+  });
+}
 function satinAlDugme(plan, ad, ana, id) {
   var u = linkFor(plan), yuk = T.odemeYuk === plan;
   if (u && T.linkTaze === plan && ad === "Satın al") ad = "Ödeme sayfasını aç"; /* bağlantı yeni hazırlandı: ikinci basışın ne yapacağı etiketten okunur */
-  if (u) return h("a", { "class": "btn" + (ana ? " ana" : ""), href: u, target: "_blank", rel: "noopener noreferrer", id: id || null, "data-satin": plan, onclick: odemeAcildi }, ad);
-  return h("button", { "class": "btn" + (ana ? " ana" : ""), type: "button", id: id || null, "data-satin": plan, disabled: T.odemeYuk ? true : null, onclick: function () { odemeBaslat(plan); } }, yuk ? "Hazırlanıyor…" : ad);
+  if (u) return h("a", { "class": "btn" + (ana ? " ana" : ""), href: u, target: "_blank", rel: "noopener noreferrer", id: id || null, "data-satin": plan, onclick: function () { if (T.linkTaze !== plan) huniGonder("satin_al_tiklandi", plan); /* bağlantı yeni hazırlandıysa tıklama düğmede zaten kaydedildi */ odemeAcildi(); } }, ad);
+  return h("button", { "class": "btn" + (ana ? " ana" : ""), type: "button", id: id || null, "data-satin": plan, disabled: T.odemeYuk ? true : null, onclick: function () { huniGonder("satin_al_tiklandi", plan); odemeBaslat(plan); } }, yuk ? "Hazırlanıyor…" : ad);
 }
 function epostaUyari() { return h("p", { "class": "muted", id: "eposta-uyari" }, "Shopier'de ödeme yaparken hesabınızdaki e-posta adresini" + (T.ben && T.ben.eposta ? " (" : " "), T.ben && T.ben.eposta ? h("b", { "class": "mono" }, T.ben.eposta) : null, (T.ben && T.ben.eposta ? ")" : "") + " kullanın; farklı adres girerseniz üyeliğiniz otomatik açılmaz."); }
 function ekranPlan() {
-  planlariIste();
-  var mevcut = T.ben ? T.ben.plan : null, secili = secPlan(), surer = !!(T.ben && (T.ben.durum === "aktif" || T.ben.durum === "ek_sure" || T.ben.durum === "iptal_edildi"));
+  planlariIste(); g.setTimeout(huniPlanGoruldu, 0);
+  var mevcut = T.ben ? T.ben.plan : null, secili = secPlan(), erkenPlan = T.ben ? planGecerli(T.ben.onerilen_plan) : "", surer = !!(T.ben && (T.ben.durum === "aktif" || T.ben.durum === "ek_sure" || T.ben.durum === "iptal_edildi"));
   var kartlar = Object.keys(MR.PAKETLER).map(function (id) {
-    var k = MR.PAKETLER[id], f = fiyatFor(id), mv = id === mevcut, sc = !surer && id === secili;
-    return h("article", { "class": "kart paket" + (id === "radar" ? " onerilen" : "") + (sc ? " secili" : ""), "data-paket": id, "data-secilen": sc ? "1" : null },
-      h("h2", null, h("span", null, k.ad), sc ? h("span", { "class": "chip kurumsal", id: "secilen-paket" }, "Seçtiğiniz paket") : null, f.liste ? h("span", { "class": "chip erken" }, "Şimdilik indirimli") : null, mv ? h("span", { "class": "chip kurumsal" }, "Mevcut plan") : null),
+    var k = MR.PAKETLER[id], f = fiyatFor(id), mv = id === mevcut, er = !surer && id === erkenPlan, sc = !surer && id === secili && !er, vur = sc || (er && (!secili || secili === id));
+    return h("article", { "class": "kart paket" + (id === "radar" ? " onerilen" : "") + (vur ? " secili" : ""), "data-paket": id, "data-secilen": sc ? "1" : null, "data-erken-paket": er ? "1" : null },
+      h("h2", null, h("span", null, k.ad), er ? h("span", { "class": "chip kurumsal", id: "erken-paket" }, "Erken kayıtta seçtiğiniz paket") : null, sc ? h("span", { "class": "chip kurumsal", id: "secilen-paket" }, "Seçtiğiniz paket") : null, f.liste ? h("span", { "class": "chip erken" }, "Şimdilik indirimli") : null, mv ? h("span", { "class": "chip kurumsal" }, "Mevcut plan") : null),
       h("div", { "class": "fiyat" }, f.liste ? h("s", { "class": "eski-fiyat", "aria-label": "Eski fiyat " + tl(f.liste) }, tl(f.liste)) : null, f.liste ? " " : null, h("span", { "class": "yeni-fiyat" }, tl(f.tutar)), h("small", null, " / ay")),
       h("ul", null, k.ozellik.map(function (o) { return h("li", null, "✓ " + o); })),
       (surer && !mv) ? h("button", { "class": "btn ana", type: "button", "data-ode": id, disabled: true, "aria-label": k.ad + " planı (üyelik sürerken plan değiştirilemez)" }, "Plan değiştirilemez")
@@ -1221,13 +1239,30 @@ function yenTik() {
 }
 function yenGorunurluk() { if (doc.hidden) { yenDur(); return; } yenDur(); YEN.adim = YEN_ARA; yenTik(); }
 /* ---- Kaynaklar (yalnız yönetici): kayıt kaynağı başına hesap + ödenmiş sayısı ---- */
-var KY = { yuk: "", gun: 30, veri: null, hata: "" }, KY_GUNLER = [7, 30, 90, 365];
+var KY = { yuk: "", gun: 30, veri: null, hata: "", huni: null, huniHata: "" }, KY_GUNLER = [7, 30, 90, 365];
 function kyYukle() {
   if (KY.yuk === "yukleniyor") return; KY.yuk = "yukleniyor";
+  KY.huni = null; KY.huniHata = ""; var gun0 = KY.gun;
+  API.yoneticiHuni(gun0).then(function (r) { if (KY.gun === gun0) { KY.huni = r || null; KY.huniHata = ""; if (KY.yuk === "hazir") ciz(); } }, function (e) { if (KY.gun === gun0) { KY.huniHata = gbHataMetni(e); if (KY.yuk === "hazir") ciz(); } });
   API.yoneticiKaynaklar(KY.gun).then(function (r) { KY.veri = r || null; KY.yuk = "hazir"; KY.hata = ""; ciz(); },
     function (e) { if (e && e.durum === 401) { T.ben = null; git("giris"); ciz(); return; } if (e && e.durum === 403) { git("hesap"); return; } KY.yuk = "hata"; KY.hata = gbHataMetni(e); ciz(); });
 }
 function kyOran(k, o) { return k > 0 ? "%" + (Math.round(o * 1000 / k) / 10).toLocaleString("tr-TR") : "—"; }
+function kyHuni() {
+  var v = KY.huni, govde;
+  if (KY.huniHata) govde = h("div", { "class": "bant hata", role: "alert", id: "huni-hata" }, "Satın alma hunisi yüklenemedi: " + KY.huniHata + " ", h("button", { "class": "btn kucuk", type: "button", id: "huni-yeniden", onclick: function () { KY.yuk = ""; ciz(); } }, "Tekrar dene"));
+  else if (!v) govde = iskeletler(2);
+  else {
+    var top = v.toplam || {}, sat = (v.planlar || []).filter(function (x) { return MR.PAKETLER[x.plan]; });
+    govde = [h("div", { "class": "tablo-kap" }, h("table", { "class": "onizle ky-tablo", id: "huni-tablo" },
+        h("thead", null, h("tr", null, h("th", { scope: "col" }, "Plan"), h("th", { scope: "col", "class": "sayi" }, "Plan sayfası görüldü"), h("th", { scope: "col", "class": "sayi" }, "Satın al tıklandı"), h("th", { scope: "col", "class": "sayi" }, "Ödendi"))),
+        h("tbody", null, sat.map(function (x) { return h("tr", { "data-plan": x.plan }, h("td", null, MR.PAKETLER[x.plan].ad), h("td", { "class": "sayi" }, String(x.plan_goruldu | 0)), h("td", { "class": "sayi" }, String(x.satin_al_tiklandi | 0)), h("td", { "class": "sayi" }, String(x.odendi | 0))); })),
+        h("tfoot", null, h("tr", { id: "huni-toplam" }, h("th", { scope: "row" }, "Toplam"), h("td", { "class": "sayi" }, String(top.plan_goruldu | 0)), h("td", { "class": "sayi" }, String(top.satin_al_tiklandi | 0)), h("td", { "class": "sayi" }, String(top.odendi | 0)))))),
+      h("p", { "class": "muted ky-not" }, "Sayılar benzersiz üye sayısıdır (olay sayısı değil); toplam, plan toplamı değil benzersiz üyedir. Kişi bilgisi yok."),
+      v.kucuk_hucre ? h("p", { "class": "muted ky-not", id: "huni-az-veri" }, "Az veri: 1-4 arası sayılar yorum için yetersiz olabilir.") : null];
+  }
+  return h("section", { "class": "kart yigin ky-kart", id: "huni-kart" }, kartB("Satın alma hunisi"), govde);
+}
 function ekranKaynaklar() {
   var bas = baslik("Kaynaklar", "Kayıt bağlantısındaki etikete göre açılan hesaplar.", h("span", { "class": "chip uyari" }, "Yalnız yönetici görünümü"));
   var geri = h("a", { "class": "btn kucuk gb-geri", href: "#/yonetici", id: "ky-geri" }, ikon("geri"), "Yönetici paneli");
@@ -1247,7 +1282,7 @@ function ekranKaynaklar() {
         h("tfoot", null, h("tr", { id: "ky-toplam" }, h("th", { scope: "row" }, "Toplam"), h("td", { "class": "sayi" }, String(top.kayit | 0)), h("td", { "class": "sayi" }, String(top.odenmis | 0)), h("td", { "class": "sayi muted" }, kyOran(top.kayit | 0, top.odenmis | 0)))))),
       h("p", { "class": "muted ky-not" }, "Dönem başlangıcı: " + (v.baslangic ? MR.trTarih(String(v.baslangic).slice(0, 10)) : "—") + ". Ödenmiş: o hesaplardan işlenmiş ödemesi olanlar. Yalnız sayılar; kişi bilgisi yok.")];
   }
-  return [bas, h("section", { "class": "kart yigin ky-kart" }, h("div", { "class": "gb-d-ust" }, geri), suz, govde)];
+  return [bas, h("section", { "class": "kart yigin ky-kart" }, h("div", { "class": "gb-d-ust" }, geri), suz, govde), KY.yuk === "hazir" ? kyHuni() : null];
 }
 function ekranYonetici() {
   var Y = T.yon || (T.yon = { yuk: "yukleniyor", liste: [], eslesmeyen: [], testler: [], sec: {}, denetim: [], hata: "", onay: "", son: "", sonHata: false });
