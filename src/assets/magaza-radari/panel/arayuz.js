@@ -35,7 +35,7 @@ function adGoster() { return T.ben && (!S.hesapAd || S.hesapAd === "Hesabım") ?
 function bas() { var a = adGoster(); return a ? a.charAt(0).toLocaleUpperCase("tr-TR") : "M"; }
 function paket() { return MR.PAKETLER[T.ben && T.ben.plan ? T.ben.plan : "radar"] || MR.PAKETLER.radar; }
 function git(r) { g.location.hash = "#/" + r; }
-function icinde(el, cls) { while (el) { if (el.className && (" " + el.className + " ").indexOf(" " + cls + " ") >= 0) return true; el = el.parentNode; } return false; }
+function icinde(el, cls) { while (el) { var c = el.className && el.className.baseVal != null ? el.className.baseVal : el.className; if (c && typeof c === "string" && (" " + c + " ").indexOf(" " + cls + " ") >= 0) return true; el = el.parentNode; } return false; }
 function etiketTr(iso) { var p = iso.split("-"); return p[2] + "." + p[1]; }
 
 /* ---- tema ---- */
@@ -61,27 +61,84 @@ function degisimEl(d, birim) {
   var yon = d > 0 ? "art" : d < 0 ? "azal" : "sabit";
   return h("span", { "class": "degisim " + yon }, (d > 0 ? "↑ +" : d < 0 ? "↓ " : "→ ") + d + (birim || "%"));
 }
+/* air-26g: etkileşimli grafikler (saf SVG/JS; ipucu yalnız görsel, aria-hidden) */
+var AY_KISA = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"], AY_UZUN = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+var IPUCU = null, IPUCU_AKTIF = null, IPUCU_DINLE = false, SPARK_GUN = [];
+function gunMetin(iso, uzun) { var p = String(iso).split("-"); return parseInt(p[2], 10) + " " + (uzun ? AY_UZUN : AY_KISA)[parseInt(p[1], 10) - 1]; }
+function sinifAyar(el, c, ac) { var a = (" " + (el.className && el.className.baseVal != null ? el.className.baseVal : el.className || "") + " ").replace(" " + c + " ", " ").trim(); var y = ac ? (a ? a + " " : "") + c : a; if (el.className && el.className.baseVal != null) el.setAttribute("class", y); else el.className = y; }
+function ipucuEl() { if (IPUCU && IPUCU.parentNode) return IPUCU; IPUCU = h("div", { "class": "ipucu", "aria-hidden": "true" }, h("span", { "class": "ipucu-m" }), h("i", { "class": "ipucu-ok" })); doc.body.appendChild(IPUCU); return IPUCU; }
+function ipucuGoster(metin, hedef) {
+  try { var e = ipucuEl(); e.firstChild.textContent = metin; sinifAyar(e, "alta", false); sinifAyar(e, "acik", true);
+    var r = hedef.getBoundingClientRect(), t = e.getBoundingClientRect(), vw = (doc.documentElement && doc.documentElement.clientWidth) || g.innerWidth || 0, M = 8;
+    var cx = r.left + r.width / 2, x = Math.max(M, Math.min(cx - t.width / 2, vw - M - t.width)), y = r.top - t.height - 8, alta = false;
+    if (y < M) { y = r.bottom + 8; alta = true; }
+    e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y) + "px"; e.lastChild.style.left = Math.round(Math.max(10, Math.min(cx - x, t.width - 10))) + "px"; sinifAyar(e, "alta", alta);
+  } catch (x) { /* ölçüm yoksa ipucu yalnız metin olarak kalır */ }
+}
+function ipucuGizle() { if (IPUCU) sinifAyar(IPUCU, "acik", false); if (IPUCU_AKTIF) { var f = IPUCU_AKTIF; IPUCU_AKTIF = null; f(); } }
+function ipucuDisDokunus() {
+  if (IPUCU_DINLE) return; IPUCU_DINLE = true;
+  doc.addEventListener("pointerdown", function (e) { if (IPUCU_AKTIF && !icinde(e.target, "grafik-alan")) ipucuGizle(); });
+  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && IPUCU_AKTIF) ipucuGizle(); });
+}
+function ipucuEtkin(temizle) { if (IPUCU_AKTIF && IPUCU_AKTIF !== temizle) { var f = IPUCU_AKTIF; IPUCU_AKTIF = temizle; f(); } else IPUCU_AKTIF = temizle; ipucuDisDokunus(); }
+function listeSuz(k, f, tur) { var L = listeK(k); Object.keys(L.f).forEach(function (a) { L.f[a] = ""; }); Object.keys(f).forEach(function (a) { L.f[a] = f[a]; }); if (tur) L.tur = tur; L.sayfa = 1; L.yuk = ""; L.veri = null; L.hata = ""; L.gelAcik = undefined; }
+function oklaGez(liste, i, tus) { var n = liste.length, j = tus === "ArrowRight" || tus === "ArrowDown" ? Math.min(n - 1, i + 1) : tus === "ArrowLeft" || tus === "ArrowUp" ? Math.max(0, i - 1) : tus === "Home" ? 0 : tus === "End" ? n - 1 : -1; if (j < 0) return false; liste.forEach(function (el, x) { el.setAttribute("tabindex", x === j ? "0" : "-1"); }); liste[j].focus(); return true; }
 function spark(v) {
   var w = 96, hh = 30, mx = Math.max(1, Math.max.apply(null, v)), n = v.length, p = v.map(function (x, i) { return [Math.round(i * (w - 4) / (n - 1) + 2), Math.round(hh - 3 - (hh - 6) * x / mx)]; });
-  var d = p.map(function (q, i) { return (i ? "L" : "M") + q[0] + " " + q[1]; }).join("");
-  return sv("svg", { viewBox: "0 0 " + w + " " + hh, "class": "spark", "aria-hidden": "true" }, sv("path", { "class": "alan", d: d + "L" + (w - 2) + " " + hh + "L2 " + hh + "Z" }), sv("path", { d: d }));
+  var d = p.map(function (q, i) { return (i ? "L" : "M") + q[0] + " " + q[1]; }).join(""), gun = SPARK_GUN.length >= n ? SPARK_GUN.slice(SPARK_GUN.length - n) : null;
+  var isaret = sv("circle", { "class": "isaret", r: 3, cx: 0, cy: 0 });
+  var s = sv("svg", { viewBox: "0 0 " + w + " " + hh, "class": "spark grafik-alan", "aria-hidden": "true" }, sv("path", { "class": "alan", d: d + "L" + (w - 2) + " " + hh + "L2 " + hh + "Z" }), sv("path", { d: d }), isaret);
+  if (!gun) return s;
+  function sec(e) { var r = s.getBoundingClientRect(); if (!r.width) return; var x = (e.clientX - r.left) / r.width * w, b = 0; p.forEach(function (q, i) { if (Math.abs(q[0] - x) < Math.abs(p[b][0] - x)) b = i; });
+    ipucuEtkin(function () { sinifAyar(isaret, "acik", false); }); isaret.setAttribute("cx", p[b][0]); isaret.setAttribute("cy", p[b][1]); sinifAyar(isaret, "acik", true); ipucuGoster(gunMetin(gun[b]) + " · " + v[b], isaret); }
+  s.addEventListener("pointermove", sec); s.addEventListener("pointerdown", sec); s.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") ipucuGizle(); });
+  return s;
 }
 function kpiKart(et, sayi, d, birim, s, not) {
   return h("div", { "class": "kart kpi", "data-kpi": et }, h("span", { "class": "etiket" }, et), h("span", { "class": "sayi mono", "data-n": sayi == null ? null : String(sayi).replace(/\./g, "") }, sayi == null ? "—" : String(sayi)),
     h("div", { "class": "alt" }, not ? h("span", { "class": "degisim sabit" }, not) : degisimEl(d, birim), spark(s)));
 }
-function barGrafik(seri, etik, ad) {
+function barGrafik(seri, etik, ad, gunler) {
   var W = 600, H = 190, L = 30, B = 24, U = 10, n = seri.length, mx = Math.max(1, Math.max.apply(null, seri)), bw = (W - L) / n, toplam = MR.topla(seri);
-  var s = sv("svg", { viewBox: "0 0 " + W + " " + H, "class": "grafik", role: "img", "aria-label": ad + ": toplam " + toplam + " mağaza, en yüksek günlük " + mx });
+  var s = sv("svg", { viewBox: "0 0 " + W + " " + H, "class": "grafik grafik-alan", role: "group", "aria-label": ad + ": toplam " + toplam + " mağaza, en yüksek günlük " + mx });
   [0, .5, 1].forEach(function (f) { var y = Math.round(H - B - (H - B - U) * f); s.appendChild(sv("line", { "class": "cizgi", x1: L, x2: W, y1: y, y2: y })); s.appendChild(sv("text", { x: 0, y: y + 4 }, String(Math.round(mx * f)))); });
-  seri.forEach(function (v, i) { var bh = Math.round((H - B - U) * v / mx); s.appendChild(sv("rect", { "class": "bar", x: (L + i * bw + bw * .14).toFixed(1), width: (bw * .72).toFixed(1), y: H - B - bh, height: bh, rx: 2 }, sv("title", null, etik[i] + ": " + v + " mağaza"))); });
+  var sut = [], bars = [], aktif = -1, onceki = -1, sonTur = "";
+  function vurgu(i, ac) { sinifAyar(s, "vurgu", ac); sut.forEach(function (c, x) { sinifAyar(c, "etkin", ac && x === i); }); }
+  function goster(i) { ipucuEtkin(function () { aktif = -1; vurgu(-1, false); }); aktif = i; vurgu(i, true); ipucuGoster(gunler ? gunMetin(gunler[i]) + " · " + seri[i] + " mağaza" : etik[i] + " · " + seri[i] + " mağaza", bars[i]); }
+  function ac(i) { if (gunler && seri[i] > 0) { listeSuz("yeni", { bas: gunler[i], bit: gunler[i] }, "yeni"); git("yeni"); } }
+  seri.forEach(function (v, i) { var bh = Math.round((H - B - U) * v / mx), x0 = L + i * bw;
+    var bar = sv("rect", { "class": "bar", x: (x0 + bw * .14).toFixed(1), width: (bw * .72).toFixed(1), y: H - B - bh, height: bh, rx: 2 });
+    var tut = sv("rect", { "class": "tut", x: x0.toFixed(1), width: bw.toFixed(1), y: 0, height: H - B + 2 });
+    var c = sv("g", { "class": "sutun", role: "button", tabindex: i === n - 1 ? "0" : "-1", "aria-label": gunler ? gunMetin(gunler[i], true) + ": " + v + " yeni mağaza" : etik[i] + ": " + v + " mağaza" }, tut, bar);
+    c.addEventListener("focus", function () { goster(i); }); c.addEventListener("blur", function () { if (aktif === i) ipucuGizle(); });
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ac(i); } else if (oklaGez(sut, i, e.key)) e.preventDefault(); });
+    sut.push(c); bars.push(bar); s.appendChild(c); });
+  function indeks(e) { var r = s.getBoundingClientRect(); if (!r.width) return -1; var x = (e.clientX - r.left) / r.width * W - L; if (x < 0) return -1; return Math.max(0, Math.min(n - 1, Math.floor(x / bw))); }
+  s.addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; var i = indeks(e); if (i < 0) ipucuGizle(); else if (i !== aktif) goster(i); });
+  s.addEventListener("pointerdown", function (e) { sonTur = e.pointerType || "mouse"; onceki = aktif; if (sonTur === "touch") { var i = indeks(e); if (i >= 0) goster(i); } });
+  s.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") ipucuGizle(); });
+  s.addEventListener("click", function (e) { var i = indeks(e); if (i < 0) return; if (sonTur === "touch" && onceki !== i) return; ac(i); });
   [0, Math.floor((n - 1) / 2), n - 1].forEach(function (i) { s.appendChild(sv("text", { x: Math.round(L + i * bw), y: H - 6, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle" }, etik[i])); });
   return s;
 }
-function hbListe(ogeler, toplam, mod) {
-  var mx = Math.max(1, Math.max.apply(null, ogeler.map(function (o) { return o.n; })));
-  return h("div", { "class": "hb" }, ogeler.map(function (o) { var pct = mod === "oran" ? o.oran : Math.round(o.n / Math.max(1, toplam) * 100);
-    return h("div", { "class": "hb-satir" }, h("span", { "class": "hb-ad", title: o.ad }, o.ad), h("span", { "class": "hb-cubuk", role: "img", "aria-label": o.ad + " yüzde " + pct }, h("i", { style: "width:" + (mod === "oran" ? o.oran : Math.round(o.n / mx * 100)) + "%" })), h("span", { "class": "mono muted" }, mod === "oran" ? "%" + o.oran + " (" + o.n + ")" : o.n + " · %" + pct)); }));
+function hbListe(ogeler, toplam, mod, alan) {
+  var mx = Math.max(1, Math.max.apply(null, ogeler.map(function (o) { return o.n; }))), satirlar = [], kap;
+  function temizle() { sinifAyar(kap, "vurgu", false); satirlar.forEach(function (r) { sinifAyar(r, "etkin", false); }); }
+  function goster(r, o, pct) { ipucuEtkin(temizle); sinifAyar(kap, "vurgu", true); satirlar.forEach(function (x) { sinifAyar(x, "etkin", x === r); }); ipucuGoster(o.ad + " · " + o.n + " mağaza · %" + pct, r.querySelector ? r.querySelector(".hb-cubuk") || r : r); }
+  var sonTur = "", onceki = null;
+  kap = h("div", { "class": "hb grafik-alan" }, ogeler.map(function (o, i) { var pct = mod === "oran" ? o.oran : Math.round(o.n / Math.max(1, toplam) * 100);
+    var r = h("div", { "class": "hb-satir", role: alan ? "button" : null, tabindex: alan ? (i === 0 ? "0" : "-1") : null, "aria-label": o.ad + ": " + o.n + " mağaza, yüzde " + pct },
+      h("span", { "class": "hb-ad", title: o.ad }, o.ad), h("span", { "class": "hb-cubuk" }, h("i", { style: "width:" + (mod === "oran" ? o.oran : Math.round(o.n / mx * 100)) + "%" })), h("span", { "class": "mono muted" }, mod === "oran" ? "%" + o.oran + " (" + o.n + ")" : o.n + " · %" + pct));
+    function ac() { if (alan) { var f = {}; f[alan] = o.ad; listeSuz("mag", f); git("magazalar"); } }
+    r.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") goster(r, o, pct); });
+    r.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") ipucuGizle(); });
+    r.addEventListener("pointerdown", function (e) { sonTur = e.pointerType || "mouse"; onceki = satirlar.filter(function (x) { return icinde(x, "etkin"); })[0] || null; if (sonTur === "touch") goster(r, o, pct); });
+    r.addEventListener("click", function () { if (sonTur === "touch" && onceki !== r) return; ac(); });
+    r.addEventListener("focus", function () { goster(r, o, pct); }); r.addEventListener("blur", function () { ipucuGizle(); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ac(); } else if (alan && oklaGez(satirlar, i, e.key)) e.preventDefault(); });
+    satirlar.push(r); return r; }));
+  return kap;
 }
 function yigilBar(parcalar, toplam) {
   var renk = ["var(--c2)", "var(--c3)", "var(--c4)"];
@@ -396,13 +453,13 @@ function ekranGenel() {
   if (G.yuk === "yukleniyor" || !G.yuk) return [baslik("Genel Bakış"), iskeletGenel()];
   if (G.yuk === "hata") return [baslik("Genel Bakış"), h("div", { "class": "kart bos", role: "alert", id: "gb-hata" }, h("h2", null, "Genel bakış yüklenemedi"), h("p", null, G.hata, " Yeniden dene düğmesine basın."), h("button", { "class": "btn ana", type: "button", id: "yeniden", onclick: function () { G.yuk = ""; G.veri = null; ciz(); } }, "Yeniden dene"))];
   var d = G.veri, k = d.kpi || {}, seri = d.seri || [], adet = seri.map(function (x) { return x.adet; }), son7 = adet.slice(-7);
-  var dag = d.dagilim || {};
-  function hb(a) { var top = MR.topla(a.map(function (x) { return x.adet; })); return a.length ? hbListe(a.slice(0, 8).map(function (x) { return { ad: x.ad, n: x.adet }; }), top) : h("p", { "class": "muted" }, "Veri yok."); }
+  var dag = d.dagilim || {}; SPARK_GUN = seri.map(function (x) { return x.gun; });
+  function hb(a, alan) { var top = MR.topla(a.map(function (x) { return x.adet; })); return a.length ? hbListe(a.slice(0, 8).map(function (x) { return { ad: x.ad, n: x.adet }; }), top, null, alan) : h("p", { "class": "muted" }, "Veri yok."); }
   return [baslik("Genel Bakış", "Radarın son durumu.", h("button", { "class": "btn", type: "button", id: "gb-yenile", onclick: function () { G.yuk = ""; G.veri = null; ciz(); } }, "Yenile")), rehberKart(),
     h("div", { "class": "kpi-izgara kpi6" }, kpiKart("Bugün yeni mağaza", k.bugun_yeni, null, "", son7), kpiKart("Bu hafta (7 gün)", k.son7_yeni, MR.degisimHaftalik(k.son7_yeni, k.onceki7_yeni), "%", son7), kpiKart("Son 30 gün", k.son30_yeni, null, "", adet.length > 1 ? adet : [0, 0]), kpiKart("Doğrulanmış mağaza", k.toplam_magaza != null ? Number(k.toplam_magaza).toLocaleString("tr-TR") : null, null, "", son7, d.veri_zamani ? "güncelleme " + trZaman(d.veri_zamani).replace(/^(\d{2}\.\d{2})\.\d{4}/, "$1") : ""), kpiKart("E-posta veya telefonu olan", k.kurumsal_iletisimli != null ? Number(k.kurumsal_iletisimli).toLocaleString("tr-TR") : null, null, "", son7), kpiKart("E-postası olan", k.kurumsal_eposta_magaza != null ? Number(k.kurumsal_eposta_magaza).toLocaleString("tr-TR") : null, null, "", son7)),
-    h("div", { "class": "izgara2" }, h("section", { "class": "kart" }, kartBas("Son 30 günde yeni mağaza"), seri.length ? barGrafik(adet, seri.map(function (x) { return etiketTr(x.gun); }), "Son 30 gün") : h("p", { "class": "muted" }, "Veri yok."), h("p", { "class": "muted", style: "font-size:13px" }, "Toplam " + MR.topla(adet) + " mağaza")),
-      h("section", { "class": "kart" }, kartBas("Altyapı dağılımı (son 30 günde yeni)"), hb(dag.altyapi || []))),
-    h("div", { "class": "izgara2e" }, h("section", { "class": "kart" }, kartBas("Sektör dağılımı (son 30 günde yeni)"), hb(dag.sektor || [])), h("section", { "class": "kart" }, kartBas("Şehir dağılımı (son 30 günde yeni)"), hb(dag.sehir || []))),
+    h("div", { "class": "izgara2" }, h("section", { "class": "kart" }, kartBas("Son 30 günde yeni mağaza"), seri.length ? barGrafik(adet, seri.map(function (x) { return etiketTr(x.gun); }), "Son 30 gün", seri.map(function (x) { return x.gun; })) : h("p", { "class": "muted" }, "Veri yok."), h("p", { "class": "muted", style: "font-size:13px" }, "Toplam " + MR.topla(adet) + " mağaza")),
+      h("section", { "class": "kart" }, kartBas("Altyapı dağılımı (son 30 günde yeni)"), hb(dag.altyapi || [], "altyapi"))),
+    h("div", { "class": "izgara2e" }, h("section", { "class": "kart" }, kartBas("Sektör dağılımı (son 30 günde yeni)"), hb(dag.sektor || [], "sektor")), h("section", { "class": "kart" }, kartBas("Şehir dağılımı (son 30 günde yeni)"), hb(dag.sehir || [], "sehir"))),
     h("section", { "class": "kart yigin", id: "son-tespitler" }, kartBas("Son tespitler"), sonTespitListe(d.son_tespitler)),
     veriZamanNot(d.veri_zamani)];
 }
@@ -617,7 +674,7 @@ function taslakEtiket() { return h("span", { "class": "chip uyari" }, "Taslak me
 var GIRIS0 = function () { return { mod: "giris", e: "", k: false, s: false, hatirla: true, durum: "form", hata: "", kodu: "", ac: "", gonderilen: "" }; };
 function girisSifirla() { T.giris = GIRIS0(); T.sf = null; }
 function temaDugme() { return h("button", { "class": "ikon-btn giris-tema", type: "button", id: "giris-tema", "aria-label": "Tema: " + TEMA_AD[S.tema] + ". Değiştirmek için basın", onclick: function () { temaDegis(); ciz(); } }, ikon("ay")); }
-function logoImg() { return sv("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" }, sv("circle", { cx: "8", cy: "8", r: "6" }), sv("circle", { cx: "8", cy: "8", r: "2.2", "class": "dolu" }), sv("path", { d: "M8 8L12.5 3.5" })); }
+function logoImg() { return sv("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, sv("path", { d: "M15.25 3.75H5.25A1.5 1.5 0 0 0 3.75 5.25V18.75A1.5 1.5 0 0 0 5.25 20.25H18.75A1.5 1.5 0 0 0 20.25 18.75V8.75" }), sv("circle", { cx: "20.25", cy: "3.75", r: "1.5", "class": "nokta" })); }
 function markaSatir() { return h("div", { "class": "giris-marka" }, h("span", { "class": "logo", "aria-hidden": "true" }, logoImg()), h("b", null, "Mağaza Radarı")); }
 function radarIll() {
   var svg = sv("svg", { viewBox: "0 0 320 320", "aria-hidden": "true", focusable: "false", fill: "none" });

@@ -41,7 +41,7 @@ a{color:var(--accent-deep);text-underline-offset:3px}
 .app[data-dar="1"]{--yan-w:72px}
 .yan{position:sticky;top:0;height:100dvh;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;z-index:50}
 .yan-ust{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;min-height:64px}
-.logo{width:34px;height:34px;border-radius:10px;background:transparent;color:var(--on-accent);display:grid;place-items:center;flex:none;font-weight:800;padding:0;overflow:hidden}.logo img{width:100%;height:100%;display:block}
+.logo{width:28px;height:28px;border-radius:0;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;padding:0;overflow:visible}
 .calisma{min-width:0;flex:1}.calisma b{display:block;font-size:15px;line-height:1.2}.calisma span{font-size:12.5px;color:var(--muted)}
 .cikis-ust{white-space:nowrap}@media (max-width:760px){.cikis-yazi{display:none}.cikis-ust{padding:0;width:40px;min-height:40px;justify-content:center}}
 .ikon-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--muted);position:relative;flex:none}
@@ -227,7 +227,7 @@ table.mag tr.satir-tikla:active td{background:var(--accent-soft)}
 .giris-kap{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;position:relative}
 .giris-kart{width:min(460px,100%);background:var(--surface);border-radius:var(--r-l);padding:28px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);display:grid;gap:14px}
 .giris-kart h1{font-size:26px;letter-spacing:-.02em;line-height:1.15}
-.giris-marka{display:flex;align-items:center;gap:10px}.giris-marka .logo{width:34px;height:34px;border-radius:10px;background:transparent;color:var(--btn-ink);display:grid;place-items:center;font-weight:800}
+.giris-marka{display:flex;align-items:center;gap:10px}.giris-marka .logo{width:28px;height:28px;color:var(--ink)}
 .giris-tema{position:absolute;top:14px;right:14px}
 .genis{width:100%}.giris-kart form{display:grid;gap:12px}
 .onay{display:grid;gap:2px}.onay-satir{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.onay-satir input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent-deep);flex:none}
@@ -337,7 +337,7 @@ kbd,.chip.sayac,#sayfa-bilgi,.gr-kod{font-family:var(--mono);font-weight:500;fon
 input,select,textarea{border-color:var(--ctl);border-radius:8px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 table.onizle th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:500;color:var(--muted)}
-.logo{width:28px;height:28px;border-radius:999px;background:var(--ink);color:var(--bg);overflow:visible}.logo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}.logo svg .dolu{fill:currentColor;stroke:none}
+.logo svg{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.logo svg .nokta{fill:currentColor;stroke:none}
 .yan-ust .logo{min-width:0;min-height:0}
 .gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -440,7 +440,7 @@ table.onizle th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;font
 
 .kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:16px;row-gap:16px}.kpi .etiket{grid-column:1/-1}.kpi .alt{flex-direction:column-reverse;align-items:flex-end;gap:6px;justify-content:flex-end}.kpi .degisim{font-weight:500;font-size:12px}
 .yakinda-oge{font-size:14px;gap:10px}.yakinda-oge .rozet{font-size:11px;padding:1px 8px}
-.giris-marka .logo,.yan-ust .logo{background:var(--ink);color:var(--bg);width:28px;height:28px;border-radius:999px}.giris-marka{gap:12px}
+.giris-marka .logo,.yan-ust .logo{color:var(--ink);width:28px;height:28px}.giris-marka{gap:12px}
 .mk-baslik{margin-top:24px}
 .segment{flex-wrap:nowrap}.segment button.sekme{border:0;border-radius:6px;box-shadow:none;background:transparent;color:var(--muted);min-height:44px;flex:none}.segment button.sekme[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
 @media (max-width:760px){.mk{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;row-gap:8px;align-items:center;justify-content:stretch}.mk>div{display:contents}.mk-ust{display:contents}
@@ -484,3 +484,15 @@ input:not([type=checkbox]):not([type=radio]),textarea{min-height:44px;border-rad
 @media (max-width:760px){.cip-bar{padding:12px}}
 .sayfa-baslik .yatay{align-items:flex-end}
 @media (min-width:761px){.sayfa-baslik .yatay>.chip{margin-bottom:11px}}
+
+/* air-26g: etkileşimli grafikler; bileşen kapsamlı (.grafik, .spark, .hb, .ipucu) */
+.grafik{touch-action:pan-y}.grafik .sutun{outline:none;cursor:pointer}.grafik .sutun .tut{fill:transparent}.grafik .sutun .bar{transition:opacity .15s}
+.grafik.vurgu .sutun .bar{opacity:.35}.grafik.vurgu .sutun.etkin .bar{opacity:1;fill:var(--c2)}
+.grafik .sutun:focus-visible .tut{stroke:var(--ink);stroke-width:2;rx:4}
+.spark{touch-action:pan-y;cursor:crosshair}.spark .isaret{fill:var(--c2);stroke:var(--surface);stroke-width:1.5;opacity:0}.spark .isaret.acik{opacity:1}
+.hb{gap:2px}.hb-satir[role="button"]{min-height:44px;padding:0 8px;margin:0 -8px;border-radius:8px;cursor:pointer;transition:opacity .15s,background-color .15s;outline:none}
+.hb.vurgu .hb-satir{opacity:.4}.hb.vurgu .hb-satir.etkin{opacity:1;background:var(--surface-2)}.hb-satir[role="button"]:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+.ipucu{position:fixed;left:0;top:0;z-index:70;max-width:min(92vw,280px);padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:opacity .15s,visibility 0s linear .15s}
+.ipucu.acik{opacity:1;visibility:visible;transition:opacity .15s}
+.ipucu .ipucu-ok{position:absolute;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--ink);transform:rotate(45deg);border-radius:0 0 2px 0}.ipucu.alta .ipucu-ok{bottom:auto;top:-4px;border-radius:2px 0 0 0}
+@media (prefers-reduced-motion:reduce){.ipucu,.ipucu.acik,.grafik .sutun .bar,.hb-satir{transition:none}}
