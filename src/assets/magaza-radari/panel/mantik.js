@@ -120,6 +120,7 @@ function apiGercek(f) {
     panelGenel: function () { return cagir("GET", "/api/panel/genel-bakis"); },
     panelYeni: function (q) { return cagir("GET", "/api/panel/yeni-magazalar" + qs(q)); },
     panelMagazalar: function (q) { return cagir("GET", "/api/panel/magazalar" + qs(q)); },
+    panelTercih: function (mn) { return cagir("POST", "/api/panel/tercih", { mn_goster: mn === true }); },
     panelFiltre: function () { return cagir("GET", "/api/panel/filtre-secenekleri"); },
     csvBilgi: function (q) { return cagir("GET", "/api/panel/csv-bilgi" + qs(q)); },
     csvBaslik: function () { return sonBaslik; },

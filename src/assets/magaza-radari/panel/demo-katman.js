@@ -30,7 +30,7 @@
   var KANALLAR = ["eposta", "telefon", "whatsapp", "adres"];
   var SIRALA = ["ilk_gorulme:desc", "ilk_gorulme:asc", "alan_adi:asc", "alan_adi:desc", "altyapi:asc", "sektor:asc", "sehir:asc"];
   var N = 140, GUN_ARALIK = 45;
-  var MAG = null, BUGUN = null;
+  var MAG = null, BUGUN = null, MN = false; /* MN: "mağaza olmayanları göster" tercihi (varsayılan gizle); yalnız bellekte, ağa çıkmaz */
 
   function veriUret(bugun) {
     var r = tohum(20261221), liste = [];
@@ -57,9 +57,14 @@
     }
     /* örnek kapsamı garanti: kişi ifadeli (gizli) kanal en az bir mağazada */
     if (!liste.some(function (m) { return m.gizli_kanallar.length; })) { liste[3].kurumsal_kanallar = []; liste[3].on_izleme = null; liste[3].kurumsal_iletisim = "dogrulanmadi"; liste[3].gizli_kanallar = [{ tur: "eposta", alt: "kisi" }]; }
+    /* sentetik "mağaza değil" siteler (hizmet/kurum): gizle anahtarını göstermek için */
+    for (var k = 0; k < 9; k++) { var c = JSON.parse(JSON.stringify(liste[k])), a2 = "ornek-kurum-00" + (k + 1) + ".example"; c.id = a2; c.alan_adi = a2; c.sektor = "magaza-degil"; c.iletisim_sayfasi_url = "https://" + a2 + "/iletisim"; c.ilk_gorulme = gunEkle(bugun, -(k % 3)); liste.push(c); }
     return liste;
   }
-  function veri() { var b = bugunIso(); if (!MAG || BUGUN !== b) { BUGUN = b; MAG = veriUret(b); } return MAG; }
+  function tumu() { var b = bugunIso(); if (!MAG || BUGUN !== b) { BUGUN = b; MAG = veriUret(b); } return MAG; }
+  function veri() { var t = tumu(); return MN ? t : t.filter(function (m) { return m.sektor !== "magaza-degil"; }); }
+  function mnGizlenen() { return MN ? 0 : tumu().length - veri().length; }
+  function mnEk(r) { if (r && r.durum === 200 && r.govde && typeof r.govde === "object") { r.govde.mn_goster = MN; r.govde.mn_gizlenen = mnGizlenen(); } return r; }
   function kopya(m) { return JSON.parse(JSON.stringify(m)); }
 
   /* ---------- API cevapları ---------- */
@@ -154,8 +159,12 @@
 
   /* Tek giriş: (yontem, yol[?sorgu], govdeMetni) -> { durum, govde } | null (tanınmayan). Ağa çıkmaz. */
   var ENGEL_POST = /^\/api\/(panel\/csv|panel\/geri-bildirim|odeme-baglantisi|abonelik\/(iptal|yeniden-baslat)|sifre-degistir|hesap\/sil|sabah-eposta|giris|kayit|sifre-[a-z-]+|yonetici\/[a-z-]+)$/;
-  function api(yontem, url) {
+  function api(yontem, url, govde) {
     var i = url.indexOf("?"), yol = i < 0 ? url : url.slice(0, i), q = parcala(i < 0 ? "" : url.slice(i + 1)); yontem = String(yontem || "GET").toUpperCase();
+    var onceki = MN, gecici = yontem === "GET" && (q.mn === "1" || q.mn === "0"); if (gecici) MN = q.mn === "1";
+    try { var r = api2(yontem, yol, q, govde); return /^\/api\/(ben|panel\/(durum|magazalar|yeni-magazalar|genel-bakis|filtre-secenekleri|csv-bilgi|tercih))$/.test(yol) ? mnEk(r) : r; } finally { if (gecici) MN = onceki; }
+  }
+  function api2(yontem, yol, q, govde) {
     if (yontem === "GET") {
       switch (yol) {
         case "/api/ben": return tamam(ben());
@@ -175,6 +184,7 @@
       return null;
     }
     if (yontem === "POST") {
+      if (yol === "/api/panel/tercih") { var j = null; try { j = JSON.parse(govde || "{}"); } catch (e) { j = null; } if (!j || typeof j.mn_goster !== "boolean") return hata(400, "gecersiz_parametre", "Geçersiz değer."); MN = j.mn_goster; return tamam({ mn_goster: MN }); }
       if (yol === "/api/cikis" || yol === "/api/panel/geri-bildirim/okundu" || yol === "/api/panel/huni") return { durum: 204, govde: null };
       if (ENGEL_POST.test(yol)) return { durum: 403, govde: { hata: "demo", mesaj: DEMO_MESAJ }, engel: true };
     }
@@ -206,7 +216,7 @@
   function demoFetch(girdi, o) {
     var url = typeof girdi === "string" ? girdi : (girdi && girdi.url) || "", yontem = (o && o.method) || (girdi && girdi.method) || "GET";
     if (typeof url !== "string" || url.charAt(0) !== "/" || url.charAt(1) === "/" || url.indexOf("/api/") !== 0) { reddet("dis-ya-da-bilinmeyen", url); return Promise.reject(new TypeError("Demo: bu istek engellendi.")); }
-    var d = api(yontem, url);
+    var d = api(yontem, url, o && typeof o.body === "string" ? o.body : "");
     if (!d) { reddet("tanimsiz-uc", url); return Promise.resolve(yanit(hata(404, "yok", "Bu uç demoda yok."))); }
     if (d.engel) bildir();
     return new Promise(function (coz) { g.setTimeout(function () { coz(yanit(d)); }, AYAR.gecikmeMs); });
