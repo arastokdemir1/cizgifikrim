@@ -23,7 +23,7 @@
 </head>
 <body>
   <h1>Gizlilik Politikası</h1>
-  <div class="sub">CarLog · Son güncelleme: 3 Ekim 2026</div>
+  <div class="sub">CarLog · Son güncelleme: 23 Aralık 2026</div>
 
   <p>CarLog ("uygulama"), Aras Tokdemir / CizgiFikrim ("biz") tarafından geliştirilen, Türkiye'ye özel seyahat maliyeti hesaplama uygulamasıdır. Gizliliğinize önem veriyoruz. Bu politika, hangi verilerin nasıl işlendiğini açıklar.</p>
 
@@ -38,6 +38,12 @@
     <li><strong>Araç Bluetooth cihazı:</strong> Otomatik algılama, arabanızın Bluetooth cihazını (sistemin verdiği cihaz kimliği ve adı) ve yolculuk başlangıcını doğrulamak için cihazın hareket geçmişini yalnızca cihazınızın üzerinde kullanır; hiçbir yere gönderilmez. Kulaklık gibi cihazlar araç sayılmaz ve konum izlemeyi başlatmaz. Bu bilgiler uygulama silindiğinde silinir.</li>
     <li><strong>Şehir içi otobüs algılama:</strong> Yolculuk sırasında araç duruşlarının durak, trafik ışığı ve yaya geçidi konumlarıyla örtüşüp örtüşmediği, uygulamanın içindeki OpenStreetMap verisiyle cihazın üzerinde karşılaştırılır; bu işlem için internet ya da sunucu kullanılmaz. Otobüs olarak karar verilen yolculuklarda duraklarda durulan yerlerin konumları, aynı güzergâhı sonraki seferlerde daha iyi tanımak için yalnızca cihazda saklanır; hiçbir yere gönderilmez. Bu özellik Ayarlar &rsaquo; Otomatik Yolculuk &rsaquo; Şehir İçi Otobüs bölümünden kapatılabilir; uygulama silindiğinde bu veriler de silinir.</li>
     <li><strong>Deniz (vapur) kontrolü:</strong> Otomatik algılanan bir yolculuk bittiğinde, vapur gibi deniz üstünde giden bir bölüm olup olmadığını anlamak için rotadan birkaç dakikada bir seçilen birkaç nokta, hesap ya da kimlik bilgisi olmadan Apple'ın konum çözümleme servisine gönderilir. Rotanın tamamı gönderilmez; yanıt yalnızca noktanın su üstünde olup olmadığını belirler. Bu kontrol Ayarlar &rsaquo; Otomatik Yolculuk &rsaquo; Deniz Yolculukları bölümünden kapatılabilir. Konum verisi sunucularımızda saklanmaz.</li>
+    <li><strong>Park yeri:</strong> Yolculuk bitince aracınızın yeri ve kapalı otoparkta kat tahmini için basınç sensöründen hesaplanan yükseklik farkı yalnızca cihazınızda saklanır.</li>
+    <li><strong>Sürüş özeti:</strong> Sert fren ve ani hızlanma, yolculuktaki hız değişiminden cihazın üzerinde hesaplanır ve yalnızca cihazınızda saklanır.</li>
+    <li><strong>Yakıt sorusu:</strong> Yolculuk bitince, iki dakikadan uzun durduğunuz yerlerden en çok beşinin koordinatı, orada benzinlik olup olmadığını öğrenmek için hesap ya da kimlik bilgisi olmadan Apple'ın harita servisine sorulur. Benzinlik olmayan duruşlar silinir; benzinlikteki duruş siz cevaplayana kadar, en çok üç gün sorulmak üzere cihazınızda tutulur. "Almadım" dediğiniz yerler, aynı soruyu tekrar sormamak için yalnızca cihazda saklanır. Yazdığınız tutar ve yakıt kaydı cihazınızdan çıkmaz.</li>
+    <li><strong>Rutin ve trafik:</strong> Düzenli gittiğiniz yollar geçmiş yolculuklarınızdan cihazın üzerinde bulunur. Yolunuzun o anki süresini öğrenmek için yalnızca başlangıç ve varış noktası Apple'ın harita servisine gönderilir; yolculuk geçmişiniz gönderilmez.</li>
+    <li><strong>Hava uyarısı:</strong> Buzlanma, kar ve kuvvetli yağmur için düzenli yolunuzun başlangıç ve varış noktası (uzun yolda ortası da) ya da yola çıktığınızda bulunduğunuz yerin koordinatı Apple'ın hava servisine gönderilir.</li>
+    <li><strong>Bu üç özelliği kapatma:</strong> Yakıt sorusu, rutin ve trafik ile hava uyarısı Ayarlar &rsaquo; Bildirimler bölümünden ayrı ayrı kapatılabilir. "Yolculuklarımı öğren" kapalıysa üçü de çalışmaz; park yeri ve benzinlik duruşları da silinir. Kullandığınız sürümde bu özellikler yoksa bu işlemler yapılmaz.</li>
     <li><strong>Hesap / kişisel kimlik:</strong> Toplamıyoruz. Uygulama giriş veya kayıt gerektirmez.</li>
   </ul>
 
@@ -57,8 +63,8 @@
   <p>Uygulama bazı işlevler için Apple ve açık veri kaynaklarını kullanır:</p>
   <ul>
     <li><strong>Apple Konum Servisleri (konum çözümleme):</strong> Yukarıda (Bölüm 1) anlatılan deniz kontrolünde seçilen noktaların su üstünde olup olmadığını öğrenmek için kullanılır. Apple'ın gizlilik politikasına tabidir.</li>
-    <li><strong>Apple MapKit:</strong> Rota ve harita hesaplaması. Apple'ın gizlilik politikasına tabidir.</li>
-    <li><strong>Apple WeatherKit:</strong> Rota planlarken hava durumu (sıcaklık, rüzgâr, yağış) için seçtiğiniz konumun koordinatı Apple'a gönderilir. Apple'ın gizlilik politikasına tabidir.</li>
+    <li><strong>Apple MapKit:</strong> Rota ve harita hesaplaması, benzinlik kontrolü ve düzenli yolunuzun trafikli süresi (bkz. Bölüm 1). Apple'ın gizlilik politikasına tabidir.</li>
+    <li><strong>Apple WeatherKit:</strong> Rota planlarken hava durumu (sıcaklık, rüzgâr, yağış) için seçtiğiniz konumun, hava uyarısında ise Bölüm 1'de anlatılan noktaların koordinatı Apple'a gönderilir. Apple'ın gizlilik politikasına tabidir.</li>
     <li><strong>Apple App Store / StoreKit:</strong> CarLog Pro aboneliği Apple üzerinden işlenir. Ödeme ve fatura bilgilerinizi <strong>biz görmez ve saklamayız</strong>; bunları Apple yönetir.</li>
     <li><strong>Trafik, yakıt fiyatı, gişe ve araç verileri:</strong> Güncel yakıt fiyatları, otoyol/köprü tarifeleri, araç tüketim kataloğu ve (İstanbul için) trafik yoğunluğu, kişisel bilginizi içermeyen genel/açık veri kaynaklarından indirilir. Bu isteklerde konumunuz ya da kişisel bilginiz gönderilmez.</li>
   </ul>
