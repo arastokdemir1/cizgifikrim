@@ -18,7 +18,7 @@ sitemap: false
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' __SCRIPT_HASHLERI__; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' {{ SB }}/rest/v1/; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; manifest-src 'self'
+  Content-Security-Policy: default-src 'none'; script-src 'self' __SCRIPT_HASHLERI__; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' {{ SB }}/rest/v1/ {{ SB }}/functions/v1/submit-lead; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; manifest-src 'self'
 
 # Demolar: kendi meta CSP'leri var (hash'li, connect-src 'none'); site CSP'si kesişip bozmasın. Fontlar için ACAO (opak köken iframe).
 /demo/*

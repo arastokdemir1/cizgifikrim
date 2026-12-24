@@ -1,6 +1,0 @@
-<nav class="blog-etiketler wrap" aria-label="Etiketler">
-  <a class="chip" href="/blog/"{% if not etiketAd %} aria-current="page"{% endif %}>Tümü</a>
-  {%- for e in blogEtiketler %}
-  <a class="chip" href="{{ e.url }}"{% if etiketAd == e.ad %} aria-current="page"{% endif %}>{{ e.ad }} <span class="chip__adet">{{ e.adet }}</span></a>
-  {%- endfor %}
-</nav>

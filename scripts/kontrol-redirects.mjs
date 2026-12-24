@@ -4,10 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {KORUNAN_KLASORLER,KORUNAN_DOSYALAR} from '../.eleventy.js';
 import rules from '../src/_data/yonlendirmeler.js';
-import modern from '../src/_data/modern.js';
-import {agacDosyalari,arg,Rapor} from './ortak.mjs';
+import {agacDosyalari,arg,dosyalar,Rapor} from './ortak.mjs';
 const site=arg('site','_site'),r=new Rapor(`Bilingual redirects (${site})`);
-const actual=new Set(modern.pages.map(p=>p.url));
+const actual=new Set(dosyalar('src/sade').filter(f=>f.endsWith('.html')).map(f=>(fs.readFileSync(f,'utf8').match(/^permalink: (.*)$/m)||[])[1]));
 const sources=new Set();
 const noHash=p=>p.split('#')[0];
 const output=p=>{p=noHash(p);return path.join(site,p.endsWith('/')?p+'index.html':p)};
@@ -24,7 +23,7 @@ for(const {from,to,status} of rules){
 for(const {from,to} of rules)if(sources.has(noHash(to)))r.hata(`Chain/loop: ${from} -> ${to}`);
 const historical=agacDosyalari(arg('base','origin/main'),['tr']).map(x=>'/'+x.yol).filter(p=>p.endsWith('.html'));
 for(const p of historical)if(!sources.has(p)&&p!=='/tr/index.html')r.hata(`Historical URL missing: ${p}`);
-const required={'/tr/projeler.html':'/tr/urunler/','/tr/projects/carlog.html':'/tr/urunler/carlog/','/tr/randevu.html':'/tr/iletisim/','/en/products/vesira/':'/tr/urunler/vesira/','/hakkinda/':'/tr/hakkimizda/','/hizmetler/':'/tr/iletisim/','/en/':'/','/calismalar/vesira/':'/tr/urunler/vesira/','/gizlilik/':'/tr/gizlilik/'};
+const required={'/tr/projeler.html':'/projeler/','/tr/projects/carlog.html':'/projeler/carlog/','/tr/randevu.html':'/iletisim/','/en/products/vesira/':'/projeler/vesira/','/hakkinda/':'/hakkimizda/','/hizmetler/':'/projeler/web-siteleri/','/en/':'/','/tr/urunler/':'/projeler/','/tr/urunler/carlog/':'/projeler/carlog/','/tr/urunler/vesira/':'/projeler/vesira/','/tr/hakkimizda/':'/hakkimizda/','/tr/iletisim/':'/iletisim/','/blog/ersoy-deneyimden-ogrenen-yapay-zeka/':'/blog/ersoy/','/gizlilik/':'/tr/gizlilik/'};
 for(const [from,to]of Object.entries(required))if(!rules.some(r=>r.from===from&&r.to===to))r.hata(`Required migration missing: ${from} -> ${to}`);
 const cf=fs.existsSync(path.join(site,'_redirects'));
 if(cf){const contents=fs.readFileSync(path.join(site,'_redirects'),'utf8');for(const {from,to}of rules)if(!contents.includes(`${from} ${to} 301`))r.hata(`Missing CF rule: ${from}`);}

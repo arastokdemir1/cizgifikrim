@@ -1,0 +1,34 @@
+{
+ "gecici": true,
+ "not": "ÜRETİLMİŞ veri, gerçek gözlem değil",
+ "format": "Uint16 LE dörtlü x,y,z,s; başlıksız; sıra karışık; koordinat = min + deger*scale; s 0..65535",
+ "count": {
+  "masaustu": 400000,
+  "telefon": 120000
+ },
+ "min": [
+  -1.11365,
+  -0.26996,
+  -1.12136
+ ],
+ "scale": 3.4590286447357105e-05,
+ "galaksi": "disk x-z düzleminde, y kalınlık, merkez orijin, yarıçap 1,0, hale 1,3",
+ "parilti": {
+  "dosya": "parilti.png",
+  "kullanim": "disk düzlemine (y=0) serilen 2,6 x 2,6 birimlik kare, merkez orijin; görüntünün sağı +x, altı +z; gri değer = eklemeli ışık gücü (düşük katsayıyla), noktaların ALTINA çizilir"
+ },
+ "arka": {
+  "dosya": "arka-masaustu.bin / arka-telefon.bin",
+  "not": "isteğe bağlı; sahne koordinatı (kamera +z'de, z -9..0,5), galaksiyle birlikte EĞİLMEZ",
+  "count": {
+   "masaustu": 22415,
+   "telefon": 11207
+  },
+  "min": [
+   -10.00832,
+   -6.49793,
+   -8.99733
+  ],
+  "scale": 0.00030273169317583204
+ }
+}

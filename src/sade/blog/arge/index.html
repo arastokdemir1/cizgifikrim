@@ -1,0 +1,118 @@
+---
+# ÜRETİLMİŞ DOSYA: elle düzenlemeyin. Kaynak: marka_yenileme/sade-site-uret.py
+permalink: /blog/arge/
+templateEngineOverride: false
+---
+<!doctype html>
+<html lang="tr" class="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="ArGe, meyve sineğinin beyin haritasından yola çıkan yapay zekâ araştırmamız. Ne denedik, ne işe yaradı, ne yaramadı: sonuçlarıyla anlattık.">
+<title>ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin</title>
+<link rel="canonical" href="https://cizgifikrim.net/blog/arge/">
+<meta property="og:site_name" content="CizgiFikrim">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin">
+<meta property="og:description" content="ArGe, meyve sineğinin beyin haritasından yola çıkan yapay zekâ araştırmamız. Ne denedik, ne işe yaradı, ne yaramadı: sonuçlarıyla anlattık.">
+<meta property="og:url" content="https://cizgifikrim.net/blog/arge/">
+<meta property="og:image" content="https://cizgifikrim.net/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin">
+<meta name="twitter:description" content="ArGe, meyve sineğinin beyin haritasından yola çıkan yapay zekâ araştırmamız. Ne denedik, ne işe yaradı, ne yaramadı: sonuçlarıyla anlattık.">
+<meta name="twitter:image" content="https://cizgifikrim.net/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cizgifikrim.net/#org", "name": "CizgiFikrim", "url": "https://cizgifikrim.net", "logo": "https://cizgifikrim.net/icon-512.png", "email": "hello@cizgifikrim.net"}, {"@type": "BlogPosting", "headline": "ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin", "description": "ArGe, meyve sineğinin beyin haritasından yola çıkan yapay zekâ araştırmamız. Ne denedik, ne işe yaradı, ne yaramadı: sonuçlarıyla anlattık.", "datePublished": "2026-12-16", "inLanguage": "tr", "url": "https://cizgifikrim.net/blog/arge/", "mainEntityOfPage": "https://cizgifikrim.net/blog/arge/", "image": "https://cizgifikrim.net/og.jpg", "author": {"@type": "Organization", "name": "CizgiFikrim", "url": "https://cizgifikrim.net"}, "publisher": {"@id": "https://cizgifikrim.net/#org"}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="CizgiFikrim Blog" href="/blog/feed.xml">
+<link rel="preload" href="/font/instrumentserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?s=5dcec18c">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="gec" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="kap">
+  <a class="logo" href="/" aria-label="CizgiFikrim ana sayfa"><img src="/logo.svg" alt="CizgiFikrim" width="136" height="23"></a>
+  <button class="cep" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav id="menu" aria-label="Ana menü">
+    <a href="/projeler/">Projeler</a>
+    <a href="/blog/" aria-current="true">Blog</a>
+    <a href="/hakkimizda/">Hakkımızda</a>
+    <a href="/iletisim/">İletişim</a>
+  </nav>
+</div></header>
+<main id="icerik" tabindex="-1">
+<article class="yazi-sayfa kap"><a class="geri" href="/blog/">Blog</a><h1>ArGe</h1><p class="ust-soz">Sinek beyninden öğrenen, büyüyebilen bir beyin.</p><p class="tarih"><time datetime="2026-12-16">16 Aralık 2026</time>, 4 dk okuma</p><span class="kapak grafik"><img src="/gorsel/blog/arge-kapak-1cc7b0d0-1440.webp" alt="Kaçış deneyinin sonuç grafiği: gerçek devre, bağlantıları karıştırılmış kontrol ve rastgele ağlar için kaçış oranı ile yanlış alarm oranı" width="1440" height="810" decoding="async"></span><div class="yazi-govde">
+<p>ArGe, yapay zekâ üzerine küçük bir araştırma çalışması. Büyük bir dil modeli kullanmayan, yerel öğrenme kurallarıyla çalışan bir yapay beyni adım adım büyütmeyi deniyoruz. Bu yazıda şimdiye kadar doğrulanan iki sonucu ve çözemediğimiz sorunları olduğu gibi anlatıyoruz.</p>
+<h2>Ne yapıyoruz?</h2>
+<p>ArGe, atımlı (spiking) nöronlardan kurulu bir yapay beyin üzerinde çalışan küçük bir araştırma laboratuvarı. Atımlı nöron, bilgiyi sürekli sayılarla değil, canlı nöronlardaki gibi kısa elektrik atımlarıyla ileten bir model. Sistemde büyük dil modeli yok; geri yayılımla (hatayı geriye doğru dağıtarak) eğitim de yok. Öğrenme, her bağlantının kendi yerinde uygulanan yerel kurallarla yapılıyor.</p>
+<p>Uzun vadeli hedef, adım adım büyüyebilen genel bir beyin kurmak: yeni bir yetenek, eski yetenekler dondurulup üzerine yeni bir bölge takılarak eklenecek.</p>
+<p>Sinek beyni burada yalnız bir <strong>test sahası</strong>. Sinek bağlantı haritaları (konnektom: her nöronun hangi nöronlara bağlı olduğunu gösteren harita) iyi bilindiği ve sinek davranışları küçük, ölçülebilir görevlere ayrılabildiği için seçildi. Hedef bir sinek taklidi yapmak değil.</p>
+<h2>Nasıl dikkatli davranıyoruz?</h2>
+<ul>
+<li><strong>Ön kayıt:</strong> Ölçüt ve karar kuralı koşudan önce yazılır, özeti alınır. Sonuç görüldükten sonra değiştirilmez.</li>
+<li><strong>Karşılaştırma tabanı:</strong> &quot;Öğrendi&quot; ancak rastgele, karıştırılmış ya da öğrenmesiz bir tabana karşı kanıt varsa yazılır.</li>
+<li><strong>Yeni ağlarda doğrulama:</strong> Ayar yapılan ağlar ile sonucun raporlandığı ağlar ayrıdır.</li>
+<li><strong>Başarısızlıklar da yazılır:</strong> Durdurulan denemeler ve geri çekilen iddialar sonuç belgelerinin parçasıdır.</li>
+</ul>
+<h2>İki doğrulanmış sonuç</h2>
+<h3>Gerçek sinek devresi, karıştırılmış kopyasından daha iyi kaçıyor</h3>
+<p>Soru şuydu: Bağlantı haritasından çıkarılan kaçış devresi, bağlantıları karıştırılmış kopyalarından daha iyi kaçıyor mu? Karıştırılmış kopyada nöronlar ve bağlantı sayıları aynı, ama kimin kimle bağlandığı karıştırılmış. Simüle edilen bir arenada yaklaşan bir cisimden ne zaman ve hangi yöne kaçılacağına devre karar veriyor; eşik ya da yön kuralı yazılmıyor.</p>
+<p>Male CNS (erkek sinek merkezi sinir sistemi bağlantı haritası) devresinde kaçış oranı <strong>0.71</strong>, bağlantıları karıştırılmış kontrolde <strong>0.51</strong> çıktı.</p>
+<p>Sınırı da yazıyoruz: Elle yazılmış basit bir eşik kuralı 0.91 kaçış oranı veriyor, yani mutlak başarı düşük. Ayrıca &quot;ayarsız çalışıyor&quot; iddiası bu veri için geçerli değil: önceden konan ölçekte gerçek devre aşırı uyarılıyor ve kontrolden kötü sonuç veriyor (kaçış 0.24'e karşı 0.52). Sonuç, ayarlanmış kazanç altında geçerli.</p>
+<h3>Beyin, iki denemede tehlikeli kokuyu öğreniyor</h3>
+<p>Soru: Sineğin koku öğrenmesinden sorumlu bölgesinin (mantar cisimciği) devresi, iki ceza denemesinden sonra cezalı kokuyu güvenli kokudan ayırt edebiliyor mu?</p>
+<p>Öğrenen kolda tercih puanı eğitimden önce −0.03, ilk denemeden sonra 0.56, ikinci denemeden sonra <strong>0.84</strong> oldu. Eşleşmemiş ve eğitimsiz kontroller −0.03'te kaldı. Öğrenen kol 10 ağın 10'unda önde. Ön kayıtlı birincil ölçüt geçildi.</p>
+<p>Sınırı: Asıl hedef tek denemede öğrenmeydi ve bu gösterilemedi. Deney, iki denemeyle yeniden tanımlanarak yapıldı.</p>
+<figure>
+  <div>
+    <video muted loop playsinline controls preload="metadata" poster="/gorsel/blog/mbh_iki_ceza_kare.png" aria-label="Mantar cisimciği devresi: iki cezadan sonra aynı test, solda öğrenen kol, sağda eşleşmemiş kontrol" width="800" height="450"><source src="/gorsel/blog/mbh_iki_ceza_ornek.mp4" type="video/mp4"></video>
+  </div>
+  
+  <figcaption>Örnek video: tek bir ağda (ağ 0, çift 2) iki cezadan sonraki aynı test. Solda öğrenen kol (koku ile ceza birlikte), sağda eşleşmemiş kontrol (aynı koku ve ceza, ayrı zamanlarda). Veri: Male CNS (Berg ve ark. 2026, CC BY 4.0); koku yanıtları DoOR (Münch ve Galizia 2016, CC BY-SA 4.0).</figcaption>
+</figure>
+<h2>Açık sorunlar</h2>
+<ul>
+<li>
+<p><strong>Tek denemede öğrenme gösterilemedi.</strong> Dört pilotta tek denemelik yanıt düşüşü %5–13'te kaldı, hedef %20'ydi.</p>
+</li>
+<li>
+<p><strong>Eve dönüş ölçütü 16 Aralık’ta geçilmemişti.</strong> 16 Aralık 2026 itibarıyla yön bulma deneyinde (kat edilen yoldan eve dönüş yönünü hesaplama) en iyi kol 3.12 cm hata vermiş, 12 ağın 8’i geçmişti. Ölçüt en çok 2.74 cm hata ve en az 10 ağdı.</p>
+  <figure>
+    <div>
+      <video muted loop playsinline controls preload="metadata" poster="/gorsel/blog/pusula_e3_kare.png" aria-label="Pusula deneyi: öğrenilen düzeltme haritalı halka pusulası, kapalı kontrol ve ideal kontrol yan yana" width="800" height="450"><source src="/gorsel/blog/pusula_e3_ornek.mp4" type="video/mp4"></video>
+    </div>
+    
+    <figcaption>Örnek video: tek bir ağ ve dizi (ağ 0, dizi 0). Soldan sağa: öğrenilen düzeltme haritalı halka pusulası, hedef yeri belleğe yazılmayan kapalı kontrol, gerçek yönü bilen ideal kontrol. Veri: Male CNS merkezi kompleks verisi (CC BY 4.0); pusula ve yol tümleci bileşenleri ekibin kendi sentetik modelidir.</figcaption>
+  </figure>
+</li>
+<li>
+<p><strong>Kaçış görevinin mutlak başarısı düşük.</strong> Devreler %45–71 aralığında, elle yazılmış kural 0.91.</p>
+</li>
+<li>
+<p><strong>Az sayıda ağ.</strong> Birçok sonuç 6–23 ağa dayanıyor; ağlar bağımsız hayvan değil, aynı devrenin farklı rastgele gerçekleşmeleri.</p>
+</li>
+<li>
+<p><strong>Her şey simülasyonda.</strong> Sonuçlar gerçek bir sinekle ya da fiziksel bir bedenle karşılaştırılmadı.</p>
+</li>
+</ul>
+<p>Bu başarısızlıklar gizlenecek kusurlar değil, sonraki deneylerin girdisi.</p>
+<h2>Bu yazı neye dayanıyor?</h2>
+<p>Yazı, projenin herkese açık GitHub sayfasındaki sonuç özetine dayanıyor. O depo yalnızca tanıtım ve sonuç özetidir; kaynak kod, parametre dosyaları, ham veri ve bağlantı haritası türevi tablolar içermez.</p>
+<p><a href="https://github.com/arastokdemir1/arge-noroplastik-beyin" target="_blank" rel="noopener">Proje sayfası (GitHub) <span aria-hidden="true">→</span></a></p>
+<p><strong>Veri atfı.</strong> Kapaktaki grafik ve yazıdaki Male CNS sayıları, Male CNS v1.0 (erkek sinek merkezi sinir sistemi bağlantı haritası, lisans CC BY 4.0) verisinden hesaplanan sonuçlardır; veri üzerinde bu laboratuvar tarafından işleme yapılmıştır (devre çıkarımı, ağırlık ölçekleme, simülasyon). Atıf: Berg ve ark. (2026), "Sexual dimorphism in the complete Drosophila male central nervous system connectome", <em>Cell</em> 189(18):5504–5526.e15, doi:10.1016/j.cell.2026.08.015. Mantar cisimciği örnek videosu: Male CNS (Berg ve ark. 2026, CC BY 4.0); koku yanıtları DoOR (Münch ve Galizia 2016, CC BY-SA 4.0). Eve dönüş örnek videosu: Male CNS merkezi kompleks verisi (CC BY 4.0); pusula ve yol tümleci bileşenleri ekibin kendi sentetik modelidir. DoOR: DoOR.data (Münch ve Galizia), lisans CC BY-SA 4.0; Münch ve Galizia (2016), <em>Sci Rep</em> 6:21841.</p>
+  </div></article><a class="siradaki" href="/blog/ersoy/"><span class="kap"><small>Sıradaki</small><b>Ersoy</b></span></a>
+<section class="kapanis"><div class="gok" aria-hidden="true"></div>
+  <h2>Bir fikriniz mi var?</h2>
+  <a class="dugme" href="/iletisim/">Bize yazın</a>
+</section>
+</main>
+<footer class="alt"><div class="kap"><span>CizgiFikrim</span><nav aria-label="Yasal"><a href="/tr/gizlilik/">Gizlilik</a><a href="/tr/kosullar/">Kullanım koşulları</a></nav></div></footer>
+<script src="/site.js?s=5dcec18c"></script>
+<script src="/assets/v1/js/analytics.js" defer></script>
+</body>
+</html>

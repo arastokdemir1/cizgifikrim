@@ -31,10 +31,10 @@ for (const c of cspler) {
   if (!/default-src 'none'/.test(c.csp) || !/object-src 'none'/.test(c.csp) || !/base-uri 'none'/.test(c.csp)) r.hata(`${c.yol}: default-src/object-src/base-uri 'none' eksik`);
   if (c.yol !== '/*' && !c.ayir) r.hata(`${c.yol}: ikinci CSP "! Content-Security-Policy" ile ayrılmamış (iki CSP kesişir)`);
 }
-// Üçüncü taraf istisnası YOK: hiçbir CSP'de cal.com ya da başka harici köken (Supabase ölçüm uç noktası hariç) bulunmaz; form uç noktası (submit-lead) yok; /tr/iletisim/ ana kuralı kullanır
+// Üçüncü taraf istisnası YOK: hiçbir CSP'de cal.com ya da başka harici köken (Supabase ölçüm uç noktası hariç) bulunmaz; form uç noktası (submit-lead) yalnız ana kuralda
 for (const c of cspler) {
   if (/cal\.com/.test(c.csp)) r.hata(`${c.yol}: cal.com CSP'de olmamalı (takvim kaldırıldı)`);
-  if (/submit-lead/.test(c.csp)) r.hata(`${c.yol}: form uç noktası (submit-lead) CSP'de olmamalı (sitede form yok)`);
+  if (/submit-lead/.test(c.csp) !== (c.yol === '/*')) r.hata(`${c.yol}: form uç noktası (submit-lead) yalnız ana kuralda olmalı`);
 }
 if (cspler.some((c) => c.yol === '/tr/iletisim/')) r.hata('/tr/iletisim/ için ayrı CSP kuralı olmamalı (ana kural geçerli)');
 const ayriYollar = ['/demo/*', ...KORUNAN_KLASORLER.filter((k) => k !== 'demo').map((k) => `/${k}/*`)];

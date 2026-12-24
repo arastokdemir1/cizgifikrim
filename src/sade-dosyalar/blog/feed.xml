@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>CizgiFikrim Blog</title>
+<link>https://cizgifikrim.net/blog/</link>
+<description>CizgiFikrim araştırmaları ve ürünleri hakkında yazılar.</description>
+<language>tr</language>
+<atom:link href="https://cizgifikrim.net/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Radarın tespit ettiği e-ticaret mağazaları: 14–20 Aralık</title>
+<link>https://cizgifikrim.net/blog/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21/</link>
+<guid isPermaLink="true">https://cizgifikrim.net/blog/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21/</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+<description>Mağaza Radarı'nın 14–20 Aralık haftasında tespit ettiği e-ticaret mağazalarının altyapı, sektör ve şehir dağılımı. Yalnız toplu veri.</description>
+</item>
+<item>
+<title>Mağaza Radarı: yeni arayüz</title>
+<link>https://cizgifikrim.net/blog/magaza-radari-yeni-arayuz/</link>
+<guid isPermaLink="true">https://cizgifikrim.net/blog/magaza-radari-yeni-arayuz/</guid>
+<pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+<description>Mağaza Radarı'nın yeni siyah beyaz arayüzü: kart ve tablo görünümü, etkileşimli grafikler, ayrıntı çekmecesi. Örnek veriyle sitede deneyin.</description>
+</item>
+<item>
+<title>Ersoy: deneyimden öğrenen kişisel bir yapay zekâ</title>
+<link>https://cizgifikrim.net/blog/ersoy/</link>
+<guid isPermaLink="true">https://cizgifikrim.net/blog/ersoy/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>Ersoy, deneyimden öğrenen kişisel bir yapay zekâ araştırması. Ezberlemek yerine yaşadıklarından öğrenen bir sistemi nasıl büyüttüğümüzü anlattık.</description>
+</item>
+<item>
+<title>ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin</title>
+<link>https://cizgifikrim.net/blog/arge/</link>
+<guid isPermaLink="true">https://cizgifikrim.net/blog/arge/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>ArGe, meyve sineğinin beyin haritasından yola çıkan yapay zekâ araştırmamız. Ne denedik, ne işe yaradı, ne yaramadı: sonuçlarıyla anlattık.</description>
+</item>
+</channel>
+</rss>

@@ -1,109 +1,109 @@
 {
-  "_not": "Vitrin sadeleşti (2026-12-06): yalnız CarLog, Vesira ve PolishReel ürün sayfaları var; diğer 13 ürün sayfası (ParçaFiyat dahil) ve /tr/hizmetler/ 301 ile /tr/urunler/ ya da /tr/iletisim/ adresine yönlenir. Hedefler hash'li olabilir (#iletisim). yonlendirmeler.js, canlı bir sayfanın üstüne düşen kuralı süzer.",
+  "_not": "Yeni site (2026-12-24): sayfalar /projeler/, /blog/, /hakkimizda/, /iletisim/ altında; eski /tr/, /en/, ürün, hizmet ve blog adresleri buraya yönlenir. Zincir kurulmaz.",
   "redirects": [
     {
       "from": "/tr/projeler.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/products.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/demo.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/carlog.html",
-      "to": "/tr/urunler/carlog/",
+      "to": "/projeler/carlog/",
       "status": 301
     },
     {
       "from": "/tr/projects/piyasa.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/piyasapp/",
       "status": 301
     },
     {
       "from": "/tr/projects/sano.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/ultron.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/focusgrid.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/flowgraph.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/aka.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/arda.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/better_motors.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/ersoy.html",
-      "to": "/tr/urunler/",
+      "to": "/blog/ersoy/",
       "status": 301
     },
     {
       "from": "/tr/projects/gnomon.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/projects/radar.html",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/about.html",
-      "to": "/tr/hakkimizda/",
+      "to": "/hakkimizda/",
       "status": 301
     },
     {
       "from": "/tr/contact.html",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/randevu.html",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/kayit.html",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/eticaret-paketi.html",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
       "status": 301
     },
     {
       "from": "/tr/hizmetler.html",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
       "status": 301
     },
     {
@@ -118,52 +118,52 @@
     },
     {
       "from": "/tr/giris.html",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/panel.html",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/admin.html",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/calismalar/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/calismalar/carlog/",
-      "to": "/tr/urunler/carlog/",
+      "to": "/projeler/carlog/",
       "status": 301
     },
     {
       "from": "/calismalar/vesira/",
-      "to": "/tr/urunler/vesira/",
+      "to": "/projeler/vesira/",
       "status": 301
     },
     {
       "from": "/hakkinda/",
-      "to": "/tr/hakkimizda/",
+      "to": "/hakkimizda/",
       "status": 301
     },
     {
       "from": "/gorusme/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/hizmetler/",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
       "status": 301
     },
     {
       "from": "/hizmetler/web-sitesi-ve-e-ticaret/",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
       "status": 301
     },
     {
@@ -178,27 +178,27 @@
     },
     {
       "from": "/calismalar/polishreel/",
-      "to": "/tr/urunler/polishreel/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/hizmetler/mobil-uygulama/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/hizmetler/yapay-zeka-ve-otomasyon/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/nasil-calisiyoruz/",
-      "to": "/tr/hakkimizda/",
+      "to": "/hakkimizda/",
       "status": 301
     },
     {
       "from": "/gorusme/tesekkurler/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
@@ -208,32 +208,32 @@
     },
     {
       "from": "/tr/cozumler/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/cozumler/yapay-zeka-otomasyon/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/cozumler/mobil-uygulama/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/cozumler/web-yazilimi/",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
       "status": 301
     },
     {
       "from": "/tr/guncellemeler/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/guncellemeler/carlog-carplay/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
@@ -243,62 +243,62 @@
     },
     {
       "from": "/en/products/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/en/products/vesira/",
-      "to": "/tr/urunler/vesira/",
+      "to": "/projeler/vesira/",
       "status": 301
     },
     {
       "from": "/en/products/polishreel/",
-      "to": "/tr/urunler/polishreel/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/en/products/carlog/",
-      "to": "/tr/urunler/carlog/",
+      "to": "/projeler/carlog/",
       "status": 301
     },
     {
       "from": "/en/solutions/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/en/solutions/ai-automation/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/en/solutions/mobile-apps/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/en/solutions/web-development/",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
       "status": 301
     },
     {
       "from": "/en/about/",
-      "to": "/tr/hakkimizda/",
+      "to": "/hakkimizda/",
       "status": 301
     },
     {
       "from": "/en/contact/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/en/updates/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/en/updates/carlog-carplay/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
@@ -313,102 +313,157 @@
     },
     {
       "from": "/en/contact/thank-you/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/iletisim/tesekkurler/",
-      "to": "/tr/iletisim/",
+      "to": "/iletisim/",
       "status": 301
     },
     {
       "from": "/tr/urunler/arda/",
-      "to": "/tr/urunler/",
-      "status": 301
-    },
-    {
-      "from": "/iletisim/",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/baupilotaj/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/sanayi/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/piyasapp/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/piyasapp/",
       "status": 301
     },
     {
       "from": "/tr/urunler/focusgrid/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/flowgraph/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/sano/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/pilotaj-sinav-simulatoru/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/zihin-ustasi/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/parcafiyat/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/ersoy/",
-      "to": "/tr/urunler/",
+      "to": "/blog/ersoy/",
       "status": 301
     },
     {
       "from": "/tr/urunler/alp/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/gnomon/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/better-motors/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/emre/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/urunler/radar/",
-      "to": "/tr/urunler/",
+      "to": "/projeler/",
       "status": 301
     },
     {
       "from": "/tr/hizmetler/",
-      "to": "/tr/iletisim/",
+      "to": "/projeler/web-siteleri/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/",
+      "to": "/projeler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/carlog/",
+      "to": "/projeler/carlog/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/vesira/",
+      "to": "/projeler/vesira/",
+      "status": 301
+    },
+    {
+      "from": "/tr/urunler/polishreel/",
+      "to": "/projeler/",
+      "status": 301
+    },
+    {
+      "from": "/tr/hakkimizda/",
+      "to": "/hakkimizda/",
+      "status": 301
+    },
+    {
+      "from": "/tr/iletisim/",
+      "to": "/iletisim/",
+      "status": 301
+    },
+    {
+      "from": "/blog/ersoy-deneyimden-ogrenen-yapay-zeka/",
+      "to": "/blog/ersoy/",
+      "status": 301
+    },
+    {
+      "from": "/blog/arge-sinek-beyninden-ogrenen-beyin/",
+      "to": "/blog/arge/",
+      "status": 301
+    },
+    {
+      "from": "/blog/etiket/arge/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/blog/etiket/ersoy/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/blog/etiket/magaza-radari/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/blog/etiket/veri/",
+      "to": "/blog/",
       "status": 301
     }
   ]

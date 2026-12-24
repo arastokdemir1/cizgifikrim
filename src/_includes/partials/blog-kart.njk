@@ -1,9 +1,0 @@
-<li><article class="kart">
-  <a class="kart__kapak" href="{{ y.url }}" tabindex="-1" aria-hidden="true">{% gorsel y.data.kapak, "", "(min-width: 900px) 40vw, 100vw", [480, 960] %}</a>
-  <div class="kart__ic">
-    <p class="meta"><a class="etiket" href="{{ y.data.etiketUrl }}">{{ y.data.etiket }}</a><time datetime="{{ y.data.tarihISO }}">{{ y.data.tarihYazi }}</time><span>{{ y.data.okuma }} dk okuma</span></p>
-    <h2><a href="{{ y.url }}">{{ y.data.title }}</a></h2>
-    <p class="aciklama">{{ y.data.description }}</p>
-    <a class="devam" href="{{ y.url }}">Yazıyı oku <span aria-hidden="true">→</span></a>
-  </div>
-</article></li>
