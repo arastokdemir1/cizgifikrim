@@ -68,14 +68,15 @@ img,video{max-width:100%;height:auto}
 .giris{padding:clamp(4rem,9vw,8rem) 0;background:#000;color:#fff}
 .giris p{max-width:46rem;margin-inline:auto;font-size:clamp(1.3125rem,1.1rem + .75vw,1.75rem);line-height:1.5;text-align:center;text-wrap:balance}
 .perde,.parla{display:none}
-.canli #ucus{height:330vh;height:330svh}
+.canli #ucus{height:406vh;height:406svh}
+@media (max-width:760px){.canli #ucus{height:363vh;height:363svh}}
 .canli .ilk{position:sticky;top:0}
 .canli .soz{opacity:clamp(0,calc(1 - var(--k,0)*7),1);transform:translateY(calc(var(--k,0)*-140px))}
 .canli .perde{display:block;position:absolute;inset:0;z-index:2;background:#000;opacity:clamp(0,min(calc((var(--k,0) - .26)*5),calc((.72 - var(--k,0))*5)),.5);pointer-events:none}
 /* uçuşun ortasında tanıtım cümlesi ağın üstünde belirir ve çekilir */
 .canli .giris{position:fixed;inset:auto 0 18vh;z-index:3;padding:0;background:none;pointer-events:none;opacity:clamp(0,min(calc((var(--k,0) - .27)*10),calc((.7 - var(--k,0))*10)),1)}
 /* varılan ışık büyür, ekran bembeyaz olur; beyaz sayfa ışığın içinden gelir */
-.canli .parla{--p:clamp(0,calc((var(--k,0) - .76)*4.6),1);--r:calc(var(--p)*var(--p)*78vmax);--h:calc(var(--p)*38vmax);display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:clamp(0,calc(var(--p)*12),1);will-change:opacity;
+.canli .parla{--p:clamp(0,calc((var(--k,0) - .74)*4.25),1);--r:calc(var(--p)*var(--p)*78vmax);--h:calc(var(--p)*38vmax);display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:clamp(0,calc(var(--p)*12),1);will-change:opacity;
   background:radial-gradient(circle at 50% 50%,#fff var(--r),rgb(255 255 255/.8) calc(var(--r) + var(--h)*.08),rgb(255 255 255/.5) calc(var(--r) + var(--h)*.22),rgb(255 255 255/.24) calc(var(--r) + var(--h)*.42),rgb(255 255 255/.08) calc(var(--r) + var(--h)*.68),transparent calc(var(--r) + var(--h)))}
 .beyaz{background:#fff;color:#0a0a0a;min-height:100vh;padding-top:clamp(6.5rem,15vh,9rem)}
 .canli .beyaz{position:relative;z-index:5;margin-top:-100vh;margin-top:-100svh;opacity:clamp(0,calc((var(--k,0) - .955)*25),1)}

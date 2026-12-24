@@ -213,6 +213,22 @@
     const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n, i + 2)];
     return [0, 1, 2].map((k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3));
   }
+  // Uçuş yolu: spline önce yumuşatılır, sonra eşit aralıkla bölünür. Böylece kamera sabit hızla gider, keskin dönüş yapmaz.
+  function esitYol(P) {
+    const N = 160, esit = (A) => {
+      const s = [0]; for (let i = 1; i < A.length; i++) s.push(s[i - 1] + Math.hypot(...fark(A[i], A[i - 1])));
+      const c = []; let j = 0;
+      for (let i = 0; i <= N; i++) { const h = (s[s.length - 1] * i) / N; while (j < A.length - 2 && s[j + 1] < h) j++; c.push(kar(A[j], A[j + 1], Math.min(1, (h - s[j]) / (s[j + 1] - s[j] || 1)))); }
+      return c;
+    };
+    let E = esit(Array.from({ length: 601 }, (_, i) => spline(P, i / 600)));
+    for (let tur = 0; tur < 3; tur++) {
+      const c = [[0, 0, 0]]; for (const p of E) { const o = c[c.length - 1]; c.push([o[0] + p[0], o[1] + p[1], o[2] + p[2]]); }
+      E = E.map((p, i) => { const w = Math.min(18, i, N - i); return w ? [0, 1, 2].map((q) => (c[i + w + 1][q] - c[i - w][q]) / (2 * w + 1)) : p; });
+    }
+    return esit(E);
+  }
+  const seyir = (x) => { const a = 0.08, b = 0.18, v = 1 / (1 - (a + b) / 2); return x < a ? (v * x * x) / (2 * a) : x > 1 - b ? 1 - (v * (1 - x) ** 2) / (2 * b) : v * (x - a / 2); };   // çabuk kalkış, yumuşak varış, arası sabit hız
   const bakis = (goz, hedef, f, oran, kx, ky) => {               // izdüşüm * görüş
     const z = birim(fark(goz, hedef)), x = birim(carpraz([0, 1, 0], z)), y = carpraz(z, x);
     const g = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -nokta3(x, goz), -nokta3(y, goz), -nokta3(z, goz), 1];
@@ -230,12 +246,12 @@
 
   /* ---------- döngü ---------- */
   const olcum = (window.__sahne = { kareler: [], uzun: [], nokta: 0, hazir: false, gecici: false });
-  let kare = 0, once = 0, sure = 0, acilisT = 0, k = 0, donus = 0, salSaat = 0, kutular = new Float32Array(12), kutuSayac = 0;
+  let kare = 0, once = 0, kHiz = 0, yolE = null, yolD = NaN, ilkKare = true, sure = 0, acilisT = 0, k = 0, donus = 0, salSaat = 0, kutular = new Float32Array(12), kutuSayac = 0;
   const sabit = sorgu.has("sure") ? Number(sorgu.get("sure")) : null;      // poster ve inceleme: sahne saati sabit
 
   function ciz(simdi) {
     kare = requestAnimationFrame(ciz);
-    if (yol && yol.getBoundingClientRect().bottom < 0) { once = 0; if (k !== 1) { k = 1; kok.style.setProperty("--k", "1"); } return; }              // ilk ekran görünmüyorsa çizme
+    if (yol && yol.getBoundingClientRect().bottom < 0) { once = 0; ilkKare = false; kHiz = 0; if (k !== 1) { k = 1; kok.style.setProperty("--k", "1"); dispatchEvent(new Event("ucus")); } return; }              // ilk ekran görünmüyorsa çizme
     const dt = once ? Math.min(0.1, (simdi - once) / 1000) : 0.016;
     if (once && olcum.kareler.length < 5000) { olcum.kareler.push(simdi - once); if (simdi - once > 40) olcum.uzun.push([Math.round(simdi), Math.round(simdi - once)]); }
     once = simdi; sure += dt;
@@ -243,9 +259,14 @@
     const T = sabit ?? sure, A = sabit ?? acilisT;
 
     const r = yol ? yol.getBoundingClientRect() : { top: 0, height: Y };
-    const ham = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - Y)) / 0.88);   // son %12: beyaz tam dolsun diye pay
-    k += (ham - k) * Math.min(1, dt * 7);
-    kok.style.setProperty("--k", k.toFixed(4));
+    const q = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - Y)) / 0.89);   // sonda pay: beyaz tam dolsun
+    const ham = q < 0.171 ? (q / 0.171) * 0.25 : q < 0.649 ? 0.25 + ((q - 0.171) / 0.478) * 0.49 : 0.74 + ((q - 0.649) / 0.351) * 0.26;   // başlangıç çabuk, beyaza açılış yavaş
+    // Kaydırma ne kadar hızlı olursa olsun uçuş kendi hızını aşmaz (baş döndürmesin). Ziyaretçi bölümü geçtiyse hemen tamamlanır.
+    if (ilkKare) { k = ham; ilkKare = false; }
+    const gecti = r.top + r.height < Y - 2, enHizli = gecti ? 3 : 0.4 + 0.22 * (1 - yumusa(0.14, 0.32, k)) - 0.14 * yumusa(0.68, 0.8, k);
+    kHiz += (Math.max(-enHizli, Math.min(enHizli, (ham - k) * (gecti ? 9 : 5))) - kHiz) * Math.min(1, dt * (gecti ? 30 : 20));
+    k = Math.min(1, Math.max(0, k + kHiz * dt)); if (Math.abs(ham - k) < 0.0006) k = ham;
+    const yazi = k.toFixed(4); if (yazi !== kok.style.getPropertyValue("--k")) { kok.style.setProperty("--k", yazi); dispatchEvent(new Event("ucus")); }
 
     if (kutuSayac-- <= 0 && window.yaziKutusu) {
       kutuSayac = 20; kutular.fill(-9);
@@ -275,9 +296,15 @@
         const q = cevir(p), ek = B ? [0.09, 0.055, 0] : NX.map((v) => v * (0.85 - i * 0.1)); return [q[0] + ek[0], q[1] + ek[1], q[2] + ek[2]]; });
       const yon = B ? (Z.length ? birim(fark(Z[Z.length - 1], varis)) : [0, 0, 1]) : birim([NX[0], NX[1], NX[2] + 0.6]);
       const P = [[0, 0, D0], ...Z, [0, 1, 2].map((i) => varis[i] + yon[i] * (B ? 0.3 : 0.62))];
-      goz = spline(P, u);
-      const ileri = u < 0.86 ? spline(P, u + 0.14) : varis;
-      bak = kar(kar([0, 0, 0], ileri, yumusa(0.02, 0.3, u) * (B ? 1 : 0.35)), varis, yumusa(0.55, 0.85, u));
+      if (B) {
+        if (!yolE || Math.abs(yolD - donus) > 1e-5) { yolE = esitYol(P); yolD = donus; }
+        const x = Math.min(1, k / 0.92), h = seyir(x) * (yolE.length - 1), i = Math.min(yolE.length - 2, Math.floor(h));
+        goz = kar(yolE[i], yolE[i + 1], h - i); bak = kar([0, 0, 0], varis, yumusa(0, 0.8, x));   // tek, yavaş bir dönüşle varış ışığına bakar
+      } else {
+        goz = spline(P, u);
+        const ileri = u < 0.86 ? spline(P, u + 0.14) : varis;
+        bak = kar(kar([0, 0, 0], ileri, yumusa(0.02, 0.3, u) * 0.35), varis, yumusa(0.55, 0.85, u));
+      }
     }
     const egim = 1 - yumusa(0.55, 0.85, k);
     const gx = [goz[0] + imlec.x * imlec.g * 0.14 * egim, goz[1] + imlec.y * imlec.g * 0.09 * egim, goz[2]];

@@ -28,7 +28,7 @@
   const sec = document.querySelector(".seviye-sec");
   if (sec) sec.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; [...sec.children].forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".seviye-gorsel img").forEach((x, i) => x.classList.toggle("acik", i === +b.dataset.sev)); });
   const beyaz = document.querySelector(".beyaz");
-  if (beyaz) { let n = 0; const bak = () => { n = 0; kok.classList.toggle("beyazda", beyaz.getBoundingClientRect().top < 1 && (!kok.classList.contains("canli") || +kok.style.getPropertyValue("--k") > 0.99)); }; const iste = () => { n ||= requestAnimationFrame(bak); }; addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); bak(); }
+  if (beyaz) { let n = 0; const bak = () => { n = 0; kok.classList.toggle("beyazda", beyaz.getBoundingClientRect().top < 1 && (!kok.classList.contains("canli") || +kok.style.getPropertyValue("--k") > 0.99)); }; const iste = () => { n ||= requestAnimationFrame(bak); }; addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); addEventListener("ucus", iste); bak(); }
 })();
 
 /* Hareket: ekrana girince belirme, kaydırmayla aydınlanan cümle, hafif derinlik. Hareket azaltmada çalışmaz. */
@@ -38,18 +38,18 @@
   const goz = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add("geldi"); goz.unobserve(x.target); } }), { rootMargin: "100000px 0px 4% 0px" });
   for (const s of [".kartlar > a", ".adimlar li", ".satir .metin", ".satir .kare", ".buyuk .kare", ".diger", ".kapanis h2", ".galeri li", ".ozellikler li", ".bolum-bas", ".sss", ".ikili > div", ".uzun", ".dene", ".seviye-gorsel"]) hepsi(s).forEach((e, i) => { if (/( ?> a|li|> div)$/.test(s)) e.style.setProperty("--g", `${(i % 3) * 0.06}s`); e.classList.add("gel"); goz.observe(e); });
 
-  const p = document.getElementById("tanitim"), ucus = document.getElementById("ucus");
+  const p = document.getElementById("tanitim");
   if (p) p.innerHTML = p.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
   const sozcuk = p ? [...p.children] : [], kay = [...hepsi(".kare").map((k) => [k, k.firstElementChild, innerWidth < 761 ? 10 : 20]), ...hepsi(".kapanis").map((k) => [k, k.querySelector(".gok"), 70])];
   let bekle = 0;
   const guncelle = () => {
     bekle = 0; const Y = innerHeight;
     if (p) {
-      const u = ucus.getBoundingClientRect(), t = kok.classList.contains("canli") ? sinir((-u.top / Math.max(1, u.height - Y) / 0.88 - 0.3) / 0.24) : 1;
+      const t = kok.classList.contains("canli") ? sinir((+kok.style.getPropertyValue("--k") - 0.3) / 0.24) : 1;
       sozcuk.forEach((s, i) => s.style.setProperty("--a", sinir(t * (sozcuk.length + 3) - i).toFixed(3)));
     }
     for (const [kap, e, m] of kay) { const q = kap.getBoundingClientRect(); if (q.bottom > -100 && q.top < Y + 100) e.style.setProperty("--kay", (Math.max(-1, Math.min(1, (q.top + q.height / 2 - Y / 2) / Y)) * m).toFixed(1)); }
   };
   const iste = () => { if (!bekle) bekle = requestAnimationFrame(guncelle); };
-  addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); guncelle();
+  addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); addEventListener("ucus", iste); guncelle();
 })();
