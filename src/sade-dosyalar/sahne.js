@@ -16,7 +16,7 @@
   const poster = document.createElement("img");
   poster.id = "poster"; poster.alt = B ? "Siyah zeminde galaksi ipliklerinden oluşan kozmik ağ" : "Siyah zeminde eğik duran sarmal galaksi";
   tuval.after(poster);
-  const duragan = () => { poster.src = `poster-${B ? "b" : "a"}-${dar ? "telefon" : "masaustu"}.jpg`; kok.classList.add("duragan"); kok.style.setProperty("--k", "0"); };
+  const duragan = () => { poster.src = `poster-${B ? "b" : "a"}-${dar ? "telefon" : "masaustu"}.jpg`; kok.classList.add("duragan"); kok.style.setProperty("--k", "0"); dispatchEvent(new Event("agindi")); };
 
   const gl = !azalt && !sorgu.has("poster") &&
     tuval.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
@@ -176,30 +176,37 @@
   };
 
   /* ---------- veri ---------- */
-  let veri = null;   // { katmanlar: [{tampon,n,min,olcek,tur}], yol, hedef }
-  const oku = async (kok) => {
-    const r = await fetch(kok + "meta.json"); if (!r.ok) throw new Error("veri okunamadı: " + kok);
-    const m = await r.json();
-    const b = await fetch(`${kok}noktalar-${dar ? "telefon" : "masaustu"}.bin`); if (!b.ok) throw new Error("veri okunamadı: " + kok);
-    const u = new Uint16Array(await b.arrayBuffer());
-    return { m, u, n: u.length >> 2, min: m.min, olcek: m.scale };
+  // Noktalar dosyada karışık sırada: inen her parça ağın tamamından seyrek bir örnektir. Bu yüzden ağ, dosyanın
+  // tamamı beklenmeden ilk parçayla belirir ve indikçe sıklaşır. Aşağıdaki sayılar veri/meta.json ve veri/galaksi/meta.json'dan.
+  let veri = null;   // { katmanlar: [{tampon,n,cizilen,toplam,min,olcek,tur}], yol, hedef }
+  const AG = { min: [-1.18306,-1.20983,-1.17816], olcek: 3.678905320276526e-05, toplam: dar ? 80000 : 240000, yol: [[0.0,-0.0,-0.0],[0.03267,0.03369,-0.00952],[0.02894,-0.01939,-0.10651],[-0.00798,-0.10762,-0.30883],[-0.12566,-0.13152,-0.53137],[-0.20432,-0.10174,-0.64359],[-0.18405,-0.07212,-0.6451],[-0.19331,-0.10212,-0.72305]], hedef: [-0.19331,-0.10212,-0.72305] };
+  const ARKA = { min: [-10.00832,-6.49793,-8.99733], olcek: 0.00030273169317583204, toplam: dar ? 11207 : 22415 };
+  const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
+  const katmanYap = (m, tur) => {
+    const tampon = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tampon); gl.bufferData(gl.ARRAY_BUFFER, m.toplam * 8, gl.STATIC_DRAW);
+    return { tampon, n: 0, cizilen: 0, toplam: m.toplam, min: m.min, olcek: m.olcek, tur };
   };
-  const okuArka = async (m) => {
-    const b = await fetch(`veri/galaksi/arka-${dar ? "telefon" : "masaustu"}.bin`); if (!b.ok) throw new Error("arka plan okunamadı");
-    const u = new Uint16Array(await b.arrayBuffer());
-    return { u, n: u.length >> 2, min: m.arka.min, olcek: m.arka.scale, tur: 2 };
-  };
-  const yukle = async () => {
-    if (B) {
-      const [ag, gal] = await Promise.all([oku("veri/"), fetch("veri/galaksi/meta.json").then(async (r) => ({ m: await r.json() }))]);
-      return { katmanlar: [{ ...ag, tur: 1 }, await okuArka(gal.m)], yol: ag.m.ucus.nokta.map((p) => p.map((v) => v * 1.9)), hedef: ag.m.ucus.hedef.map((v) => v * 1.9) };
-    }
-    const gal = await oku("veri/galaksi/");
-    const katmanlar = [{ ...gal, tur: 0 }, await okuArka(gal.m)];
-    // A: bir kol boyunca içeri dönerek çekirdeğe uçar (disk koordinatı: yarıçap, açı)
-    const yol = [[0.95, 0.6], [0.74, 1.5], [0.54, 2.4], [0.36, 3.2], [0.2, 4.0]].map(([r, a]) => [r * Math.cos(a), 0, r * Math.sin(a)]);
-    return { katmanlar, yol, hedef: [0, 0, 0] };
-  };
+  async function akit(adres, d, geldi) {                 // indikçe tampona yazar; 12 sn hiç veri gelmezse keser
+    const kes = new AbortController(); let saat = 0;
+    const kur = () => { clearTimeout(saat); saat = setTimeout(() => kes.abort(), 12000); };
+    try {
+      kur();
+      const y = await fetch(adres, { signal: kes.signal }); if (!y.ok) throw new Error(`${y.status} ${adres}`);
+      const hepsi = new Uint8Array(d.toplam * 8); let alinan = 0, yazilan = 0;
+      const ekle = (parca) => {
+        const p = parca.subarray(0, hepsi.length - alinan); hepsi.set(p, alinan); alinan += p.length;
+        const son = alinan - (alinan % 8); if (son <= yazilan) return;
+        gl.bindBuffer(gl.ARRAY_BUFFER, d.tampon); gl.bufferSubData(gl.ARRAY_BUFFER, yazilan, hepsi.subarray(yazilan, son)); yazilan = son;
+        d.n = Math.max(d.n, son / 8); if (geldi) geldi();
+      };
+      if (y.body && y.body.getReader) { const o = y.body.getReader(); for (;;) { const { done, value } = await o.read(); if (done) break; kur(); ekle(value); } }
+      else ekle(new Uint8Array(await y.arrayBuffer()));
+      if (alinan < hepsi.length) throw new Error("eksik veri: " + adres);
+    } finally { clearTimeout(saat); }
+  }
+  async function indir(adres, d, geldi) {                // bağlantı koparsa üç kez dener
+    for (let i = 0; ; i++) { try { return await akit(adres, d, geldi); } catch (h) { if (i >= 2) throw h; await bekle(800 * (i + 1)); } }
+  }
 
   /* ---------- kamera ---------- */
   const fark = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -330,16 +337,19 @@
       gl.uniform1f(U.uSon, son); gl.uniform1f(U.uUcus, yumusa(0, 0.2, k)); gl.uniform1f(U.uOran, oran);
       gl.uniform2f(U.uImlec, imlec.x, imlec.y); gl.uniform1f(U.uImlecG, imlec.g);
       gl.uniform1f(U.uOdak, D0); gl.uniform1f(U.uKap, (dar ? 2.3 : 2.7) * px); gl.uniform1f(U.uTel, dar ? 1 : 0); gl.uniform1f(U.uDon, donus);
-      gl.uniform1f(U.uParlak, 0.55 * genis * (dar ? 1.2 + (B ? 0.4 : 0) * ucusta : 1));
+      const parlaklik = 0.55 * genis * (dar ? 1.2 + (B ? 0.4 : 0) * ucusta : 1);
       gl.uniform4fv(U.uKutu, kutular);
       gl.enableVertexAttribArray(0);
       for (const d of veri.katmanlar) {
+        d.cizilen = !d.cizilen ? d.n * 0.5 : d.cizilen + (d.n - d.cizilen) * Math.min(1, dt * 2.5); if (d.n - d.cizilen < 1) d.cizilen = d.n;   // yeni parça birden değil, süzülerek katılır
+        const adet = Math.floor(d.cizilen); if (!adet) continue;
+        gl.uniform1f(U.uParlak, parlaklik * Math.min(2.2, Math.sqrt(d.toplam / adet)));   // nokta azken ışığı koru
         gl.bindBuffer(gl.ARRAY_BUFFER, d.tampon); gl.vertexAttribPointer(0, 4, gl.UNSIGNED_SHORT, false, 0, 0);
         gl.uniform3fv(U.uMin, d.min); gl.uniform1f(U.uOlcek, d.olcek); gl.uniform1f(U.uKatman, d.tur);
-        gl.drawArrays(gl.POINTS, 0, d.n);
+        gl.drawArrays(gl.POINTS, 0, adet);
         const hale = yumusa(0.04, 0.3, k);
-        if (d.tur === 1 && dar && hale > 0) { for (const e of [1, 2, 3, 4, 5]) { gl.uniform1f(U.uEk, e); gl.drawArrays(gl.POINTS, 0, Math.ceil(d.n * hale)); } gl.uniform1f(U.uEk, 0); }
-        if (d.tur === 1 && hale > 0) { gl.uniform1f(U.uHale, (dar ? 0.085 * ISIK : 0.17) * hale); gl.drawArrays(gl.POINTS, 0, Math.ceil(d.n * (dar ? 0.16 : 0.07))); gl.uniform1f(U.uHale, 0); }
+        if (d.tur === 1 && dar && hale > 0) { for (const e of [1, 2, 3, 4, 5]) { gl.uniform1f(U.uEk, e); gl.drawArrays(gl.POINTS, 0, Math.ceil(adet * hale)); } gl.uniform1f(U.uEk, 0); }
+        if (d.tur === 1 && hale > 0) { gl.uniform1f(U.uHale, (dar ? 0.085 * ISIK : 0.17) * hale); gl.drawArrays(gl.POINTS, 0, Math.ceil(adet * (dar ? 0.16 : 0.07))); gl.uniform1f(U.uHale, 0); }
       }
       gl.disableVertexAttribArray(0);
     }
@@ -378,9 +388,16 @@
   document.addEventListener("visibilitychange", calistir);
   tuval.addEventListener("webglcontextlost", (e) => { e.preventDefault(); cancelAnimationFrame(kare); duragan(); });
   calistir();                                            // veri gelmeden tek nokta görünür
-  yukle().then((v) => {
-    for (const d of v.katmanlar) { d.tampon = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, d.tampon); gl.bufferData(gl.ARRAY_BUFFER, d.u, gl.STATIC_DRAW); d.u = null; olcum.nokta += d.n; }
+  const ekAd = dar ? "telefon" : "masaustu", ag = katmanYap(AG, 1), arka = katmanYap(ARKA, 2);
+  const esikN = ag.toplam * (dar ? 0.15 : 0.08);          // ağın belirmesi için yeten ilk parça (100-150 KB)
+  const basla = () => {
+    if (veri || ag.n < esikN) return;
     olcum.veriAni = Math.round(performance.now());
-    veri = v; olcum.hazir = true;
-  }).catch((h) => { console.error(h); duragan(); });
+    veri = { katmanlar: [ag, arka], yol: AG.yol.map((p) => p.map((v) => v * 1.9)), hedef: AG.hedef.map((v) => v * 1.9) }; olcum.hazir = true;
+  };
+  indir(`veri/noktalar-${ekAd}.bin`, ag, basla)
+    .then(() => { olcum.tamAni = Math.round(performance.now()); return indir(`veri/galaksi/arka-${ekAd}.bin`, arka); })
+    .then(() => { olcum.nokta = ag.n + arka.n; olcum.tam = true; })
+    .catch((h) => { console.error(h); if (!veri) duragan(); })
+    .finally(() => dispatchEvent(new Event("agindi")));    // sıra aşağıdaki görsellerde (site.js); ağ belirdiyse eldeki noktalarla sürer
 })();

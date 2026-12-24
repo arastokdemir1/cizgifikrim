@@ -53,3 +53,13 @@
   const iste = () => { if (!bekle) bekle = requestAnimationFrame(guncelle); };
   addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); addEventListener("ucus", iste); guncelle();
 })();
+
+/* Ana sayfada önce ağ iner; aşağıdaki görseller ağ tamamlanınca, ilk kaydırmada ya da en geç 25 saniyede yüklenir. */
+(() => {
+  const kok = document.documentElement; if (!kok.classList.contains("ana")) return;
+  let oldu = false;
+  const yukle = () => { if (oldu) return; oldu = true; kok.classList.add("sonra"); document.querySelectorAll("img[data-src]").forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); };
+  addEventListener("agindi", yukle); addEventListener("scroll", () => { if (scrollY > 30) yukle(); }, { passive: true });
+  addEventListener("keydown", (e) => { if (e.key === "Tab") yukle(); }); setTimeout(yukle, 25000);
+  if (scrollY > 30) yukle();
+})();

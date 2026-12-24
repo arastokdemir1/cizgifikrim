@@ -432,3 +432,5 @@ main:focus{outline:0}
 .yazi-govde a{overflow-wrap:anywhere}
 .yasal{font-size:1.0625rem}
 @media (max-width:760px){.yazi-govde figure:has(> svg){display:none}}
+.js.ana:not(.sonra) .gok{background-image:none}
+html:not(.js) img[data-src]{display:none}
