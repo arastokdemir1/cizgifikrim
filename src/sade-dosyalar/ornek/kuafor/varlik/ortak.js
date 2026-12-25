@@ -32,7 +32,7 @@
     girdiler.forEach(function (g) {
       if (g.isIntersecting) { g.target.classList.add('goruldu'); gozcu.unobserve(g.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '100000px 0px 320px 0px' }); // ekrana girmeden belirsin; hızlı kaydırmada atlanan da açılsın
   document.querySelectorAll('[data-belir]').forEach(function (el) {
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('belirecek'); gozcu.observe(el); }
   });

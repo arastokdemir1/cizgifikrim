@@ -151,7 +151,7 @@ p{max-width:58ch;text-wrap:pretty}
 .alt{padding-bottom:110px}
 .ornek-uyari{position:fixed;left:12px;right:12px;bottom:86px;margin:auto;background:var(--kahve);color:#fff;border-radius:14px;padding:14px 18px;text-align:center;z-index:11}
 .ornek-uyari:empty{display:none}
-.belirecek{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s cubic-bezier(.16,1,.3,1)}
+.belirecek{opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s cubic-bezier(.16,1,.3,1)}
 .belirecek.goruldu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
