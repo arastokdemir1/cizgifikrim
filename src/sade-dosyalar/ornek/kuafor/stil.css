@@ -230,3 +230,14 @@ img[src*="img/kesim-"],img[src*="img/fon-"]{object-position:50% 18%}
 @media (min-width:900px){
   main section.bolum img[src*="img/kesim-"],main section.bolum img[src*="img/fon-"]{height:auto;aspect-ratio:16/9;object-position:50% 45%}
 }
+
+/* masaüstü: açıklamalar bir kademe büyük; kartelada tek iri başlık */
+@media (min-width:900px){
+  main p,.saatler,.sss summary{font-size:1.2rem}
+  main .kucuk{font-size:1rem}
+  main .acilis-yazi p{font-size:1.35rem}
+  main .sk-kart p,main .kart p{font-size:1.1rem}
+  main .kartela-bolum p.secilen{font-size:2rem;margin:4px 0 10px}
+  main .kartela-bolum p.kucuk{font-size:1.15rem;opacity:1;max-width:44ch}
+  .serit-bilgi li{font-size:1rem}
+}
