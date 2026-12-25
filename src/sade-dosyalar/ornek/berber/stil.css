@@ -178,3 +178,17 @@ figure{margin:0}
 @media(min-width:900px){.ense-ic{grid-template-columns:1fr 1.25fr;align-items:stretch}.ense-ic figure img,.anlat-ic figure img{aspect-ratio:auto}
 .ense-ic figure,.anlat-ic figure{position:relative;min-height:340px}.ense-ic figure img,.anlat-ic figure img{position:absolute;inset:0}
 .anlat-ic{grid-template-columns:1fr 1.1fr;gap:40px}.anlat .anlat-ic ol{grid-template-columns:1fr}}
+
+/* geniş ekran: açıklama yazıları bir kademe büyük (telefon aynı) */
+@media(min-width:900px){
+body{font-size:1.2rem}
+.ac{font-size:1.3rem}
+.bilgi span{font-size:1.02rem}
+.tabela li span{font-size:1.08rem}
+.havlu-tiras li span,.anlat p,.soyle{font-size:1.1rem;line-height:1.5}
+.enseler span{font-size:1.05rem}
+.ikikare figcaption{font-size:1.1rem}
+.sorular summary{font-size:1.35rem}
+.alt{font-size:1.05rem}
+.kart-bas span,.kart-tarif .alan{font-size:1.05rem}
+}
