@@ -38,7 +38,12 @@ p{max-width:58ch;text-wrap:pretty}
 .dugme-ara{background:var(--bakir);border-color:var(--bakir);color:#fff}
 
 .acilis{display:grid;background:var(--yesil);color:var(--acik)}
-.acilis-foto img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.uclu{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.is{display:block;text-decoration:none;color:#fff;background:var(--kestane)}
+.is img{width:100%;height:120px;object-fit:cover;object-position:52% 30%}
+.is b{display:block;font:400 1.35rem/1 Gloock,serif;padding:9px 16px 11px}
+.is.boya{grid-column:1/-1}.is.boya img{height:178px;object-position:45% 32%}
+.is.kesim{background:#2a5545}.is.fon{background:var(--bakir)}
 .acilis-yazi{padding:22px 16px 30px}
 .acilis-yazi h1{font-size:2.75rem;line-height:1.04}
 .acilis-yazi p{margin:12px 0 20px;font-size:1.05rem}
@@ -130,18 +135,11 @@ p{max-width:58ch;text-wrap:pretty}
 .saat-konum .kucuk{margin-top:8px}
 .harita{margin-top:12px;min-height:130px;border:1.5px dashed #7f8d84;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;font-size:.9rem;color:var(--soluk)}
 
-.sac-kartlar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.sk-kart{display:block;text-decoration:none;border-radius:var(--r);padding:20px 16px;overflow:hidden;color:#fff}
-.sk-kart h3{font:400 2rem/1.05 Gloock,serif;margin-bottom:8px}
-.sk-kart p{font-size:.93rem;line-height:1.4}
-.sk-kart.boya{grid-column:1/-1;background:var(--kestane)}
-.sk-kart.boya h3{font-size:3rem}
-.sk-kart.boya .ton-serit{margin:18px -16px -20px;height:34px}
-.sk-kart.kesim{background:var(--yesil)}
-.sk-kart.fon{background:var(--bakir)}
-.sk-kart.bakim{grid-column:1/-1;padding:0;background:var(--adacayi);color:var(--yazi)}
-.sk-kart.bakim img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.sk-kart.bakim div{padding:16px}
+.boyadan>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-top:18px}
+.sonuc{display:grid}
+.sonuc .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}
+.sonuc .yazi{padding:24px 16px 36px}
+.sonuc .dugme{margin-top:18px}
 
 .secici .secenek span,.secici .onizleme{color:var(--yazi)}
 .secici .secenek input:checked+span{color:#fff}
@@ -186,21 +184,22 @@ p{max-width:58ch;text-wrap:pretty}
   .acilis-yazi{order:1;width:min(1180px,100% - 32px);margin-inline:auto;padding:0 0 30px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 40px}
   .acilis-yazi h1{grid-column:1/-1;font-size:clamp(4rem,7.4vw,6.8rem);white-space:nowrap}
   .acilis-yazi p{margin:0;font-size:1.3rem}
-  .acilis-foto{order:2}.acilis-foto img{aspect-ratio:auto;height:560px;object-position:50% 52%}
+  .uclu{order:2;grid-template-columns:repeat(3,1fr);gap:4px}
+  .is.boya{grid-column:auto}
+  .is img,.is.boya img{height:500px;object-position:52% 40%}
+  .is b{font-size:2.1rem;padding:16px 28px 20px}
   .acilis .dugme-wa{color:var(--acik)}
-  .sac-kartlar{grid-template-columns:2fr 1fr 1fr;gap:20px}
-  .sk-kart{padding:34px 28px}
-  .sk-kart.boya{grid-column:auto;display:flex;flex-direction:column;min-height:300px}
-  .sk-kart.boya h3{font-size:4.2rem}
-  .sk-kart.boya .ton-serit{margin:auto -28px -34px;height:70px}
-  .sk-kart.bakim{display:grid;grid-template-columns:3fr 2fr;align-items:center;padding:0}
-  .sk-kart.bakim img{aspect-ratio:21/9}.sk-kart.bakim div{padding:28px 40px}
   .kartela-bolum{--k:1.55;text-align:left}
   .kartela-bolum .sar{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
   .kartela-bolum h2{font-size:3.2rem}
   .kartela-bolum p,.secilen-kutu i{margin-inline:0}
   .secilen{font-size:4.2rem}
   .kartela-tepsi{margin:0}
+  .bolunmus{grid-template-columns:5fr 7fr;align-items:center;gap:48px}
+  .sonuc{grid-template-columns:5fr 7fr;align-items:center}
+  .sonuc .foto img{aspect-ratio:4/5;max-height:760px}
+  .sonuc .yazi{padding:64px}
+  .boyadan>img{aspect-ratio:21/7;margin-top:28px}
   .serit-bilgi li{flex-direction:row;justify-content:center;text-align:left;font-size:.95rem}
   .kartlar{grid-template-columns:repeat(4,1fr);gap:28px 20px}
   .kart img{aspect-ratio:4/3}
@@ -225,3 +224,9 @@ p{max-width:58ch;text-wrap:pretty}
   .ornek-uyari{bottom:20px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* geniş kırpımda baş kesilmesin */
+img[src*="img/kesim-"],img[src*="img/fon-"]{object-position:50% 18%}
+@media (min-width:900px){
+  main section.bolum img[src*="img/kesim-"],main section.bolum img[src*="img/fon-"]{height:auto;aspect-ratio:16/9;object-position:50% 45%}
+}
