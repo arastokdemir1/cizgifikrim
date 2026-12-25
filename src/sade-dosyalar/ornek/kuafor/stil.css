@@ -241,3 +241,45 @@ img[src*="img/kesim-"],img[src*="img/fon-"]{object-position:50% 18%}
   main .kartela-bolum p.kucuk{font-size:1.15rem;opacity:1;max-width:44ch}
   .serit-bilgi li{font-size:1rem}
 }
+
+/* v2: tek fotoğraflı sade açılış */
+.acilis{display:grid;padding:0;background:var(--yesil);color:var(--acik)}
+.acilis-foto img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 55%}
+.acilis-yazi{order:0;display:block;width:auto;padding:22px 16px 34px;margin:0}
+.acilis-yazi h1{font-size:2.7rem;white-space:normal}
+.acilis-yazi p{margin:12px 0 20px}
+.sac-isleri{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:14px}
+.sac-isleri a{text-decoration:none}
+.sac-isleri a:first-child{grid-column:1/-1}
+.sac-isleri img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:var(--r);margin-bottom:10px}
+.sac-isleri a:first-child img{aspect-ratio:3/2}
+@media (min-width:900px){
+  .acilis{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0}
+  .acilis-foto{order:2}
+  .acilis-foto img{aspect-ratio:auto;width:100%;height:660px;object-position:50% 58%}
+  .acilis-yazi{order:1;justify-self:end;width:100%;max-width:640px;padding:40px 56px 40px 24px}
+  .acilis-yazi h1{grid-column:auto;font-size:clamp(3.4rem,5.2vw,4.8rem);white-space:normal}
+  .acilis-yazi p{margin:18px 0 28px}
+  .sac-isleri{grid-template-columns:repeat(3,1fr);gap:24px}
+  .sac-isleri a:first-child{grid-column:auto}
+  .sac-isleri img,.sac-isleri a:first-child img{aspect-ratio:4/5}
+}
+
+/* iletişim: düğmeler ve kısa talep formu yan yana */
+.iletisim-ust{display:grid;gap:26px}
+.talep{display:grid;gap:12px;background:#fff;color:var(--yazi);border-radius:var(--r);padding:22px 18px;text-align:left}
+.talep h2{margin:0}
+.talep .alan{display:grid;gap:6px;font-weight:600}
+.talep input,.talep textarea{font:inherit;font-weight:400;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #00000033;background:#fff;color:inherit}
+.talep button{font:inherit;font-weight:700;cursor:pointer}
+.talep-sonuc{font-weight:600}
+.talep-sonuc:empty{display:none}
+@media (min-width:900px){.iletisim-ust{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+@media (max-width:899px){
+  /* ilk ekran yalnız fotoğraf, başlık, cümle ve düğmeler */
+  .acilis-yazi{min-height:calc(100svh - 121px - 100vw)}
+}
+@media (min-width:900px){
+  main section.bolum .sac-isleri img[src]{height:auto;aspect-ratio:4/5;object-position:50% 40%}
+}
+.sac-isleri h3{font:400 1.45rem/1.2 Gloock,serif;margin-bottom:2px}

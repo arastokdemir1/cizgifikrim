@@ -70,3 +70,10 @@ document.addEventListener('change', function (o) {
     zaman = setTimeout(function () { kutu.textContent = ''; }, 4000);
   });
 })();
+
+// Örnek talep formu: hiçbir yere veri gitmez, kaydedilmez.
+document.addEventListener('click', function (o) {
+  var d = o.target.closest && o.target.closest('[data-talep]');
+  if (!d) return;
+  d.parentNode.querySelector('.talep-sonuc').textContent = 'Örnek site, talebiniz gönderilmedi. Gerçek sitede talep işletmenin e-postasına gider, bildirimi telefonundaki e-posta uygulamasına düşer.';
+});
