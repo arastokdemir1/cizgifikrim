@@ -283,3 +283,6 @@ img[src*="img/kesim-"],img[src*="img/fon-"]{object-position:50% 18%}
   main section.bolum .sac-isleri img[src]{height:auto;aspect-ratio:4/5;object-position:50% 40%}
 }
 .sac-isleri h3{font:400 1.45rem/1.2 Gloock,serif;margin-bottom:2px}
+
+/* telefon: ton yazısı üstündeki başlıktan küçük */
+@media (max-width:899px){main .kartela-bolum p.secilen{font-size:1.3rem;margin:4px auto 8px}}
