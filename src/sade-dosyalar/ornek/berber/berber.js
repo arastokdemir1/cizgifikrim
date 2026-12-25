@@ -24,3 +24,11 @@
     });
   });
 })();
+
+// Talep formu (örnek): veri okunmaz, gönderilmez, saklanmaz; yalnız bilgi yazısı çıkar.
+document.querySelectorAll('[data-talep]').forEach(function (d) {
+  d.addEventListener('click', function () {
+    d.parentNode.querySelector('.talep-sonuc').textContent =
+      'Örnek site: gerçek sitede bu talep işletmenin e-postasına ve telefonuna gider.';
+  });
+});

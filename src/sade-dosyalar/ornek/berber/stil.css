@@ -192,3 +192,12 @@ body{font-size:1.2rem}
 .alt{font-size:1.05rem}
 .kart-bas span,.kart-tarif .alan{font-size:1.05rem}
 }
+
+/* talep formu */
+.talep-kutu{display:grid;gap:14px;max-width:720px;background:#fff;color:var(--murekkep);border-radius:var(--kose);border-top:8px solid var(--vurgu);padding:18px}
+.talep-kutu label{display:grid;gap:6px;font-weight:600}
+.talep-kutu input,.talep-kutu textarea{width:100%;min-width:0;font:inherit;font-weight:400;min-height:50px;padding:10px 14px;border:2px solid #8a93a0;border-radius:var(--kose);background:#fff;color:var(--murekkep)}
+.talep-kutu textarea{resize:vertical}
+.talep-kutu .dugme{border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--koyu);color:#fff}
+.talep-sonuc{margin:0;max-width:none;font-weight:600}.talep-sonuc:empty{display:none}
+@media(min-width:760px){.talep-kutu{grid-template-columns:1fr 1fr;padding:28px}.talep-not,.talep-kutu .dugme,.talep-sonuc{grid-column:1/-1}.talep-kutu .dugme{justify-self:start;min-width:220px}}
