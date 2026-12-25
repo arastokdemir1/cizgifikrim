@@ -59,7 +59,11 @@ export default function (eleventyConfig) {
   for (const f of KORUNAN_DOSYALAR) if (var_(f)) eleventyConfig.addPassthroughCopy({ [f]: f });
   if (var_(ESKI_VARLIKLAR)) eleventyConfig.addPassthroughCopy({ [ESKI_VARLIKLAR]: ESKI_VARLIKLAR });
   // Yeni site (24.12.2026): sayfalar src/sade/, dosyaları kök adrese src/sade-dosyalar/. İkisi de marka_yenileme/sade-site-yayinla.py ile üretilir.
-  for (const f of var_('src/sade-dosyalar') ? fs.readdirSync('src/sade-dosyalar') : []) eleventyConfig.addPassthroughCopy({ [`src/sade-dosyalar/${f}`]: f });
+  // *.11tydata.json yalnız derleme ayarıdır (ornek/ sayfalarını şablon sayma); çıktıya kopyalanmaz.
+  for (const f of var_('src/sade-dosyalar') ? fs.readdirSync('src/sade-dosyalar') : []) {
+    const alt = f === 'ornek' ? fs.readdirSync(`src/sade-dosyalar/${f}`).filter((a) => !a.endsWith('.11tydata.json')).map((a) => `${f}/${a}`) : [f];
+    for (const y of alt) eleventyConfig.addPassthroughCopy({ [`src/sade-dosyalar/${y}`]: y });
+  }
   if (var_('src/assets')) eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets/v1' });
 
   // Altyapı test sayfası yalnız ELEVENTY_FIXTURE=1 iken derlenir (aksi halde şablon hiç işlenmez: yan etki, örn. görsel üretimi, olmaz).
