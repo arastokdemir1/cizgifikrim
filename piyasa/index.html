@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PiyasApp — Arabacıların sosyal haritası</title>
-  <meta name="description" content="Arkadaşlarını haritada gör, selektörle selamlaş, konvoyla birlikte sür. Kokpit, telsiz, müzik ve garaj tek uygulamada. iPhone için ücretsiz.">
+  <title>PiyasApp: Piyasa cebinde</title>
+  <meta name="description" content="Arkadaşlarını arabalarıyla haritada gör, selektörle selamlaş, birlikte sür. Piksel, 3D ve Klasik: üç tarz. iPhone için.">
   <link rel="canonical" href="https://cizgifikrim.net/piyasa/">
   <meta name="apple-itunes-app" content="app-id=6786390358">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PiyasApp — Arabacıların sosyal haritası">
-  <meta property="og:description" content="Selektör, konvoy, telsiz, kokpit ve garaj. Piyasa artık cebinde.">
+  <meta property="og:title" content="PiyasApp: Piyasa cebinde">
+  <meta property="og:description" content="Ekibin haritada, arabasıyla sokakta.">
   <meta property="og:url" content="https://cizgifikrim.net/piyasa/">
-  <meta property="og:image" content="https://cizgifikrim.net/piyasa/assets/harita.jpg">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+  <meta property="og:image" content="https://cizgifikrim.net/piyasa/assets/v42-paylas.jpg">
+  <meta name="theme-color" content="#FFF7E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171A3D" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/ikon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/ikon.png">
   <link rel="preload" href="../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,28 +21,32 @@
     @font-face { font-family: "Hanken Grotesk"; src: url("../assets/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: "Hanken Grotesk"; src: url("../assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
+    /* Jersey 15: SIL Open Font License 1.1 */
+    @font-face { font-family: "Jersey 15"; src: url("assets/jersey15.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
     /* Uygulamanın Theme.swift jetonları (açık / koyu) */
     :root {
-      --zemin: #FFFFFF; --yuzey: #F4F4F1; --yuzey2: #E9E9E5; --cizgi: #E7E7E3;
-      --murekkep: #111111; --metin2: #5F5F5F; --murekkep-ustu: #FFFFFF;
-      --sari: #FFD200; --sari-ustu: #111111; --mavi: #0B5FFF; --kirmizi: #E8202F; --yesil: #16A34A;
-      --golge: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08);
-      --golge-buyuk: 0 2px 6px rgba(0,0,0,.06), 0 30px 80px rgba(0,0,0,.16);
-      --cam: rgba(255,255,255,.72);
-      --r-s: 12px; --r-m: 20px; --r-l: 32px;
+      --zemin: #FFF7E6; --yuzey: #FCEBCB; --yuzey2: #F3DCB0; --cizgi: #E6CF9F;
+      --murekkep: #242A5E; --metin2: #555A80; --murekkep-ustu: #FFF7E6;
+      --sari: #FFD200; --sari-ustu: #171A3D; --mavi: #242A5E; --kirmizi: #CF4126; --yesil: #2F6B4F;
+      --golge: 3px 3px 0 rgba(36,42,94,.22);
+      --golge-buyuk: 8px 8px 0 rgba(36,42,94,.22);
+      --cam: rgba(255,247,230,.9);
+      --r-s: 4px; --r-m: 6px; --r-l: 8px;
       --kenar: max(20px, env(safe-area-inset-left));
       --gen: 1120px;
       --yay: cubic-bezier(.2, .8, .2, 1);        /* sönümlü yay, taşmasız */
+      --baslik: "Jersey 15", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
       --gostr: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --zemin: #0B0B0C; --yuzey: #18181B; --yuzey2: #232327; --cizgi: #2E2E33;
-        --murekkep: #F5F5F4; --metin2: #A1A1AA; --murekkep-ustu: #0B0B0C;
-        --golge: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.4);
-        --golge-buyuk: 0 2px 6px rgba(0,0,0,.4), 0 30px 80px rgba(0,0,0,.6);
-        --cam: rgba(11,11,12,.7);
+        --zemin: #171A3D; --yuzey: #242A5E; --yuzey2: #333A78; --cizgi: #3D4484;
+        --murekkep: #FCEBCB; --metin2: #C3BFCB; --murekkep-ustu: #171A3D; --mavi: #F3B431; --yesil: #5FB48A; --kirmizi: #EE6A4E;
+        --golge: 3px 3px 0 rgba(0,0,0,.45);
+        --golge-buyuk: 8px 8px 0 rgba(0,0,0,.4);
+        --cam: rgba(23,26,61,.92);
         color-scheme: dark;
       }
     }
@@ -286,6 +290,40 @@
     @media (prefers-reduced-transparency: reduce) {
       .ustcubuk.kaydi, .bant { background: var(--zemin); -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
+
+    /* 4.2 Piksel */
+    h1, h2, .marka, .son-kutu h2 { font-family: var(--baslik); font-weight: 400; letter-spacing: 0; }
+    h1 { font-size: clamp(3.6rem, 9vw, 7rem); line-height: .86; }
+    h2 { font-size: clamp(2.5rem, 5.6vw, 4.2rem); line-height: .94; }
+    .marka { font-size: 1.6rem; }
+    .dugme, .serit a, .kitle, .kitle button, .kitle .kayan, .sekmeler button, .bant, .menu a { border-radius: 6px; }
+    .dugme { box-shadow: 3px 3px 0 rgba(23,26,61,.35); }
+    .dugme-sari { box-shadow: 3px 3px 0 #171A3D; }
+    .dugme:active, .dugme.basili { transform: translate(3px, 3px); box-shadow: none; }
+    .maddeler .ik, .kutu .ik, .bant .ik, .adim .no { border-radius: 4px; }
+    .ustcubuk { background: var(--zemin); }
+    .kahraman { background: linear-gradient(90deg, rgba(23,26,61,.94) 0%, rgba(23,26,61,.72) 45%, rgba(23,26,61,.1) 100%), url("assets/v42-sehir.webp") center / cover; color: #FCEBCB; }
+    .kahraman .ust, .kahraman .giris, .kahraman .kucuknot { color: #F0E2C8; }
+    .kahraman mark::after { background: #FFD200; }
+    .kahraman .dugme-koyu { background: #FFD200; color: #171A3D; }
+    .kahraman .dugme-hafif { background: #FCEBCB; color: #242A5E; }
+    .kahraman .bant { background: #FCEBCB; color: #242A5E; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .kahraman .bant small { color: #555A80; }
+    @media (max-width: 860px) { .kahraman { background: linear-gradient(180deg, rgba(23,26,61,.94) 0%, rgba(23,26,61,.8) 45%, rgba(23,26,61,.2) 100%), url("assets/v42-sehir.webp") center / cover; } }
+    .serit { padding-top: 1.75rem; }
+    .tarz-sec { grid-template-columns: repeat(2, 1fr); width: min(300px, 100%); margin-top: 1.75rem; }
+    .tarz-sec .kayan { width: calc((100% - 8px) / 2); transition: transform .25s var(--yay); }
+    .tarz-sahne .telefon { display: grid; }
+    .tarz-sahne .telefon img { grid-area: 1 / 1; min-height: 0; }
+    .tarz-sahne .telefon img + img { opacity: 0; transition: opacity .3s; }
+    .tarz-sahne.uc .telefon img + img { opacity: 1; }
+    .cift { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
+    .cift > div { display: grid; gap: 2rem; align-content: start; }
+    .cift .giris { margin-top: 1rem; }
+    @media (max-width: 760px) { .cift { grid-template-columns: 1fr; gap: 4.5rem; } }
+    .kutu { background: var(--yuzey); } .kutu .ik { background: var(--zemin); }
+    @media (prefers-reduced-motion: reduce) { .selektor-bant { opacity: 0; transform: translate(-50%, 0); } .selektor-bant.gorundu { opacity: 1; } }
+    @media (max-width: 420px) { .kahraman .bant { font-size: .8rem; } }
   </style>
 </head>
 <body>
@@ -297,7 +335,6 @@
     <symbol id="s-konvoy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 17h2m4 0h6m4 0h2M5 17V12l2-4h10l2 4v5M5 12h14M7.5 17a1.5 1.5 0 1 0 0 .01M16.5 17a1.5 1.5 0 1 0 0 .01"/></symbol>
     <symbol id="s-kesis" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V12c0-3 2-5 5-5h9m0 0-3-3m3 3-3 3M19 21v-5c0-2-1.5-3.5-3.5-3.5H11"/></symbol>
     <symbol id="s-telsiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm1-4 3 4M9 12h6M9 16h6"/></symbol>
-    <symbol id="s-muzik" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></symbol>
     <symbol id="s-kokpit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-9-3h6m6 0h6m-9 3v6"/></symbol>
     <symbol id="s-garaj" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10 12 4l9 6v10H3V10Zm4 10v-6h10v6M7 17h10"/></symbol>
     <symbol id="s-qr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/></symbol>
@@ -329,18 +366,18 @@
       <div class="sar">
         <div class="metin">
           <p class="ust">Arabacıların sosyal haritası</p>
-          <h1 id="baslik" style="margin-top:1rem">Piyasa artık <mark>cebinde.</mark></h1>
-          <p class="giris">Arkadaşlarını haritada gör, selektörle selamlaş, konvoyla birlikte sür. Kokpit, telsiz, müzik ve garajın tek uygulamada.</p>
+          <h1 id="baslik" style="margin-top:1rem">Piyasa <mark>cebinde.</mark></h1>
+          <p class="giris">Arkadaşlarını arabalarıyla haritada gör, selektörle selamlaş, birlikte sür.</p>
           <div class="eylemler">
             <a class="dugme dugme-koyu" href="https://apps.apple.com/tr/app/piyasapp/id6786390358" data-indir>
               <svg aria-hidden="true"><use href="#s-indir"/></svg>App Store'dan indir
             </a>
             <a class="dugme dugme-hafif" href="#rehber">Nasıl kullanılır</a>
           </div>
-          <p class="kucuknot">iPhone için ücretsiz. Konumun varsayılan olarak kapalı.</p>
+          <p class="kucuknot">Yeni görünüm 4.2 sürümüyle geliyor. iPhone için ücretsiz, konumun başta kapalı.</p>
         </div>
         <div class="sahne" id="kahramanSahne">
-          <div class="telefon"><img src="assets/harita.jpg" alt="PiyasApp harita ekranı: arkadaşların arabaları haritada" width="640" height="1385" fetchpriority="high"></div>
+          <div class="telefon"><img src="assets/v42-p-h22.webp" alt="PiyasApp piksel haritası: arkadaşların arabaları sokakta" width="640" height="1391" fetchpriority="high"></div>
           <div class="bant b1"><span class="ik" style="background:var(--sari);color:var(--sari-ustu)"><svg><use href="#s-fener"/></svg></span><span>Mert selektör yaptı<small>Geri yak</small></span></div>
           <div class="bant b2"><span class="ik" style="background:var(--mavi);color:#fff"><svg><use href="#s-konvoy"/></svg></span><span>Gece Turu · 4 araç<small>Konvoy yolda</small></span></div>
           <div class="bant b3"><span class="ik" style="background:var(--yesil);color:#fff"><svg><use href="#s-kesis"/></svg></span><span>Yolun 3 sürücüyle kesişti<small>Bağdat Cd. civarı</small></span></div>
@@ -349,14 +386,45 @@
     </section>
 
     <nav class="serit" id="ozellikler" aria-label="Özellikler">
+      <a href="#tarz"><svg aria-hidden="true"><use href="#s-harita"/></svg>Üç tarz</a>
       <a href="#selektor"><svg aria-hidden="true"><use href="#s-fener"/></svg>Selektör</a>
       <a href="#kesistik"><svg aria-hidden="true"><use href="#s-kesis"/></svg>Yolda Kesiştik</a>
       <a href="#kokpit"><svg aria-hidden="true"><use href="#s-konvoy"/></svg>Konvoy</a>
       <a href="#kokpit"><svg aria-hidden="true"><use href="#s-telsiz"/></svg>Telsiz</a>
       <a href="#garaj"><svg aria-hidden="true"><use href="#s-garaj"/></svg>Garaj</a>
-      <a href="#sohbet"><svg aria-hidden="true"><use href="#s-muzik"/></svg>Müzik</a>
+      <a href="#kapisma"><svg aria-hidden="true"><use href="#s-kesis"/></svg>Kapışma</a>
       <a href="#konum"><svg aria-hidden="true"><use href="#s-harita"/></svg>Konumun</a>
     </nav>
+
+    <!-- ÜÇ TARZ -->
+    <section class="bolum" id="tarz" aria-labelledby="tarz-b">
+      <div class="sar ikili">
+        <div class="metin belir">
+          <p class="ust">Üç tarz</p>
+          <h2 id="tarz-b">Aynı uygulama, bambaşka yüz.</h2>
+          <p class="giris">Piksel, 3D ya da Klasik. Harita, garaj, kokpit ve sohbet seçtiğin tarza bürünür. İstediğin an değiştir.</p>
+          <div class="kitle tarz-sec" role="radiogroup" aria-label="Tarzı dene" id="tarzSec"><span class="kayan" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true">Piksel</button><button type="button" role="radio" aria-checked="false" tabindex="-1">3D</button></div>
+        </div>
+        <div class="belir tarz-sahne" id="tarzSahne"><div class="telefon"><img src="assets/v42-p-garaj.webp" alt="Garaj, Piksel tarzda" width="640" height="1391"><img src="assets/v42-u-garaj.webp" alt="Garaj, 3D tarzda" width="640" height="1391"></div></div>
+      </div>
+    </section>
+
+    <!-- HARİTADA PAYLAŞ -->
+    <section class="bolum ton" id="paylas" aria-labelledby="paylas-b">
+      <div class="sar ikili ters">
+        <div class="metin belir">
+          <p class="ust">Harita</p>
+          <h2 id="paylas-b">Şehir üç boyutlu. Ekibin sokakta.</h2>
+          <p class="giris">Kendi haritamız bütün Türkiye'yi kapsar. Bulunduğun yere fotoğraf ya da video bırak, 24 saat haritada kalsın.</p>
+          <ul class="maddeler">
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-harita"/></svg></span><div><b>Kimler görsün</b><span>Herkes ya da yalnız arkadaşların. Göndermeden önce seçersin.</span></div></li>
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-kalkan"/></svg></span><div><b>Önce bulanık</b><span>Haritada bulanık küçük resim durur. Dokunan tamamını görür.</span></div></li>
+          </ul>
+        </div>
+        <div class="belir"><div class="telefon"><img src="assets/v42-u-h22.webp" alt="3D haritada arkadaşlar ve paylaşılan bir fotoğraf" width="640" height="1391" loading="lazy"></div></div>
+      </div>
+    </section>
 
     <!-- SELEKTÖR -->
     <section class="bolum" id="selektor" aria-labelledby="selektor-b">
@@ -364,7 +432,7 @@
         <div class="metin belir">
           <p class="ust">Selektör</p>
           <h2 id="selektor-b">Piyasanın selamı, bir dokunuşta.</h2>
-          <p class="giris">Haritada gördüğün bir sürücüye selektör yap. Onun ekranında farlar iki kez yanıp söner, telefonu titrer. İkiniz de yaptıysanız telsize ya da sohbete geçersiniz.</p>
+          <p class="giris">Haritada gördüğün bir sürücüye selektör yap. Onun ekranında farlar iki kez yanıp söner. İkiniz de yaptıysanız telsize ya da sohbete geçersiniz.</p>
           <div class="selektor-kontrol">
             <button class="dugme dugme-sari" id="selektorDugme" type="button"><svg aria-hidden="true"><use href="#s-fener"/></svg>Selektör yak</button>
             <p class="surus-uyari">Araç hareket hâlindeyken selektör gönderilemez. Yolcuysan "Yolcuyum"u açman yeter.</p>
@@ -372,7 +440,7 @@
         </div>
         <div class="selektor-sahne belir">
           <div class="telefon">
-            <img src="assets/harita-gece.jpg" alt="" width="640" height="1385" loading="lazy">
+            <img src="assets/v42-p-h22.webp" alt="" width="640" height="1391" loading="lazy">
             <div class="far" id="far" aria-hidden="true"></div>
           </div>
           <div class="bant selektor-bant" id="selektorBant" role="status" aria-live="polite"><span class="ik" style="background:var(--sari);color:var(--sari-ustu)"><svg><use href="#s-fener"/></svg></span><span>Deniz selektör yaptı<small>Geri yak</small></span></div>
@@ -380,8 +448,16 @@
       </div>
     </section>
 
+    <!-- KAPIŞMA + GÖRDÜM -->
+    <section class="bolum ton" id="kapisma" aria-label="Kapışma ve Gördüm">
+      <div class="sar cift">
+        <div class="belir"><div><p class="ust">Kapışma</p><h2 style="margin-top:.9rem">İki araba. Tek seçim.</h2><p class="giris">İki araba yarışır. Beğendiğine dokun, oyun sayılsın. Yeni Kapışma 21:00'de başlar.</p></div><div class="telefon"><img src="assets/v42-p-kapisma.webp" alt="Kapışma ekranı: iki araba yan yana" width="640" height="1391" loading="lazy"></div></div>
+        <div class="belir"><div><p class="ust">Gördüm</p><h2 style="margin-top:.9rem">Bu kimin arabası?</h2><p class="giris">Yolda beğendiğin arabayı paylaş. Plaka ve yüzler telefonunda aranıp kapatılır, göndermeden önce sen kontrol edersin.</p></div><div class="telefon"><img src="assets/v42-p-gordum.webp" alt="Gördüm ekranı: yolda görülen bir araba" width="640" height="1391" loading="lazy"></div></div>
+      </div>
+    </section>
+
     <!-- YOLDA KESİŞTİK -->
-    <section class="bolum ton" id="kesistik" aria-labelledby="kesistik-b">
+    <section class="bolum" id="kesistik" aria-labelledby="kesistik-b">
       <div class="sar ikili ters">
         <div class="metin belir">
           <p class="ust">Yolda Kesiştik</p>
@@ -406,25 +482,24 @@
     </section>
 
     <!-- KOKPİT, KONVOY, TELSİZ -->
-    <section class="bolum" id="kokpit" aria-labelledby="kokpit-b">
+    <section class="bolum ton" id="kokpit" aria-labelledby="kokpit-b">
       <div class="sar ikili">
         <div class="metin belir">
           <p class="ust">Kokpit</p>
           <h2 id="kokpit-b">Konvoyu kur, telsizi aç, yola çık.</h2>
-          <p class="giris">Kokpit sürüş ekranın. Hızın, yolculuğun ve konvoyun tek bakışta. Sürüşte her şey büyür, yazı gerekmez.</p>
+          <p class="giris">Kokpit sade bir sürüş ekranı. Telsiz, konvoy, cama yansıtma ve flaşör tek dokunuşta.</p>
           <ul class="maddeler">
             <li><span class="ik"><svg aria-hidden="true"><use href="#s-konvoy"/></svg></span><div><b>Konvoy</b><span>8 araca kadar. Arkadaşlarını çağır ya da QR okut. Ortak hedef, herkes aynı haritada.</span></div></li>
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-telsiz"/></svg></span><div><b>Telsiz</b><span>Bas, konuş. Konvoy kurulunca telsiz kendiliğinden bağlanır.</span></div></li>
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-muzik"/></svg></span><div><b>Konvoy DJ'i</b><span>DJ çaldığını paylaşır, herkes tek dokunuşla aynı parçayı açar.</span></div></li>
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-ara"/></svg></span><div><b>Arama ve yol tarifi <span class="yeni">Yeni</span></b><span>Bir yere dokun, kartı açılsın. Yol tarifini başlat, Kokpit seni sesle götürsün.</span></div></li>
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-telsiz"/></svg></span><div><b>Telsiz</b><span>Basılı tut, konuş. Telsizli konvoyda kendiliğinden bağlanır, ses kaydedilmez.</span></div></li>
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-ara"/></svg></span><div><b>Arama ve yol tarifi</b><span>Bir yere dokun, kartı açılsın. Yol tarifini başlat, Kokpit seni sesle götürsün.</span></div></li>
           </ul>
         </div>
-        <div class="belir"><div class="telefon"><img src="assets/kokpit.jpg" alt="Kokpit ekranı: harita, haftanın yolculukları ve Sürüşe başla düğmesi" width="640" height="1385" loading="lazy"></div></div>
+        <div class="belir"><div class="telefon"><img src="assets/v42-u-kokpit.webp" alt="Kokpit ekranı: Telsiz, Konvoy, Cama yansıt ve Sürüşe başla" width="640" height="1391" loading="lazy"></div></div>
       </div>
     </section>
 
     <!-- GARAJ + QR ÇIKARTMA -->
-    <section class="bolum ton" id="garaj" aria-labelledby="garaj-b">
+    <section class="bolum" id="garaj" aria-labelledby="garaj-b">
       <div class="sar ikili ters">
         <div class="metin belir">
           <p class="ust">Garaj</p>
@@ -432,35 +507,34 @@
           <p class="giris">Araçlarını ekle: marka, model, güç, fotoğraf. Sonra kendi çıkartmanı oluştur. Trafikte, otoparkta QR'ı okutan seni PiyasApp'te bulur.</p>
           <ul class="maddeler">
             <li><span class="ik"><svg aria-hidden="true"><use href="#s-qr"/></svg></span><div><b>Üç şablon</b><span>Yuvarlak, cam şeridi, plaka altı. Baskıya hazır, yüksek çözünürlüklü.</span></div></li>
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-garaj"/></svg></span><div><b>Kendi garajın</b><span>Ana aracını seç, beğenileri gör, arkadaşlarının garajını gez.</span></div></li>
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-garaj"/></svg></span><div><b>Kendi garajın</b><span>Arabaların kendi sayfasında. Araba kartını tarzına göre paylaş.</span></div></li>
           </ul>
           <div class="cikartma" aria-label="Örnek PiyasApp çıkartması">
             <div class="cikartma-ic"><small>Beni PiyasApp'te bul</small><img src="assets/qr.png" alt="Örnek QR kodu" width="232" height="232" loading="lazy"><b>@piyasapp</b></div>
           </div>
         </div>
-        <div class="belir"><div class="telefon"><img src="assets/garaj.jpg" alt="Garaj ekranı: araç kartları ve Çıkartmamı oluştur düğmesi" width="640" height="1385" loading="lazy"></div></div>
+        <div class="belir"><div class="telefon"><img src="assets/v42-p-garaj.webp" alt="Garaj ekranı: araç kartları" width="640" height="1391" loading="lazy"></div></div>
       </div>
     </section>
 
     <!-- SOHBET + MÜZİK + YOLCULUKLAR -->
-    <section class="bolum" id="sohbet" aria-labelledby="sohbet-b">
+    <section class="bolum ton" id="sohbet" aria-labelledby="sohbet-b">
       <div class="sar ikili">
         <div class="metin belir">
-          <p class="ust">Sohbet ve müzik</p>
-          <h2 id="sohbet-b">Listeni paylaş, rotanı göster.</h2>
-          <p class="giris">Sohbette yazmanın ötesine geç: çalma listeni, yolculuğunu, Shorts videolarını gönder. Spotify ya da YouTube Music bağlantısını yapıştır, liste PiyasApp'e gelsin.</p>
+          <p class="ust">Sohbet</p>
+          <h2 id="sohbet-b">Akşamın planı burada çıkar.</h2>
+          <p class="giris">Fotoğrafı, rotayı ve yeri aynı sohbette paylaş. Çek, kişiyi seç, gönder.</p>
           <ul class="maddeler">
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-muzik"/></svg></span><div><b>Müzik</b><span>Listeni içe aktar ve çal. Müzik sayfasından çıkınca küçük pencerede sürer; sohbette arkadaşına gönder.</span></div></li>
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-direksiyon"/></svg></span><div><b>Yolculuklar</b><span>Her yolculuk ayrı renkte, en yüksek hızıyla. Telefonunda kalır, bir hafta sonra silinir. Kaydı istediğin an kapat.</span></div></li>
-            <li><span class="ik"><svg aria-hidden="true"><use href="#s-sohbet"/></svg></span><div><b>Sohbet</b><span>Fotoğraf, tek görüntülük fotoğraf, video ve kartlar.</span></div></li>
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-sohbet"/></svg></span><div><b>Hikâye</b><span>24 saat sürer. Arabayı ve sahibini etiketle, kimin gördüğünü yalnız sen gör.</span></div></li>
+            <li><span class="ik"><svg aria-hidden="true"><use href="#s-direksiyon"/></svg></span><div><b>Yolculuklar</b><span>Sen paylaşmadıkça telefonunda kalır, bir hafta sonra silinir. Kayıt başta kapalıdır.</span></div></li>
           </ul>
         </div>
-        <div class="belir"><div class="telefon"><img src="assets/sohbet.jpg" alt="Sohbet ekranı: çalma listesi ve yolculuk kartları" width="640" height="1385" loading="lazy"></div></div>
+        <div class="belir"><div class="telefon"><img src="assets/v42-p-sohbet.webp" alt="Sohbet ekranı: mesajlar, fotoğraf ve paylaşılan rota" width="640" height="1391" loading="lazy"></div></div>
       </div>
     </section>
 
     <!-- KONUMUN -->
-    <section class="bolum ton" id="konum" aria-labelledby="konum-b">
+    <section class="bolum" id="konum" aria-labelledby="konum-b">
       <div class="sar">
         <div class="ikili">
           <div class="metin belir">
@@ -488,15 +562,15 @@
           </div>
         </div>
         <div class="izgara">
-          <div class="kutu belir"><span class="ik"><svg aria-hidden="true"><use href="#s-direksiyon"/></svg></span><h3>Sürerken güvenli</h3><p>Hız 10 km/s'i geçince yazı girişi kapanır, düğmeler büyür. Selektör yalnız dururken ya da yolcuyken.</p></div>
+          <div class="kutu belir"><span class="ik"><svg aria-hidden="true"><use href="#s-direksiyon"/></svg></span><h3>Sürerken güvenli</h3><p>Kokpit'te sürerken yazı girişi kapanır, selektör gönderilmez. Yolcuysan "Yolcuyum"u açarsın.</p></div>
           <div class="kutu belir"><span class="ik"><svg aria-hidden="true"><use href="#s-kalkan"/></svg></span><h3>Engelle, bildir</h3><p>Rahatsız eden olursa tek dokunuşla engelle. Engellediğin kişi seni haritada da görmez.</p></div>
-          <div class="kutu belir"><span class="ik"><svg aria-hidden="true"><use href="#s-cop"/></svg></span><h3>Verin senin</h3><p>Yolculuklar telefonunda kalır. Hesabını uygulamadan istediğin an silebilirsin.</p></div>
+          <div class="kutu belir"><span class="ik"><svg aria-hidden="true"><use href="#s-cop"/></svg></span><h3>Verin senin</h3><p>Yolculukların, sen paylaşmadıkça telefonunda kalır. Hesabını uygulamadan istediğin an silebilirsin.</p></div>
         </div>
       </div>
     </section>
 
     <!-- REHBER -->
-    <section class="bolum" id="rehber" aria-labelledby="rehber-b">
+    <section class="bolum ton" id="rehber" aria-labelledby="rehber-b">
       <div class="sar">
         <div class="rehber-ust belir">
           <p class="ust">Rehber</p>
@@ -509,16 +583,17 @@
     </section>
 
     <!-- SSS -->
-    <section class="bolum ton" id="sss" aria-labelledby="sss-b">
+    <section class="bolum" id="sss" aria-labelledby="sss-b">
       <div class="sar">
         <p class="ust belir">Sorular</p>
         <h2 id="sss-b" class="belir" style="margin-top:.9rem">Merak ettiklerin.</h2>
         <div class="sss belir">
-          <details><summary>PiyasApp ücretli mi?</summary><p>Hayır. İndirmesi ve bütün temel özellikleri ücretsiz. Hediye göndermek ya da öne çıkmak gibi birkaç ekstra jetonla çalışır.</p></details>
+          <details><summary>PiyasApp ücretli mi?</summary><p>Hayır. İndirmesi ve bütün temel özellikleri ücretsiz. Hediye göndermek ya da öne çıkmak gibi birkaç ekstra jetonla çalışır. Jeton kazanabilir ya da satın alabilirsin.</p></details>
           <details><summary>Konumumu kimler görür?</summary><p>Sen ne seçersen: Kapalı, Arkadaşlar ya da Herkes. Yeni hesaplarda konum kapalı başlar. Arkadaşların, birbirinizi takip ettiğiniz kişilerdir.</p></details>
-          <details><summary>Sürerken kullanmak güvenli mi?</summary><p>Kokpit sürüş için tasarlandı: büyük düğmeler, yazı yok, sesli yol tarifi. Yine de telefonu araç tutucuya tak, gözün yolda olsun. Selektör araç hareket hâlindeyken gönderilmez.</p></details>
+          <details><summary>Sürerken kullanmak güvenli mi?</summary><p>Kokpit sade ve büyük düğmeli, yol tarifini sesle söyler. Telefonu sürerken eline alma, araç tutucuya tak. Selektör araç hareket hâlindeyken gönderilmez.</p></details>
+          <details><summary>Kimler kullanabilir?</summary><p>PiyasApp 18 yaş ve üzeri içindir.</p></details>
           <details><summary>Android'de var mı?</summary><p>Şimdilik yalnız iPhone'da.</p></details>
-          <details><summary>Yolculuklarım nerede saklanıyor?</summary><p>Telefonunda. Haritada en fazla bir hafta görünür, sonra silinir. Kaydı ve paylaşımı ayarlardan kapatabilirsin.</p></details>
+          <details><summary>Yolculuklarım nerede saklanıyor?</summary><p>Telefonunda, bir hafta. Arkadaşlarınla paylaşmayı açarsan rotanın kısaltılmış hali onlara da gider. İkisini de ayarlardan kapatabilirsin.</p></details>
           <details><summary>Hesabımı nasıl silerim?</summary><p>Profil → Ayarlar → Hesabı sil. Bütün verilerin silinir. Ayrıntılar <a href="privacy.html">gizlilik politikasında</a>.</p></details>
         </div>
       </div>
@@ -546,6 +621,7 @@
       <span>© 2026 PiyasApp · Bir <a href="../tr/index.html">CizgiFikrim</a> ürünü</span>
       <nav aria-label="Alt bağlantılar"><a href="privacy.html">Gizlilik</a><a href="terms.html">Koşullar</a><a href="support.html">Destek</a><a href="mailto:dovicinshop@gmail.com">İletişim</a></nav>
     </div>
+    <div class="sar" style="margin-top:1rem;font-size:.8rem;justify-content:flex-start"><span>Harita: © <a href="https://www.openstreetmap.org/copyright" style="text-decoration:underline">OpenStreetMap</a>, <a href="https://protomaps.com" style="text-decoration:underline">Protomaps</a>. Görüntülerdeki kişiler örnektir.</span></div>
   </footer>
 
   <script>
@@ -584,6 +660,15 @@
       document.querySelectorAll(".dugme.basili").forEach((d) => d.classList.remove("basili")), true));
 
     const titret = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} };
+
+    /* Üç tarz: Piksel / 3D */
+    const tarz = document.getElementById("tarzSec"), tarzSahne = document.getElementById("tarzSahne");
+    const tarzSec = (i, odakla) => {
+      [...tarz.querySelectorAll("button")].forEach((b, j) => { b.setAttribute("aria-checked", j === i); b.tabIndex = j === i ? 0 : -1; if (j === i && odakla) b.focus(); });
+      tarz.querySelector(".kayan").style.transform = `translateX(${i * 100}%)`; tarzSahne.classList.toggle("uc", i === 1);
+    };
+    tarz.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) tarzSec([...tarz.querySelectorAll("button")].indexOf(b)); });
+    tarz.addEventListener("keydown", (e) => { if (/^Arrow/.test(e.key)) { e.preventDefault(); tarzSec(tarzSahne.classList.contains("uc") ? 0 : 1, true); } });
 
     /* Selektör demosu */
     const far = document.getElementById("far"), fbant = document.getElementById("selektorBant");
@@ -723,146 +808,356 @@
 
     /* Rehber */
     const REHBER = [
-      { ad: "Başla", adimlar: [
-        ["İndir ve giriş yap", "E-posta adresine gelen 6 haneli kodla saniyeler içinde girersin."],
-        ["Garajını kur", "Profil → Garajım → Aracını ekle. Marka, model, yıl ve bir fotoğraf yeter."],
-        ["Konumunu seç", "Harita'daki Konumun düğmesi: Kapalı, Arkadaşlar ya da Herkes. Başta Kapalı gelir; sen seçmedikçe kimse seni göremez."],
-        ["Arkadaşlarını ekle", "Kullanıcı adıyla ara ya da çıkartmandaki QR'ı okut."] ] },
-      { ad: "Piyasaya Giriş", adimlar: [
-        ["Bu gece piyasa nerede?", "Haritada sol üstteki sarı Piyasa düğmesi caddeleri ve canlı yoğunluğu listeler; haritada da caddeler yoğunluğa göre parlar. Bir cadde etiketine dokununca cadde kartı açılır: yoğunluk, bu gece girenler, yol tarifi."],
-        ["Piyasaya gir", "Konumun Herkes ve Piyasaya Giriş anonsu açıkken bir piyasa caddesine girince orada olan PiyasApp'lilere kartın düşer: araç, çaldığın şarkı, istersen gaz sesin. Sende Piyasaya girdin · cadde · N kişi gördü yazar."],
-        ["Kart gelince", "Duruyorsan tam kart açılır: gaz sesini ▶︎ ile dinle, Selektör yak. Sürerken yalnızca 4 saniyelik, dokunulmaz bir bant görünür; ses çalmaz."],
-        ["Gaz sesin", "Garajım → araç → Gaz sesi: en çok 5 sn kaydet, dinle, kaydet ya da sil. Kendiliğinden çalmaz, kartta ▶︎ ile çalar."],
-        ["Gizlilik", "Konumun Kapalı iken kart ne gider ne gelir. Arkadaşlar'da anonsu açarsan yalnız karşılıklı arkadaşların görür. Hızın hiçbir yerde gösterilmez; sayılar anonimdir, 3'ün altı birkaç araç diye görünür. Engellediklerin kartını görmezsin."],
-        ["Sınırlar", "Giriş yalnız PiyasApp açıkken algılanır. Aynı caddeye 30 dakikada bir giriş yapılır. Şimdilik 4 cadde var: Bağdat (İstanbul), Kordon (İzmir), Tunalı Hilmi (Ankara), Konyaaltı (Antalya). Anons tercihi Ayarlar → Gizlilik'te."] ] },
-      { ad: "Kamera ve fotoğraf", adimlar: [
-        ["Kamerayı aç", "Üst bardaki kamera düğmesi. Sohbet listesinde bir kişinin satırındaki kamera o kişi seçili açılır; Keşfet'teki + ise Hikâyem seçili açar."],
-        ["Çek, seç, gönder", "Fotoğrafı çek, alttaki baloncuktan Hikâyem'i ya da bir kişiyi seç, gönder okuna bas: üç dokunuş. Deklanşörün üstündeki Son fotoğrafların şeridinden galerinden de seçebilirsin; fotoğraf izni şeride dokununca sorulur."],
-        ["Video, yazı, tek görüntülük", "Deklanşöre basılı tut: video. Basılıyken yukarı sürükle: yakınlaş, sağa kaydır: kilitle. Yazı eklemek için ekrana dokun. Tek görüntülük açıksa karşı taraf bir kez görür."],
-        ["Kişi ve araç etiketle", "Hikâye için düzenleyicide @ düğmesi: Kişiler ya da Araçlar sekmesinden seç. Etiket çıkartma olarak medyanın üstünde belirir; parmağınla istediğin yere sürükle, silmek için çöp kutusuna bırak. Bir hikâyede en çok 5 araç etiketlenir. Kendi araçlarını ve arkadaşlarının araçlarını etiketleyebilirsin; plaka hiçbir yerde görünmez. Etiketler yalnız Hikâye'de görünür. Hikâyeyi izleyen araç çıkartmasına dokununca aracın kartı açılır. Aracın etiketlendiyse karttan Etiketi kaldır ile çıkarabilirsin."],
-        ["Arka planda gider", "Üstte Gönderiliyor, bitince Gönderildi ✓ yazar. Hata olursa Tekrar dene çıkar, fotoğrafın kaybolmaz. Sohbetteki galeri düğmesinden seçtiğin fotoğraf hemen gönderilir."] ] },
-      { ad: "Harita", adimlar: [
-        ["Arkadaşların ve arabaları", "Haritada arkadaşlarını kendi araç işaretleriyle görürsün."],
-        ["Alt panel", "Arkadaşlar, Yakındakiler, Yolculuklarım ve (kesişme varsa) Kesişmeler. Yukarı çek, büyüsün."],
-        ["Bir yere dokun", "Yerin kartı açılır: yol tarifi al, konvoy hedefi yap ya da paylaş."],
-        ["Ara", "Üstteki Nereye? çubuğuna yaz ya da benzinlik, şarj, otopark kısayollarına dokun."],
-        ["Sağ üstteki ⋯", "Nasıl kullanılır, Bildirimler, Buluşma, Mekân, Bu haftanın yüzleri, Müzik ve Ayarlar buradan açılır. Buluşma, Mekân ve Bu haftanın yüzleri açıksa görünür."] ] },
-      { ad: "Konumun", adimlar: [
-        ["Kapalı", "Kimse seni haritada göremez; konumun sunucudan silinir, Piyasaya Giriş kartı da gitmez ve gelmez. Başlangıçta böyledir."],
-        ["Arkadaşlar", "Yalnız karşılıklı takipleştiğin arkadaşların seni görür."],
-        ["Herkes", "Yakındaki herkes seni Harita'da ve Yakındakiler'de görür."],
-        ["Nereden değişir", "Harita'daki Konumun düğmesinden ya da Ayarlar → Gizlilik → Konumun. Konum izni kapalıysa önce izin istenir."],
-        ["Ne zaman paylaşılır", "Konum yalnız uygulama açıkken paylaşılır. Uygulamayı kapatınca birkaç dakika içinde haritadan düşersin."],
-        ["Konvoyda", "Konvoydayken konumun yalnız konvoy üyelerine gider; bu, Konumun ayarından bağımsızdır."] ] },
-      { ad: "Kokpit", adimlar: [
-        ["Sürüşe başla", "Kokpit'teki büyük düğmeye bas. Yolculuk kaydı açıksa PiyasApp sürüşünü kendiliğinden de algılar."],
-        ["Yol tarifi", "Harita'da seçtiğin yere Başlat de. Kokpit manevraları sesle söyler."],
-        ["Haritayla oyna", "Kaydır, yakınlaştır. Ortala'ya basınca ya da biraz bekleyince harita seni takibe döner."],
-        ["Sürerken", "Hız 10 km/s'i geçince yazı kapanır, her şey büyür. Konvoy kurmak, oda açmak ve selektör yakmak yavaşken yapılır."] ] },
-      { ad: "Yolculuklar", adimlar: [
-        ["Kaydı aç", "Yolculuk kaydı kapalı gelir. Kokpit'teki kayıt kapsülüne dokun, Sürüş ayarları'ndan Yolculuklarımı kaydet'i aç (Ayarlar → Gizlilik'ten de olur)."],
-        ["Kendiliğinden kayıt", "Kayıt açıkken sürüşün kendiliğinden kaydolur; yürüyüş ve 150 m'den kısa hareketler kaydedilmez. Her yolculuk ayrı renkte, en yüksek hızıyla görünür."],
-        ["Bir hafta", "Yolculuklar telefonunda kalır, bir hafta sonra silinir."],
-        ["Senin elinde", "Arkadaşlarımla paylaş açıksa karşılıklı arkadaşların rotanı 7 gün görür; başı ve sonu kırpılır. Yolculuk verilerimi sil ile hepsini silebilirsin."] ] },
-      { ad: "Konvoy", adimlar: [
-        ["Kur", "Kokpit'te Sürüş modunda sağdaki Konvoy düğmesine bas (yavaşken ve konvoyda değilken görünür). Bir ad ver, arkadaşlarını seç, istersen telsizi aç. En çok 8 araç."],
-        ["Çağır", "Arkadaşlarına davet gider. Yanındakilere QR'ı PiyasApp kamerasıyla okut ya da bağlantıyı paylaş. Davet 4 saat geçerli."],
-        ["Katıl", "Davet Kokpit'te kart olarak düşer: Katıl ya da Geç."],
-        ["Hedef ve DJ", "Ortak hedefi yalnız lider koyar. DJ PiyasApp'te YouTube çalarsa herkese yansır; diğerleri Çal'a basınca kendi oynatıcısında açar."],
-        ["Bitir", "Konvoy en çok 4 saat sürer; lider Konvoyu bitir diyebilir. Bitince özet kartı çıkar: rota, araç sayısı, km ve süre. Paylaş ya da Fotoğraflara kaydet."] ] },
-      { ad: "Telsiz", adimlar: [
-        ["Aç", "Kokpit → Telsiz. Buluşma telsizine (buluşmandan 6 saat önce açılır) katıl ya da Açık odalar'dan bir odaya gir."],
-        ["Oda aç", "Oda aç ile kendi odanı kur. Kimse kalmayınca oda kendiliğinden kapanır. Günde en çok 5 oda."],
-        ["Bas, konuş", "Büyük düğmeyi basılı tut, konuş, bırak. Mikrofon yalnız basılıyken açık; ses kaydedilmez."],
-        ["Konvoyda", "Konvoy telsizliyse telsiz kendiliğinden bağlanır, bitince kapanır."] ] },
-      { ad: "Müzik", adimlar: [
-        ["Müzik ekranı ve mini oynatıcı · Nereden açılır", "Alt çubukta Müzik sekmesi yok. Mini oynatıcıya dokun, ⋯ → Müzik'i seç ya da Kokpit'te Listeni aktar'a bas."],
-        ["Müzik ekranı ve mini oynatıcı · Tek sayfa", "Müzik ekranı sekmesiz, kaydırmalı tek sayfadır: Şimdi çalan, Listelerim, Çalma listeni içe aktar."],
-        ["Müzik ekranı ve mini oynatıcı · Mini oynatıcı", "Müzik çalarken sekme çubuğunun üstünde kapak, başlık, önceki · oynat/duraklat · sıradaki görünür; PiyasApp'te çalarken ince bir ilerleme çizgisi de çıkar. Dokununca Müzik ekranı açılır. Önceki ve sıradaki düğmeleri yalnız bir liste çalarken çıkar."],
-        ["Müzik ekranı ve mini oynatıcı · Tam oynatıcı", "Kapak (YouTube'da video), başlık ve sanatçı, sarma çubuğu (süre biliniyorsa), önceki · oynat · sıradaki, ses çizgisi ve ses çıkışı düğmesi. Ses çıkışından araç, AirPlay ya da kulaklığı seçersin."],
-        ["Sağlayıcılar · YouTube ve YouTube Music", "PiyasApp'te çalan tek şey gömülü YouTube oynatıcısıdır. Giriş ya da Premium gerekmez; YouTube ve YouTube Music video, liste ve kısa bağlantıları çalar. Oynat/duraklat, önceki, sonraki ve sarma çalışır; ses seviyesi telefonun sesidir."],
-        ["Sağlayıcılar · Spotify", "Bu sürümde Spotify hesabıyla giriş ve uzaktan kumanda yok. Spotify şarkısı (ve parçaları okunabilen liste ya da albüm) PiyasApp'te YouTube karşılığıyla çalar; Spotify hesabı ya da Premium gerekmez. Karşılık canlı ya da remix gibi farklı bir sürüm çıkabilir."],
-        ["Sağlayıcılar · Spotify'da bulunamazsa", "Şarkının YouTube karşılığı bulunamazsa Spotify'da aç seçeneği çıkar; Spotify uygulaması açılır ve PiyasApp'ten çıkılır. PiyasApp Spotify kitaplığını okumaz, Spotify kuyruğuna eklemez; Spotify'da kendin açtığın şarkıyı göremez ve kumanda edemez."],
-        ["Sağlayıcılar · Apple Music", "Müzik ekranında Apple Music kartı yok. Apple Music'ten tek şarkı bağlantısı: izin verildiyse PiyasApp'te çalar, değilse Apple Music açılır. Liste ve albüm parçaları çözülmez. Kitaplığını okumaz; yalnız Kitaplığıma ekle ile yeni liste yazar. Bu düğme yalnız Apple Music izni daha önce verilmişse görünür."],
-        ["Liste getirme · Bağlantı yapıştır", "Müzik ekranında Çalma listeni içe aktar'a gir, bağlantıyı yapıştır, Ekle'ye bas. Aktarmak çalmaz; liste Listelerim'e eklenir."],
-        ["Liste getirme · Paylaş menüsünden", "Başka uygulamada Paylaş → PiyasApp'e aktar de. PiyasApp öne gelince PiyasApp'e aktar ekranı çıkar; Listeye kaydet'e basarsın."],
-        ["Liste getirme · Hangi bağlantılar", "Spotify (şarkı, liste, albüm), YouTube ve YouTube Music (video, liste, kısa bağlantı, Shorts) ve Apple Music'ten tek şarkı. Başka siteler tanınmaz."],
-        ["Liste getirme · Sınırlar", "Parçaları okunamayan liste kart olarak kalır: Bu liste kart olarak paylaşıldı, parçaları aktarılmaz; kartta Spotify'da aç var. Kısa spotify.link bağlantıları açılmaz. Bir listede en çok 200 parça çalma bağlamına girer."],
-        ["Çalma sırası · Sıra nedir", "Sıra, aktif listenin çalan parçadan sonraki, geçilmemiş parçalarıdır. Ayrı bir kuyruk yok."],
-        ["Çalma sırası · Kart destesi", "Sağa kaydır: Çal (bu listeden zaten bir şey çalıyorsa Sırada kalsın). Sola kaydır: Geç. Yukarı kaydır: Sohbete at (yalnız Müzik ekranında). Karta dokun: hemen çal."],
-        ["Çalma sırası · Otomatik geçiş", "PiyasApp'te çalan parça bitince sıradakine geçer; açılmayan parça en çok 3 kez atlanır. Spotify ya da YouTube Music uygulamasında başlattığında otomatik ilerleme yok; Sonraki düğmesi komşu parçayı orada başlatır."],
-        ["Çalma sırası · Olmayanlar", "Sıraya tek şarkı ekleme, sürükleyerek sıralama ve listeden silme yok. Geç dediklerin uygulamayı kapatınca sıfırlanır."],
-        ["Yüzen video penceresi · Ne zaman çıkar", "PiyasApp'te YouTube çalarken Müzik ekranından ya da Kokpit Müzik'ten çıkınca küçük bir video penceresi müziği devralır. Spotify, Apple Music ve başka uygulamanın müziği için pencere yok."],
-        ["Yüzen video penceresi · Düğmeler", "Oynat/Duraklat · Müziği aç · Küçült · Kapat ve durdur. Küçült müziği duraklatır ve mini oynatıcıya iner; mini oynatıcıdan Oynat pencereyi geri getirir."],
-        ["Yüzen video penceresi · Taşıma", "Pencere dört köşeye yapışır; sürüklemeyi alttaki şeritten yaparsın. Boyutu değişmez. Sekmeden bağımsız görünür; Harita alt panelinin, navigasyon kartının, sekme çubuğunun ve klavyenin önünden kaçar."],
-        ["Yüzen video penceresi · Arka plan ve kilit", "Video görünür olmak zorunda: arka planda ve kilitli ekranda PiyasApp'teki YouTube durur, geri dönünce kaldığı yerden sürer. Çalarken ekran kendiliğinden kapanmaz; elle kilitlersen müzik durur."],
-        ["Kokpit ve sürüş · Müzik modu", "Kokpit'in üstündeki Sürüş · Telsiz · Müzik seçicisinden aç. Müzik çalıyorsa Müzik'in yanında yeşil nokta görünür. Navigasyon sürerken seçici gizlenir; Müzik ⋯ menüsünden açılır."],
-        ["Kokpit ve sürüş · Büyük düğmeler", "Kokpit Müzik her zaman büyük düzendir: oynat 88, önceki ve sonraki 64 punto. Aktif bir liste varsa altta tek satır Sıradaki kartı çıkar: sağa kaydır çal, sola kaydır geç. Hızla değişmez, hız kilidi de yok."],
-        ["Kokpit ve sürüş · Olmayanlar", "CarPlay ekranı, Siri ve sesli komut, müzik için Live Activity yok. Kokpit'te sarma çubuğu da yok."],
-        ["Konvoy DJ · DJ kim", "Konvoyda başta lider DJ'dir. Lider ya da o anki DJ, kartın ⋯ menüsünden DJ'i devret der; sürerken devredilemez."],
-        ["Konvoy DJ · Ne olur", "DJ PiyasApp'te yeni bir YouTube videosu çalınca diğerlerinin kartında DJ adı çalıyor yazar. Çal'a basan aynı videoyu kendi telefonunda baştan çalar. Birlikte, aynı anda dinleme (senkron) yok."],
-        ["Konvoy DJ · Sınırlar", "Spotify ya da YouTube Music uygulaması DJ olamaz; Spotify şarkısı PiyasApp'te YouTube karşılığıyla çalıyorsa yayına düşer. DJ kartı yalnız Kokpit Sürüş modunda görünür."],
-        ["Piyasaya Giriş ve Shorts · Çaldığın şarkı", "Piyasa caddesine girdiğin anda, o an çalan şarkı Sanatçı - Şarkı olarak karta tek sefer eklenir (80 karaktere kadar). Yalnız PiyasApp'in çaldığını bildirdiği şarkı gider; duraklatılmış ya da başka uygulamada başlattığın son şarkı gitmez. Müzik çalmıyorsa kart şarkısız gider. Sürerken gelen kısa bantta şarkı görünmez."],
-        ["Piyasaya Giriş ve Shorts · Gizlilik", "Ayrı bir şarkı ayarı yok; şarkı Piyasaya Giriş anonsuna bağlıdır. Anons kapalıysa ya da Konumun Kapalıysa kart hiç gitmez. Şarkıyı saklamanın tek yolu giriş anında müziği duraklatmak ya da çalmamaktır. Şarkı adı sunucuda 7 gün kalır."],
-        ["Piyasaya Giriş ve Shorts · Shorts", "Müzik çalarken Shorts sessiz başlar. Sesi açarsan Spotify uygulamasının sesi kısılır; PiyasApp'teki YouTube ve Apple Music duraklar. Sessize dönünce ya da Shorts bitince, duraklatan biz olduysak, müzik kaldığı yerden sürer."],
-        ["Sorun giderme · Çalmıyor", "Bunu açamadık yazıyorsa bir daha dene. Video gömmeye kapalıysa Bu video burada açılmıyor çıkar; Aç ile YouTube'da açarsın. Uygulama yüklü değilse tarayıcıda açılır."],
-        ["Sorun giderme · Arka planda durdu", "PiyasApp'teki YouTube arka planda ve kilitli ekranda durur; uygulamaya dönünce kaldığı yerden sürer. Bu bilinçli: video görünür olmak zorunda."],
-        ["Sorun giderme · Ses", "Ses çizgisi telefonun gerçek sesini değiştirir. Araç, AirPlay ya da kulaklığa geçmek için ses çıkışı düğmesini kullan."],
-        ["Sorun giderme · Başka uygulamanın müziği", "Başka uygulamada çalanı PiyasApp'ten duraklatıp sürdürmek deneyseldir ve her zaman çalışmaz. Telsiz ya da sesli Shorts açıkken duraklatılamaz."] ] },
-      { ad: "Shorts", adimlar: [
-        ["Aç", "Keşfet'te Gönderiler | Shorts çiplerinden Shorts'u seç."],
-        ["Kaydır", "Dikey kaydır, sıradaki video gelir. Videoya dokununca durur, tekrar dokununca sürer."],
-        ["Konu seç", "Üstteki konu çipleriyle ya da Ara ile istediğin konuya geç."],
-        ["Eylemler", "Videonun altında: ses, oynat/duraklat, Arkadaşına at, Paylaş, Bildir. Kullanıcı videolarında ayrıca Beğen ve Yorum."],
-        ["Ses", "Shorts sessiz başlar; sesi sen açarsın. Sesi açınca çalan müzik kısılır ya da duraklar."] ] },
-      { ad: "Hikâye ve akış", adimlar: [
-        ["Hikâye ekle", "Keşfet'te Hikâyene ekle'ye dokun: kamera Hikâyem seçili açılır. Basılı tutarsan Galeriden seç ya da Metin yaz."],
-        ["24 saat", "Hikâyen 24 saat sonra kaybolur. Seni takip edenler görür; kimin gördüğünü yalnız sen görürsün."],
-        ["İzle", "Sağa ya da sola dokun: ileri, geri. Basılı tut: durur. Aşağı çek: kapanır. Emojiyle tepki ver ya da yanıtla; yanıt sohbet mesajı olarak gider."],
-        ["Akış", "Keşfet'teki Piyasa akışı: Herkes ya da Takip. Paylaşmak için kamerada Akışa paylaş'ı seç; açıklama, konum ve araç etiketi isteğe bağlı."],
-        ["Kart eylemleri", "Beğen, yorum yap, paylaş, kaydet (Profil → Kaydedilenler). ⋯ ile Bildir ya da Engelle."] ] },
-      { ad: "Selektör", adimlar: [
-        ["Yap", "Haritada bir sürücünün kartını ya da Piyasaya Giriş kartını aç, Selektör'e bas."],
-        ["Karşıda", "Karşı tarafta far efekti ve üstte bir bant çıkar; Geri yak ile karşılık verebilir."],
-        ["Karşılıklı", "24 saat içinde ikiniz de yaparsanız Telsize çağır ya da Mesaj at çıkar."],
-        ["Geçmiş", "Ayarlar → Gizlilik → Selektör geçmişi: kim, ne zaman, hangi caddede. Yalnız telefonunda, 30 gün. Profilde Bu hafta X selektör yazar."],
-        ["Güvenli", "Hız 10 km/s'i geçince gönderilmez. Yolcuysan Yolcuyum'u aç. Saatte en çok 20; aynı kişiye 10 dakikada bir."] ] },
-      { ad: "Yolda Kesiştik", adimlar: [
-        ["Ne zaman olur", "Sürerken, uygulama açıkken ve Konumun Kapalı değilken yakındaki PiyasApp sürücüleriyle 300 m içinde kesişirsen kaydolur."],
-        ["Sürüş bitince", "Bugün yolun N PiyasApp sürücüsüyle kesişti bandı çıkar; Gör ile özet açılır."],
-        ["Kesişmeler", "Harita'nın alt panelindeki Kesişmeler çipinde (kesişme varsa) son kesişmelerin listelenir."],
-        ["Selektör yak", "Kart yığınında sağa kaydır: Selektör, sola kaydır: Geç."],
-        ["Gizlilik", "Kesin konum tutulmaz; kayıtlar telefonunda 7 gün kalır. Kapatmak için Konumun'u Kapalı yap ya da yolculuk kaydını kapat."] ] },
-      { ad: "QR çıkartma", adimlar: [
-        ["Oluştur", "Profil'deki QR simgesi ya da Garajım → Çıkartmamı oluştur. Önce uygun bir kullanıcı adı seçmelisin."],
-        ["Şablon seç", "Yuvarlak (10×10 cm), Cam şeridi (20×5 cm) ya da Plaka altı (30×6 cm). Baskı için 300 dpi PNG."],
-        ["Paylaş ya da kaydet", "Paylaş ile gönder, Fotoğraflar'a kaydet ile galerine ekle."],
-        ["Okutunca", "PiyasApp kamerası okutursa @kullanıcı garajını aç çıkar. Telefonun kendi kamerası garaj sayfasını web'de açar."] ] },
-      { ad: "Bildirimler", adimlar: [
-        ["Liste", "⋯ → Bildirimler. Okunmamışlar kalın ve noktalıdır; Hepsini okundu say ile temizlersin."],
-        ["Neler gelir", "Takip, beğeni, yorum, mesaj, eşleşme ve bahsetme bildirimleri."],
-        ["Rozetler", "⋯ düğmesinde kırmızı nokta, uygulama simgesinde okunmamış bildirim ve mesaj sayısı görünür."],
-        ["İzin", "Ayarlar → Bildirimler satırı iPhone ayarlarını açar. Uygulamada tür tür kapatma yok."] ] },
-      { ad: "Gizlilik ve güvenlik", adimlar: [
-        ["Engelle", "Profilde ⋯ → Engelle (sohbette de ⋯ → Engelle). Engellediğin kişi seni göremez, sana yazamaz."],
-        ["Engeli kaldır", "Ayarlar → Gizlilik → Engellenenler → Kaldır, ya da profilde ⋯ → Engeli kaldır."],
-        ["Şikâyet", "Profilde, sohbette ve gönderilerde ⋯ → Şikâyet et ya da Bildir. Şikâyetler 24 saat içinde incelenir."],
-        ["Konum ve yolculuk", "Ayarlar → Gizlilik: Yolculuklarımı kaydet, Arkadaşlarımla paylaş, Konumun, Piyasaya Giriş anonsu, Selektör geçmişi ve Yolculuk verilerimi sil."],
-        ["Hesabı sil", "Ayarlar'ın en altında Hesabı sil. Profilin, araçların, paylaşımların, mesajların ve rotaların silinir; geri gelmez."] ] },
-      { ad: "Öneri & Geri Bildirim", adimlar: [
-        ["Aç", "⋯ → Öneri & Geri Bildirim ya da Ayarlar → Topluluk → Öneri & Geri Bildirim."],
-        ["Yaz", "Türü seç (Öneri, Hata, Beğendim, Diğer), derdini ya da fikrini yaz. En çok 2000 karakter."],
-        ["Anonim ya da adınla", "Anonim gönder açıkken adın hiç gitmez. Kapatırsan adını yazarsın. Cevap almak istersen iletişim alanına e-posta ya da Instagram yaz; yalnız ekibe görünür."],
-        ["Duvarda görünebilir", "İşaretlersen önerin, önce biz okuduktan sonra piyasapp.cizgifikrim.net'teki Öneri Duvarı'nda yer alabilir. İşaretlemezsen yalnız bize ulaşır."],
-        ["Ne gider", "Mesajın ve seçtiklerin, bir de uygulama sürümü ile cihaz modeli. Konum, hesap bilgisi ya da ekran bilgisi gitmez."] ] },
-      { ad: "Sorun giderme", adimlar: [
-        ["Konumum görünmüyor", "Konumun Kapalı olmasın ve Ayarlar → PiyasApp → Konum izni açık olsun. Uygulamayı kapatırsan birkaç dakika sonra haritadan düşersin."],
-        ["Kimse görünmüyor", "Yakında kimse olmayabilir. Karşı tarafın da Konumun'u açık ve uygulaması ön planda olmalı. Piyasaya Giriş kartı için anons da açık olmalı."],
-        ["Yolculuk kaydı yok", "Kayıt kapalı gelir; Yolculuklar bölümündeki gibi aç. Konum izni Her zaman, Hareket ve fitness izni açık olmalı. Yürüyüş ve 150 m'den kısa hareketler kaydedilmez."],
-        ["İzinler", "Mikrofon, kamera ve fotoğraf kapalıysa Ayarlar → PiyasApp'ten aç. Kamera kapalıyken yalnız galeri kalır."],
-        ["Bildirim gelmiyor", "Ayarlar → Bildirimler → Bildirim izni satırından iPhone ayarlarında PiyasApp bildirimlerini aç."],
-        ["Düğme çalışmıyor", "Hız 10 km/s'i geçince Konvoy kur, Oda aç ve Selektör kapanır. Durunca yeniden dene."] ] }
-    ];
+ {
+  "ad": "Başla",
+  "adimlar": [
+   [
+    "İndir ve giriş yap",
+    "E-posta adresine gelen 6 haneli kodla girersin."
+   ],
+   [
+    "Garajını kur",
+    "Profil → Araç ekle. Marka, model, yıl ve bir fotoğraf yeter."
+   ],
+   [
+    "Konumunu seç",
+    "Haritadaki Konumun düğmesi: Kapalı, Arkadaşlar ya da Herkes. Başta Kapalı gelir."
+   ],
+   [
+    "Tarzını seç",
+    "⋯ → Ayarlar → Görünüm: Piksel, 3D ya da Klasik."
+   ]
+  ]
+ },
+ {
+  "ad": "Harita",
+  "adimlar": [
+   [
+    "Arkadaşların",
+    "Arkadaşların haritada kendi araç işaretiyle görünür. Listeyi alt panelde bul."
+   ],
+   [
+    "Nereye?",
+    "Yer yaz ya da benzinlik, şarj, otopark kısayoluna dokun."
+   ],
+   [
+    "Bir yere dokun",
+    "Haritada bir yere dokununca yerin kartı açılır."
+   ],
+   [
+    "Daha fazla",
+    "Sağ üstteki ⋯: Nasıl kullanılır, Bildirimler ve Ayarlar burada açılır."
+   ]
+  ]
+ },
+ {
+  "ad": "Piyasaya Giriş",
+  "adimlar": [
+   [
+    "Bu gece piyasa nerede?",
+    "Sarı Piyasa düğmesi caddeleri ve canlı yoğunluğu listeler. Parlak cadde kalabalık demek."
+   ],
+   [
+    "Caddeye girince",
+    "Orada olanlara kartın düşer: araç, istersen gaz sesin."
+   ],
+   [
+    "Kart gelince",
+    "Duruyorsan tam kart açılır. Sürerken yalnız 4 sn'lik, dokunulmaz bir bant görünür."
+   ],
+   [
+    "Gizlilik",
+    "Konumun Kapalıysa kart ne gider ne gelir. Hızın hiçbir yerde görünmez."
+   ]
+  ]
+ },
+ {
+  "ad": "Haritada paylaşım",
+  "adimlar": [
+   [
+    "Gönderirken",
+    "Kamerada Haritaya paylaş baştan seçili gelir. Yer ve kimler görsün gönderden önce görünür."
+   ],
+   [
+    "24 saat, bulanık",
+    "Haritada 24 saat boyunca bulanık küçük resim görünür. Açan tam resmi görür."
+   ],
+   [
+    "Kapat ve kaldır",
+    "Göndermeden önce çarpıya bas. Gönderdiysen paylaşımı açıp Haritadan kaldır de."
+   ]
+  ]
+ },
+ {
+  "ad": "Keşfet",
+  "adimlar": [
+   [
+    "Keşfet",
+    "Akış, Kapışma, Gördüm, Vitrin ve Shorts burada. Adına dokununca o bölüm açılır."
+   ],
+   [
+    "Kapışma",
+    "İki araba yarışır. Beğendiğine dokun, oyun sayılsın."
+   ],
+   [
+    "Caddede gördüysen",
+    "Güzel bir araba gördün mü, çek. Plaka ve yüzler paylaşmadan önce kapanır."
+   ],
+   [
+    "Vitrin",
+    "Topluluğun arabaları, günün arabası en üstte. Öne çıkana ya da yeniye göre sırala."
+   ]
+  ]
+ },
+ {
+  "ad": "Selektör",
+  "adimlar": [
+   [
+    "Selektör",
+    "Bir sürücünün kartında Selektör'e bas: onun ekranında farlar yanıp söner."
+   ],
+   [
+    "Karşılıklı",
+    "24 saatte ikiniz de yaparsanız Telsize çağır ya da Mesaj at çıkar."
+   ],
+   [
+    "Güvenli",
+    "Hız 10 km/s'i geçince gönderilmez. Saatte en çok 20; aynı kişiye 10 dakikada bir."
+   ],
+   [
+    "Geçmiş",
+    "Kim, ne zaman, hangi caddede: yalnız telefonunda, 30 gün."
+   ]
+  ]
+ },
+ {
+  "ad": "Kamera ve hikâye",
+  "adimlar": [
+   [
+    "Kamera",
+    "Ortadaki düğmeyle çek; sonra Hikâyem'i ya da bir kişiyi seç."
+   ],
+   [
+    "Üç dokunuş",
+    "Çek, kime gideceğini seç, gönder okuna bas. Gönderim arka planda gider."
+   ],
+   [
+    "Etiketle",
+    "Hikâye düzenleyicide @ ile kişi ya da araç etiketle; çıkartmayı sürükle."
+   ],
+   [
+    "Hikâyen",
+    "Mesajlar'ın üstünde Hikâyene ekle. 24 saat sürer; kimin gördüğünü yalnız sen görürsün."
+   ],
+   [
+    "İzlerken",
+    "Sağa-sola dokun: ileri-geri. Basılı tut: durur. Aşağı çek: kapanır."
+   ]
+  ]
+ },
+ {
+  "ad": "Mesajlar ve Telsiz",
+  "adimlar": [
+   [
+    "Mesajlar",
+    "Konuşmaların sağ alttaki Mesajlar'da. Satırdaki kameradan o kişiye hemen fotoğraf at."
+   ],
+   [
+    "Telsiz",
+    "Kokpit'te Telsiz: Açık odalara gir ya da Oda aç. Kimse kalmayınca oda kapanır."
+   ],
+   [
+    "Basılı tut, konuş",
+    "Büyük düğmeyi basılı tut, konuş, bırak. Ses kaydedilmez."
+   ]
+  ]
+ },
+ {
+  "ad": "Kokpit ve sürüş",
+  "adimlar": [
+   [
+    "Sürüşe başla",
+    "Büyük düğmeye bas. Yolculuk kaydı açıksa sürüşün kendiliğinden de algılanır."
+   ],
+   [
+    "Kısayollar",
+    "Telsiz, Konvoy, Cama yansıt ve Flaşör Kokpit'in ilk sayfasında, bir dokunuşta."
+   ],
+   [
+    "Yol tarifi",
+    "Haritada yeri seç, Yol tarifi'ne, sonra Başlat'a bas. Kokpit manevraları sesle söyler."
+   ],
+   [
+    "Sürerken",
+    "Konvoy, oda ve selektör yavaşken kurulur. 10 km/s'i geçince yazı kapanır, düğmeler büyür."
+   ]
+  ]
+ },
+ {
+  "ad": "Konvoy",
+  "adimlar": [
+   [
+    "Konvoy kur",
+    "Kokpit'te Konvoy'a bas, ad ver, arkadaşlarını seç. En çok 8 araç."
+   ],
+   [
+    "Çağır",
+    "Davet gider; yanındakilere QR'ı okut ya da bağlantıyı paylaş. Davet 4 saat geçerli."
+   ],
+   [
+    "Katıl",
+    "Davet Kokpit'te kart olarak düşer: Katıl ya da Geç."
+   ],
+   [
+    "Ortak hedef",
+    "Hedefi yalnız lider koyar; rota herkesin haritasına düşer."
+   ]
+  ]
+ },
+ {
+  "ad": "Yolculuklar",
+  "adimlar": [
+   [
+    "Yolculuklarım",
+    "Haritanın alt panelindeki çip: geçmiş rotaların, her biri ayrı renkte."
+   ],
+   [
+    "Kaydı aç",
+    "Kayıt kapalı gelir. Kokpit'teki kayıt düğmesine dokun, Yolculuklarımı kaydet'i aç."
+   ],
+   [
+    "Bir hafta",
+    "Yolculuklar 7 gün kalır, sonra silinir. Yürüyüş ve kısa hareketler kaydolmaz."
+   ],
+   [
+    "Senin elinde",
+    "Paylaşım isteğe bağlı: açıksa arkadaşların rotanı 7 gün görür. Hepsini silebilirsin."
+   ]
+  ]
+ },
+ {
+  "ad": "Yolda Kesiştik",
+  "adimlar": [
+   [
+    "Yolda Kesiştik",
+    "Sürerken yakındaki bir PiyasApp sürücüsüyle 300 m içinde kesişirsen kaydolur."
+   ],
+   [
+    "Sürüş bitince",
+    "Bugün kaç sürücüyle kesiştiğini yazan bir bant çıkar. Gör'e bas, özet açılır."
+   ],
+   [
+    "Kart yığını",
+    "Kesişmeler listesinde sağa kaydır: Selektör. Sola kaydır: Geç."
+   ],
+   [
+    "Gizlilik",
+    "Kesin konum tutulmaz; kayıt 7 gün kalır. Kapatmak için Konumun'u Kapalı yap."
+   ]
+  ]
+ },
+ {
+  "ad": "Profil ve Garaj",
+  "adimlar": [
+   [
+    "Profilin",
+    "Sol üstteki avatar: garajın, profilin, kaydedilenler. Ayarlar sağ üstte dişli."
+   ],
+   [
+    "Garajını kur",
+    "Aracını ekle: marka, model, yıl ve bir fotoğraf yeter."
+   ],
+   [
+    "Arkadaş ekle",
+    "Kullanıcı adıyla ara ya da çıkartmadaki QR'ı okut."
+   ],
+   [
+    "Gaz sesin",
+    "En çok 5 sn kaydet. Kendiliğinden çalmaz; kartta ▶︎ ile çalar."
+   ]
+  ]
+ },
+ {
+  "ad": "QR çıkartma",
+  "adimlar": [
+   [
+    "Profilinden aç",
+    "Profilinde arabanın altındaki Çıkartma'ya bas. Kullanıcı adın yoksa önce onu seçersin."
+   ],
+   [
+    "Şablon seç",
+    "Yuvarlak, Cam şeridi ya da Plaka altı. Paylaş ya da Fotoğraflar'a kaydet."
+   ],
+   [
+    "Okutunca",
+    "PiyasApp kamerası okutursa garajın açılır. Telefon kamerası garajı web'de açar."
+   ]
+  ]
+ },
+ {
+  "ad": "Gizlilik ve güvenlik",
+  "adimlar": [
+   [
+    "Konumun",
+    "Kimin seni göreceğini sen seçersin. Başta Kapalı gelir."
+   ],
+   [
+    "Üç seçenek",
+    "Kapalıysa konumun sunucudan silinir ve Piyasaya Giriş kartı gitmez."
+   ],
+   [
+    "Engelle ve şikâyet",
+    "Profilde ya da sohbette ⋯ → Engelle. Engellediğin seni göremez, sana yazamaz."
+   ],
+   [
+    "Hepsi tek yerde",
+    "Ayarlar → Gizlilik: yolculuk kaydı, paylaşım, Piyasaya Giriş anonsu ve Selektör geçmişi."
+   ],
+   [
+    "Hesabı sil",
+    "Profilin, araçların, mesajların ve rotaların silinir; geri gelmez."
+   ]
+  ]
+ },
+ {
+  "ad": "Bildirimler",
+  "adimlar": [
+   [
+    "Bildirimler",
+    "⋯ → Bildirimler: takip, beğeni, yorum, mesaj, eşleşme ve bahsetmeler."
+   ],
+   [
+    "Okunmamışlar",
+    "Kalın ve noktalı görünür; Hepsini okundu say ile temizlersin."
+   ],
+   [
+    "Rozet",
+    "⋯ düğmesindeki kırmızı nokta, okunmamış bildirim var demek."
+   ],
+   [
+    "Gelmiyorsa",
+    "Ayarlar → Bildirimler satırı iPhone ayarlarını açar; PiyasApp bildirimlerini oradan aç."
+   ]
+  ]
+ },
+ {
+  "ad": "Jeton cüzdanı",
+  "adimlar": [
+   [
+    "Cüzdan",
+    "Profil → Jeton: bakiyen, bugün kazandığın ve her işin kaç jeton getirdiği."
+   ],
+   [
+    "Etkileşimle kazan",
+    "Paylaşınca, paylaşımın açılınca, yeni arkadaş ve hikâye ile jeton kazanırsın."
+   ],
+   [
+    "Günlük giriş ve seri",
+    "Her gün aç, jeton al. 7 gün üst üste açarsan seri bonusu gelir."
+   ]
+  ]
+ }
+];
     const sekmeler = document.getElementById("sekmeler"), paneller = document.getElementById("paneller");
     REHBER.forEach((r, i) => {
       const b = document.createElement("button");
