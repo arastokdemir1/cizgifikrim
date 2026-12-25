@@ -1,0 +1,26 @@
+// Numara ve ense seçimi tarif kartındaki alanlara yazılır.
+(function () {
+  function yaz(ad, deger) {
+    var alan = document.querySelector('[data-alan="' + ad + '"]');
+    if (!alan) return;
+    alan.value = deger;
+    alan.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  document.querySelectorAll('input[name="no"]').forEach(function (r) {
+    r.addEventListener('change', function () { yaz('Yanlar', r.value); });
+  });
+  document.querySelectorAll('.fise').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var r = document.querySelector('input[name="no"]:checked');
+      if (r) yaz('Yanlar', r.value);
+    });
+  });
+  var enseler = document.querySelectorAll('[data-ense]');
+  enseler.forEach(function (d) {
+    d.setAttribute('aria-pressed', 'false');
+    d.addEventListener('click', function () {
+      enseler.forEach(function (x) { x.setAttribute('aria-pressed', String(x === d)); });
+      yaz('Ense', d.dataset.ense);
+    });
+  });
+})();
