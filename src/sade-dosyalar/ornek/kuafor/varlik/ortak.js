@@ -43,6 +43,8 @@ document.addEventListener('change', function (o) {
   if (!o.target.hasAttribute || !o.target.hasAttribute('data-ton')) return;
   var ad = o.target.value;
   document.querySelector('.secilen').textContent = ad;
+  var bant = o.target.closest('.kartela-bolum');
+  if (bant) bant.style.setProperty('--secili', o.target.closest('label').style.getPropertyValue('--r'));
   document.querySelectorAll('[data-alan="Renk tonu"]').forEach(function (i) {
     i.value = ad;
     i.dispatchEvent(new Event('input', { bubbles: true }));
