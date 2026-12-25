@@ -94,7 +94,7 @@ a { color: inherit; }
 
 /* kaydırınca belirme: yalnız JS varsa ve görünümün altındaysa */
 .belirecek { opacity: 0; transform: translateY(18px); }
-.belirecek.goruldu { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.belirecek.goruldu { opacity: 1; transform: none; transition: opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

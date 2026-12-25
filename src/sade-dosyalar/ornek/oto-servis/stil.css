@@ -234,3 +234,14 @@ figure{margin:0}
 .yola li{padding:8px}
 .mozaik img{aspect-ratio:3/2}.genis img{height:180px}
 }
+
+/* geniş ekran: açıklama yazıları bir kademe büyük (telefon aynı) */
+@media(min-width:900px){
+body{font-size:1.2rem}
+.acilis-alt p{font-size:1.35rem}
+.bilgi span{font-size:1.02rem}
+.kart p,.dur li p,.duraklar p,.getir p,.ek-ic figcaption,.kaydir li p{font-size:1.1rem;line-height:1.5}
+.sorular .sss summary{font-size:1.18rem}
+.alt{font-size:1.05rem}
+.kagit-bas span,.kagit .onizleme::before{font-size:1rem}
+}
