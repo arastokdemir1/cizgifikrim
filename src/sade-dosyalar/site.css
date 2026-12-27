@@ -32,6 +32,7 @@ img,video{max-width:100%;height:auto}
 .koyu .ust nav a{color:#dedede}
 .koyu .ust nav a:hover,.koyu .ust nav a[aria-current]{color:#fff}
 .cep{display:none}
+.ust nav .dil{display:flex;align-items:center;gap:.25rem}.ust nav .dil a{justify-content:center;min-width:2.25rem}.dil a + a::before{content:"";width:1px;height:.875rem;margin-right:.625rem;margin-left:-.25rem;background:currentColor;opacity:.35}
 .alt{border-top:1px solid var(--cizgi);font-size:.875rem;color:#666}
 .alt .kap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
 .alt nav{display:flex;gap:1.75rem}
@@ -292,6 +293,7 @@ html{scroll-padding-top:6.5rem}
   .ust nav{position:fixed;inset:0;z-index:4;flex-direction:column;justify-content:center;gap:.5rem;padding:0 var(--kenar);background:#fff;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
   .koyu .ust nav{background:#000}
   .ust nav a{font:400 2rem/1.2 "Instrument Serif",Georgia,serif;min-height:3.5rem;color:#000}
+  .ust nav .dil{margin-top:1.25rem;gap:.75rem}.ust nav .dil a{font:500 1rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;min-height:2.75rem;min-width:2.75rem}
   .koyu .ust nav a{color:#fff}
   .menu-acik{overflow:hidden}
   .menu-acik .ust nav{visibility:visible;opacity:1;transition:opacity .2s}

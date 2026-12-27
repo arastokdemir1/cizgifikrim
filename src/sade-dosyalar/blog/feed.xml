@@ -3,50 +3,36 @@
 <channel>
 <title>CizgiFikrim Blog</title>
 <link>https://cizgifikrim.net/blog/</link>
-<description>CizgiFikrim araştırmaları ve ürünleri hakkında yazılar.</description>
-<language>tr</language>
+<description>Posts about CizgiFikrim research and products.</description>
+<language>en-gb</language>
 <atom:link href="https://cizgifikrim.net/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
-<title>Yeni açılan internet mağazasına nasıl yaklaşılır?</title>
-<link>https://cizgifikrim.net/blog/yeni-magazaya-nasil-yaklasilir/</link>
-<guid isPermaLink="true">https://cizgifikrim.net/blog/yeni-magazaya-nasil-yaklasilir/</guid>
-<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-<description>E-ticaret danışmanları için: yeni açılan bir mağazada neye bakmalı, ilk mesajda ne yazmalı ve hangi küçük işle başlamalı.</description>
-</item>
-<item>
-<title>Mağazanın altyapısı satış konuşmanızı nasıl değiştirir?</title>
-<link>https://cizgifikrim.net/blog/magaza-altyapisi-satis-konusmasi/</link>
-<guid isPermaLink="true">https://cizgifikrim.net/blog/magaza-altyapisi-satis-konusmasi/</guid>
-<pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-<description>E-ticarete yazılım ve hizmet satanlar için: mağazanın altyapısına göre neyi kontrol etmeli, konuşmaya hangi cümleyle başlamalı.</description>
-</item>
-<item>
-<title>Radarın tespit ettiği e-ticaret mağazaları: 14–20 Aralık</title>
+<title>Online shops the radar detected: 14 to 20 December</title>
 <link>https://cizgifikrim.net/blog/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21/</link>
 <guid isPermaLink="true">https://cizgifikrim.net/blog/radarin-tespit-ettigi-e-ticaret-magazalari-son-7-gun-2026-12-21/</guid>
 <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-<description>Mağaza Radarı'nın 14–20 Aralık haftasında tespit ettiği e-ticaret mağazalarının altyapı, sektör ve şehir dağılımı. Yalnız toplu veri.</description>
+<description>Online shops detected by Mağaza Radarı in the week of 14 to 20 December, broken down by platform, sector and city. Totals only.</description>
 </item>
 <item>
-<title>Mağaza Radarı: yeni arayüz</title>
+<title>Mağaza Radarı: a new interface</title>
 <link>https://cizgifikrim.net/blog/magaza-radari-yeni-arayuz/</link>
 <guid isPermaLink="true">https://cizgifikrim.net/blog/magaza-radari-yeni-arayuz/</guid>
 <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-<description>Mağaza Radarı'nın yeni siyah beyaz arayüzü: kart ve tablo görünümü, etkileşimli grafikler, ayrıntı çekmecesi. Örnek veriyle sitede deneyin.</description>
+<description>The new black and white interface of Mağaza Radarı: card and table views, interactive charts and a detail drawer. Try it with sample data.</description>
 </item>
 <item>
-<title>Ersoy: deneyimden öğrenen kişisel bir yapay zekâ</title>
+<title>Ersoy: a personal AI that learns from experience</title>
 <link>https://cizgifikrim.net/blog/ersoy/</link>
 <guid isPermaLink="true">https://cizgifikrim.net/blog/ersoy/</guid>
 <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-<description>Ersoy, deneyimden öğrenen kişisel bir yapay zekâ araştırması. Ezberlemek yerine yaşadıklarından öğrenen bir sistemi nasıl büyüttüğümüzü anlattık.</description>
+<description>Ersoy is a personal AI research project that learns from experience. How we are growing a system that learns from what it lives through.</description>
 </item>
 <item>
-<title>ArGe: sinek beyninden öğrenen, büyüyebilen bir beyin</title>
+<title>ArGe: a growing brain that learns from the fly</title>
 <link>https://cizgifikrim.net/blog/arge/</link>
 <guid isPermaLink="true">https://cizgifikrim.net/blog/arge/</guid>
 <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-<description>ArGe, meyve sineğinin beyin haritasından yola çıkan yapay zekâ araştırmamız. Ne denedik, ne işe yaradı, ne yaramadı: sonuçlarıyla anlattık.</description>
+<description>ArGe is our AI research that starts from the fruit fly brain map. What we tried, what worked and what did not, written up with the results.</description>
 </item>
 </channel>
 </rss>

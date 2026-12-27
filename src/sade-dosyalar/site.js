@@ -1,15 +1,15 @@
 /* Menü, e-posta kopyalama ve ilk ekran yazısının yeri (sahne o alanda noktaları kısar). */
 (() => {
-  const kok = document.documentElement, dugme = document.querySelector(".cep"), menu = document.getElementById("menu"), soz = document.querySelector(".soz");
+  const kok = document.documentElement, T = kok.lang === "en" ? { menu: "Menu", kapat: "Close", tamam: "Copied", olmadi: "Could not copy" } : { menu: "Menü", kapat: "Kapat", tamam: "Kopyalandı", olmadi: "Kopyalanamadı" }, dugme = document.querySelector(".cep"), menu = document.getElementById("menu"), soz = document.querySelector(".soz");
   if (soz) window.yaziKutusu = () => { if (+kok.style.getPropertyValue("--k") > 0.12) return []; const r = soz.getBoundingClientRect(), g = Math.min(r.width, 640), x = r.left + (r.width - g) / 2; return [{ x: x - 32, y: r.top - 24, w: g + 64, h: r.height + 48 }]; };
-  const ac = (a) => { kok.classList.toggle("menu-acik", a); dugme.setAttribute("aria-expanded", a); dugme.textContent = a ? "Kapat" : "Menü"; document.querySelectorAll("main,footer").forEach((e) => (e.inert = a)); };
+  const ac = (a) => { kok.classList.toggle("menu-acik", a); dugme.setAttribute("aria-expanded", a); dugme.textContent = a ? T.kapat : T.menu; document.querySelectorAll("main,footer").forEach((e) => (e.inert = a)); };
   dugme.addEventListener("click", () => ac(!kok.classList.contains("menu-acik")));
   menu.addEventListener("click", (e) => { if (e.target === menu) ac(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && kok.classList.contains("menu-acik")) { ac(false); dugme.focus(); } });
   matchMedia("(min-width:761px)").addEventListener("change", () => ac(false));
   addEventListener("pageshow", (e) => { if (e.persisted) ac(false); });
   const kopya = document.querySelector("[data-kopya]");
-  if (kopya) { const ilk = kopya.textContent; kopya.setAttribute("aria-live", "polite"); kopya.addEventListener("click", async () => { try { await navigator.clipboard.writeText(kopya.dataset.kopya); kopya.textContent = "Kopyalandı"; } catch { kopya.textContent = "Kopyalanamadı"; } setTimeout(() => (kopya.textContent = ilk), 2000); }); }
+  if (kopya) { const ilk = kopya.textContent; kopya.setAttribute("aria-live", "polite"); kopya.addEventListener("click", async () => { try { await navigator.clipboard.writeText(kopya.dataset.kopya); kopya.textContent = T.tamam; } catch { kopya.textContent = T.olmadi; } setTimeout(() => (kopya.textContent = ilk), 2000); }); }
 })();
 
 /* Denenebilir sohbet, mutfak seviyeleri ve ana sayfada beyaz bölümün menüsü. */

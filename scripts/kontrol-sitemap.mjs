@@ -38,7 +38,8 @@ let eskiSay = 0, yonSay = 0;
 for (const [, loc] of eskiXml.matchAll(/<loc>([^<]*)<\/loc>/g)) {
   const yol = loc.slice(SITE_URL.length); eskiSay++;
   if (yonlenen.has(yol)) { yonSay++; continue; }
-  if (!gorulen.has(yol)) r.hata(`canlı sitemap'te olan URL yeni sitemap'ten düşmüş (gerileme): ${yol}`);
+  // /tr/index.html ile /tr/ aynı dosyadır (2026-12-27: /tr/ yönlendirme değil, gerçek Türkçe ana sayfa)
+  if (!gorulen.has(yol.replace(/\/index\.html$/, '/'))) r.hata(`canlı sitemap'te olan URL yeni sitemap'ten düşmüş (gerileme): ${yol}`);
 }
 r.not(`canlı sitemap ⊆ yeni: ${eskiSay} URL, ${yonSay} yönlendirilen, ${eskiSay - yonSay} aynen kalan`);
 // Tersi: derlenen her indekslenebilir sayfa (stub, noindex, 404 ve korunan klasörler hariç) sitemap'te olmalı

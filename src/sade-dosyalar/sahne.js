@@ -14,9 +14,9 @@
   const B = true;   // donuk B kopyası: her zaman sönük ağ
   const ISIK = Number(sorgu.get("isik")) || 1;          // deneme: telefonda uçuş ışığının gücü (?isik=2)
   const poster = document.createElement("img");
-  poster.id = "poster"; poster.alt = B ? "Siyah zeminde galaksi ipliklerinden oluşan kozmik ağ" : "Siyah zeminde eğik duran sarmal galaksi";
+  poster.id = "poster"; poster.alt = document.documentElement.lang === "en" ? (B ? "A cosmic web of galaxy filaments on black" : "A tilted spiral galaxy on black") : B ? "Siyah zeminde galaksi ipliklerinden oluşan kozmik ağ" : "Siyah zeminde eğik duran sarmal galaksi";
   tuval.after(poster);
-  const duragan = () => { poster.src = `poster-${B ? "b" : "a"}-${dar ? "telefon" : "masaustu"}.jpg`; kok.classList.add("duragan"); kok.style.setProperty("--k", "0"); dispatchEvent(new Event("agindi")); };
+  const duragan = () => { poster.src = `/poster-${B ? "b" : "a"}-${dar ? "telefon" : "masaustu"}.jpg`; kok.classList.add("duragan"); kok.style.setProperty("--k", "0"); dispatchEvent(new Event("agindi")); };
 
   const gl = !azalt && !sorgu.has("poster") &&
     tuval.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
@@ -395,8 +395,8 @@
     olcum.veriAni = Math.round(performance.now());
     veri = { katmanlar: [ag, arka], yol: AG.yol.map((p) => p.map((v) => v * 1.9)), hedef: AG.hedef.map((v) => v * 1.9) }; olcum.hazir = true;
   };
-  indir(`veri/noktalar-${ekAd}.bin`, ag, basla)
-    .then(() => { olcum.tamAni = Math.round(performance.now()); return indir(`veri/galaksi/arka-${ekAd}.bin`, arka); })
+  indir(`/veri/noktalar-${ekAd}.bin`, ag, basla)
+    .then(() => { olcum.tamAni = Math.round(performance.now()); return indir(`/veri/galaksi/arka-${ekAd}.bin`, arka); })
     .then(() => { olcum.nokta = ag.n + arka.n; olcum.tam = true; })
     .catch((h) => { console.error(h); if (!veri) duragan(); })
     .finally(() => dispatchEvent(new Event("agindi")));    // sıra aşağıdaki görsellerde (site.js); ağ belirdiyse eldeki noktalarla sürer
