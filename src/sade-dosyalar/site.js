@@ -8,6 +8,15 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && kok.classList.contains("menu-acik")) { ac(false); dugme.focus(); } });
   matchMedia("(min-width:761px)").addEventListener("change", () => ac(false));
   addEventListener("pageshow", (e) => { if (e.persisted) ac(false); });
+  /* Dil seçici <details>: JavaScript olmadan da açılır; burada Esc, dışarı tıklama ve odağın çıkması kapatır. */
+  const dil = document.querySelector("details.dil");
+  if (dil) {
+    addEventListener("pointerdown", (e) => { if (!dil.contains(e.target)) dil.open = false; });
+    dil.addEventListener("keydown", (e) => { if (e.key === "Escape" && dil.open) { e.stopPropagation(); dil.open = false; dil.querySelector("summary").focus(); } });
+    dil.addEventListener("focusout", (e) => { if (e.relatedTarget && !dil.contains(e.relatedTarget)) dil.open = false; });
+    addEventListener("pageshow", () => (dil.open = false));
+    dugme.addEventListener("click", () => (dil.open = false));
+  }
   const kopya = document.querySelector("[data-kopya]");
   if (kopya) { const ilk = kopya.textContent; kopya.setAttribute("aria-live", "polite"); kopya.addEventListener("click", async () => { try { await navigator.clipboard.writeText(kopya.dataset.kopya); kopya.textContent = T.tamam; } catch { kopya.textContent = T.olmadi; } setTimeout(() => (kopya.textContent = ilk), 2000); }); }
 })();

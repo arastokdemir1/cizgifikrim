@@ -24,7 +24,7 @@ for (const f of kaynak) {
       else if (d !== 'x-default' && !fs.readFileSync(hedef, 'utf8').includes(`hreflang="${dil}" href="https://cizgifikrim.net${url}"`)) r.hata(`${url}: ${y} geri göstermiyor`);
     }
   }
-  if (!/<span class="dil"/.test(h)) r.hata(`${url}: dil seçimi yok`);
+  if (!/<details class="dil">/.test(h)) r.hata(`${url}: dil seçimi yok`);
   if ((h.match(/<h1[\s>]/g) || []).length !== 1) r.hata(`${url}: tek h1 olmalı`);
   if (!h.includes('src="/assets/v1/js/analytics.js"')) r.hata(`${url}: ölçüm betiği yok`);
   if (/<img\b[^>]*src="https?:\/\//.test(h)) r.hata(`${url}: dış görsel`);

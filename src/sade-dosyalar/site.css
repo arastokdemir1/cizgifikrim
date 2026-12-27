@@ -32,7 +32,20 @@ img,video{max-width:100%;height:auto}
 .koyu .ust nav a{color:#dedede}
 .koyu .ust nav a:hover,.koyu .ust nav a[aria-current]{color:#fff}
 .cep{display:none}
-.ust nav .dil{display:flex;align-items:center;gap:.25rem}.ust nav .dil a{justify-content:center;min-width:2.25rem}.dil a + a::before{content:"";width:1px;height:.875rem;margin-right:.625rem;margin-left:-.25rem;background:currentColor;opacity:.35}
+.ust nav .dil{position:relative}
+.dil summary{display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:2.75rem;min-height:2.75rem;list-style:none;cursor:pointer;font-size:.9375rem;color:#4a4a4a;-webkit-user-select:none;user-select:none}
+.dil summary::-webkit-details-marker{display:none}
+.dil summary::after{content:"";width:.375rem;height:.375rem;margin-top:-.2rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .18s,margin .18s}
+.dil[open] summary::after{margin-top:.2rem;transform:rotate(225deg)}
+.dil summary:hover,.dil[open] summary{color:#000}
+.ust nav .dil ul{position:absolute;z-index:6;top:calc(100% + .25rem);right:0;min-width:9rem;margin:0;padding:.3125rem;list-style:none;background:#fff;border:1px solid #dcdcdc;border-radius:.625rem;box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.ust nav .dil ul a{display:flex;min-height:2.75rem;padding:0 .75rem;border-radius:.375rem;color:#000;text-decoration:none;white-space:nowrap}
+.ust nav .dil ul a:hover{background:#f1f1f1}
+.koyu .ust nav .dil summary{color:#dedede}.koyu .ust nav .dil summary:hover,.koyu .ust nav .dil[open] summary{color:#fff}
+.koyu .ust nav .dil ul{background:#0b0b0b;border-color:#333}.koyu .ust nav .dil ul a{color:#fff}.koyu .ust nav .dil ul a:hover{background:#222}
+.ana.beyazda .ust nav .dil summary{color:#4a4a4a}.ana.beyazda .ust nav .dil[open] summary{color:#000}
+.ana.beyazda .ust nav .dil ul{background:#fff;border-color:#dcdcdc}.ana.beyazda .ust nav .dil ul a{color:#000}.ana.beyazda .ust nav .dil ul a:hover{background:#f1f1f1}
+@media (prefers-reduced-motion:no-preference){.dil[open] ul{animation:dil-ac .18s ease-out}@keyframes dil-ac{from{opacity:0;transform:translateY(-.3rem)}}}
 .alt{border-top:1px solid var(--cizgi);font-size:.875rem;color:#666}
 .alt .kap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
 .alt nav{display:flex;gap:1.75rem}
@@ -293,7 +306,18 @@ html{scroll-padding-top:6.5rem}
   .ust nav{position:fixed;inset:0;z-index:4;flex-direction:column;justify-content:center;gap:.5rem;padding:0 var(--kenar);background:#fff;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
   .koyu .ust nav{background:#000}
   .ust nav a{font:400 2rem/1.2 "Instrument Serif",Georgia,serif;min-height:3.5rem;color:#000}
-  .ust nav .dil{margin-top:1.25rem;gap:.75rem}.ust nav .dil a{font:500 1rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;min-height:2.75rem;min-width:2.75rem}
+  .ust nav .dil{margin-top:1.25rem}
+  .dil summary{justify-content:flex-start;width:max-content;font-size:1rem;font-weight:500}
+  .ust nav .dil ul{position:absolute;top:100%;right:auto;left:0;min-width:9rem;padding:0;border:0;box-shadow:none;background:transparent}
+  .ust nav .dil ul a{padding:0;font:500 1rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;min-height:2.75rem}
+  .koyu .ust nav .dil ul,.ana.beyazda .ust nav .dil ul{background:transparent;border:0}
+  .ana.beyazda .ust nav .dil ul a{color:#000}
+  /* JavaScript yoksa menü düğmesi çalışmaz: bağlantılar ve dil seçici başlıkta açık durur. */
+  html:not(.js) .cep{display:none}
+  html:not(.js) .ust .kap{flex-wrap:wrap}
+  html:not(.js) .ust nav{align-items:flex-start;position:static;width:100%;flex-direction:row;flex-wrap:wrap;gap:0 1.25rem;padding:0;background:none;visibility:visible;opacity:1}
+  html:not(.js) .ust nav a{font-size:1.25rem;min-height:2.75rem}
+  html:not(.js) .ust nav .dil{margin-top:0}
   .koyu .ust nav a{color:#fff}
   .menu-acik{overflow:hidden}
   .menu-acik .ust nav{visibility:visible;opacity:1;transition:opacity .2s}
