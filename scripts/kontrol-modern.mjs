@@ -12,8 +12,7 @@ for (const f of kaynak) {
   const c = path.join(site, url.endsWith('/') ? url + 'index.html' : url);
   if (!fs.existsSync(c)) { r.hata(`sayfa üretilmemiş: ${url}`); continue; }
   const h = fs.readFileSync(c, 'utf8');
-  const dil = url.startsWith('/b2b/') ? 'en' : 'tr'; // /b2b/ yurt dışı müşteriler için İngilizce
-  if (!h.includes(`<html lang="${dil}"`)) r.hata(`${url}: lang="${dil}" yok`);
+  if (!/<html lang="tr"/.test(h)) r.hata(`${url}: lang="tr" yok`);
   if ((h.match(/<h1[\s>]/g) || []).length !== 1) r.hata(`${url}: tek h1 olmalı`);
   if (!h.includes('src="/assets/v1/js/analytics.js"')) r.hata(`${url}: ölçüm betiği yok`);
   if (/<img\b[^>]*src="https?:\/\//.test(h)) r.hata(`${url}: dış görsel`);
