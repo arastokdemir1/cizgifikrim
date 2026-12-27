@@ -92,6 +92,14 @@
     send('POST', 'site_visits', visitRow).catch(uyar);
   }
 
+  // Etiketle gelen ziyaretçi Mağaza Radarı kaydına geçerse aynı etiket kayıt bağlantısına taşınır (yoksa her kayıt 'site-landing' görünür).
+  if (currentKaynak) {
+    const tasi = () => document.querySelectorAll('a[href^="https://uye.cizgifikrim.net/#/kayit"]').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('href').replace(/([?&]kaynak=)[a-z0-9-]*/, `$1${currentKaynak}`));
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tasi); else tasi();
+  }
+
   const start = Date.now();
   let durationSent = false;
   const sendDuration = () => {
