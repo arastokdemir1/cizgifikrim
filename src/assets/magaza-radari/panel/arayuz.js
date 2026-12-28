@@ -152,7 +152,7 @@ function menuGruplari() {
   if (!uo || !uo.erisim) return [{ g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "plan", ad: "Plan seçimi", ik: "liste" }, gbMenuOge()].concat(yoneticiMi() ? [gbYonMenuOge()] : []) }];
   return [{ g: "Radar", o: [{ r: "", ad: "Genel Bakış", ik: "panel" }, { r: "yeni", ad: "Yeni Mağazalar", ik: "radar" }, { r: "magazalar", ad: "Mağazalar", ik: "tablo" }] },
     { g: "Çalışma", o: [{ r: "listeler", ad: "Listeler", ik: "liste", yakinda: true }, { r: "alarmlar", ad: "Alarmlar", ik: "zil", yakinda: true }, { r: "disa-aktar", ad: "Dışa Aktar", ik: "indir" }] },
-    { g: "Entegrasyon", o: [{ r: "mcp", ad: "MCP / Yapay zekâ", ik: "mcp", yakinda: true }] },
+    { g: "Entegrasyon", o: [{ r: "mcp", ad: "MCP / Yapay zekâ", kisa: "MCP", ik: "mcp", yakinda: true }] },
     { g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "ayarlar", ad: "Ayarlar", ik: "ayar" }, gbMenuOge()].concat(yoneticiMi() ? [{ r: "yonetici", ad: "Yönetici", ik: "ayar" }, gbYonMenuOge()] : []) }];
 }
 function menuDuz() { var o = []; menuGruplari().forEach(function (x) { x.o.forEach(function (i) { o.push(i); }); }); return o; }
@@ -167,7 +167,7 @@ function yanCiz() {
     h("div", { "class": "genislet-kap" }, h("button", { "class": "ikon-btn", type: "button", id: "genislet", "aria-label": "Menüyü genişlet", title: "Menüyü genişlet", onclick: function () { darDegis(); var b = document.getElementById("daralt"); if (b) b.focus(); } }, ikon("sag"))),
     h("nav", { "class": "menu", "aria-label": "Ana gezinme" }, menuGruplari().map(function (gr) {
       return h("div", null, h("div", { "class": "grup-ad" }, gr.g), gr.o.map(function (o) {
-        if (o.yakinda) return h("span", { "class": "yakinda-oge", role: "link", "aria-disabled": "true", "aria-label": o.ad + " yakında", title: o.ad + " yakında" }, ikon(o.ik), h("span", { "class": "ad" }, o.ad), h("span", { "class": "rozet" }, "Yakında"));
+        if (o.yakinda) return h("span", { "class": "yakinda-oge", role: "link", "aria-disabled": "true", "aria-label": o.ad + " yakında", title: o.ad + " yakında" }, ikon(o.ik), h("span", { "class": "ad" }, o.kisa || o.ad), h("span", { "class": "rozet" }, "Yakında"));
         return h("a", { href: "#/" + o.r, title: S.dar ? o.ad : null, "aria-current": cur === o.r ? "page" : null, onclick: function () { T.menu = false; kabukDurum(); } }, ikon(o.ik), h("span", { "class": "ad" }, o.ad), o.rz ? o.rzAd ? [h("span", { "class": "rozet vurgu", "aria-hidden": "true" }, String(o.rz)), h("span", { "class": "gorunmez" }, o.rzAd)] : h("span", { "class": "rozet" + (o.v && o.r === "alarmlar" ? " vurgu" : ""), "aria-label": o.rz + " adet" }, String(o.rz)) : null);
       }));
     })),

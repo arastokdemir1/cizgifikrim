@@ -542,9 +542,8 @@ input:not([type=checkbox]):not([type=radio]),textarea{min-height:44px;border-rad
   .app[data-dar="1"] .yakinda-oge .rozet{display:none}
 }
 @media (min-width:1024px) and (pointer:coarse){.app[data-dar="1"] .genislet-kap .ikon-btn{width:44px;height:44px}.app[data-dar="1"] .yakinda-oge{min-height:44px}}
-/* "Yakında" satırları öteki satırlarla aynı hizada, aynı yükseklikte ve tek satır; geniş menü "MCP / Yapay zekâ" sığacak kadar geniş. */
+/* "Yakında" satırları öteki satırlarla aynı hizada, aynı yükseklikte ve tek satır. */
 .yakinda-oge{gap:12px;padding:9px 10px;min-height:42px}
-.yakinda-oge .ad{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:-8px}
+.yakinda-oge .ad{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px),(pointer:coarse){.yakinda-oge{min-height:44px}}
-@media (min-width:1024px){:root{--yan-w:264px}}
 @media (max-width:1023px){.app[data-dar="1"] .yan-ust{justify-content:flex-start;padding:10px 8px 10px 14px}.app[data-dar="1"] .yan-kul .cubuk-kap{display:grid}}
