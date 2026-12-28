@@ -254,11 +254,10 @@ html{scroll-padding-top:6.5rem}
 .ikili ul{margin-top:1.5rem}.ikili li{padding:.75rem 0;border-top:1px solid rgb(128 128 128/.35)}
 .uzun{display:grid;grid-template-columns:5fr 7fr;gap:1.5rem clamp(2rem,6vw,6rem);padding-bottom:clamp(4.5rem,8vw,7.5rem)}
 .uzun p{font-size:1.25rem;line-height:1.6;max-width:34em}.uzun p + p{margin-top:1.25rem}
-.hizmetler .metin p{margin-top:1.25rem;font-size:1.25rem;line-height:1.55;max-width:28em}
-.hizmetler .elde{color:var(--sol)}
-.elde b{display:block;font-weight:500;font-size:.875rem;color:#0a0a0a}
+.hizmetler .metin p{margin-top:1.25rem;font-size:1.25rem;line-height:1.55;max-width:28em;color:#0a0a0a}
+.elde b{display:block;font-weight:500;font-size:.9375rem;color:var(--sol)}
 .ornek{min-width:0;margin:0;padding:clamp(1.25rem,3.5vw,3rem);border-radius:.5rem;background:#e4e4e4}
-.ornek figcaption{margin-bottom:1rem;font-size:.9375rem;font-weight:500;color:#333}
+.ornek figcaption{margin-bottom:1rem;font-size:1.125rem;font-weight:600;color:#0a0a0a}
 .ornek h3{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.5rem);line-height:1.15}
 .ornek .kagit-tek{padding:clamp(1.25rem,2.5vw,2.25rem);background:#fff;box-shadow:0 1.5rem 3rem rgba(0,0,0,.14)}
 .ornek dl{margin-top:1.25rem;border-top:2px solid #0a0a0a}
@@ -268,7 +267,7 @@ html{scroll-padding-top:6.5rem}
 .ornek dd.iyi{background:#fff;color:#0a0a0a}
 .ornek .kagit-tek p{margin-top:1.25rem;font-size:1.0625rem}.kagit-tek p b{display:block;font-weight:500;font-size:.875rem;color:var(--sol)}
 .ornek.liste,.ornek.cevap{background:#0a0a0a;color:#fff}
-.ornek.liste figcaption,.ornek.cevap figcaption{color:#bbb}
+.ornek.liste figcaption,.ornek.cevap figcaption{color:#fff}
 .ornek.liste ul{margin-top:1.25rem}
 .ornek.liste li{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid #333;font-size:clamp(1.0625rem,1rem + .4vw,1.375rem);line-height:1.35}
 .ornek.liste li::before{content:"";flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border:1.5px solid #fff;border-radius:.3125rem}
@@ -277,8 +276,8 @@ html{scroll-padding-top:6.5rem}
 .ornek.cevap .yanit{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid #444;font-size:clamp(1.125rem,1.05rem + .4vw,1.375rem);line-height:1.6;color:#ddd}
 .ornek mark{background:#fff;color:#0a0a0a;font-weight:500;padding:.05em .35em;white-space:nowrap}
 .ornek.video{padding:clamp(.75rem,2vw,1.5rem);background:#0a0a0a;color:#fff}
-.ornek.video figcaption{color:#bbb;margin:0 0 .75rem}
-.ornek video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:.25rem;background:#222}
+.ornek.video figcaption{color:#fff;margin:0 0 .75rem}
+.ornek video{display:block;width:100%;height:auto;aspect-ratio:6/5;border-radius:.25rem;background:#222}
 .ornek .durdur{margin-top:.25rem;min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-size:.9375rem;color:#fff;text-decoration:underline;text-underline-offset:.35em;cursor:pointer}
 .hizmet{padding-block:clamp(2rem,4vw,3.5rem);border-top:1px solid var(--cizgi)}
 .hizmet .bag{margin-top:1rem}
