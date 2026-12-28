@@ -72,3 +72,16 @@
   addEventListener("keydown", (e) => { if (e.key === "Tab") yukle(); }); setTimeout(yukle, 25000);
   if (scrollY > 30) yukle();
 })();
+
+/* Hizmetler sayfasındaki sessiz video: yalnız görünürken oynar; "hareketi azalt" açıksa hiç oynamaz, kare görünür. */
+(() => {
+  const v = document.querySelector(".ornek video");
+  if (!v || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const en = document.documentElement.lang === "en", d = document.createElement("button");
+  let durdu = false;
+  d.type = "button"; d.className = "durdur";
+  const yaz = () => { d.textContent = durdu ? (en ? "Play the video" : "Videoyu oynat") : (en ? "Pause the video" : "Videoyu durdur"); };
+  d.addEventListener("click", () => { durdu = !durdu; durdu ? v.pause() : v.play().catch(() => {}); yaz(); });
+  yaz(); v.after(d);
+  new IntersectionObserver(([g]) => { if (g.isIntersecting && !durdu) v.play().catch(() => {}); else v.pause(); }, { threshold: .35 }).observe(v);
+})();
