@@ -45,20 +45,25 @@
       var kk = [], gizli = [];
       if (kur) {
         if (e) kk.push({ tur: "eposta", deger: ROL[Math.floor(r() * ROL.length)] + "@" + ad, alt_tur: "rol", kaynak_url: "https://" + ad + "/iletisim" });
-        if (t) kk.push({ tur: "telefon", deger: (r() < 0.5 ? "0850 555 " : "0212 555 ") + ("0" + Math.floor(r() * 100)).slice(-2) + " " + ("0" + Math.floor(r() * 100)).slice(-2), alt_tur: "sabit", kaynak_url: "https://" + ad + "/iletisim" });
+        /* telefon maskeli: gerçek bir numaraya denk gelmesin. İkinci r() yalnız rastgele dizi kaymasın diye çekilir. */
+        if (t) kk.push({ tur: "telefon", deger: (r() < 0.5 ? "0850" : "0212") + " ••• •• " + (r(), ("0" + Math.floor(r() * 100)).slice(-2)), alt_tur: "sabit", kaynak_url: "https://" + ad + "/iletisim" });
         if (!kk.length) kur = false;
       } else if (e && r() < 0.5) gizli.push({ tur: "eposta", alt: "kisi" });
       else if (t && r() < 0.5) gizli.push({ tur: "telefon", alt: "cep" });
       var kanalTur = turler.slice(); if (r() < 0.2) kanalTur.push("adres");
       var onizleme = kk.length ? kk.slice(0, 2).map(function (k) { return { tur: k.tur, deger: k.deger }; }) : null;
-      liste.push({ id: ad, alan_adi: ad, altyapi: ALTYAPI[Math.floor(r() * ALTYAPI.length)], sektor: SEKTOR[Math.floor(r() * SEKTOR.length)], sehir: SEHIR[Math.floor(r() * SEHIR.length)],
+      var alt = ALTYAPI[Math.floor(r() * ALTYAPI.length)], sek = SEKTOR[Math.floor(r() * SEKTOR.length)], seh = SEHIR[Math.floor(r() * SEHIR.length)];
+      /* Shopify vitrinine istek atılmaz: iletişim (satış sayfasıyla aynı), sektör, şehir ve mağaza yaşı bilinmez; üründeki gibi "yeni" sayılmaz. Yukarıdaki r() çağrıları yine yapılır. */
+      var sh = alt === "Shopify"; if (sh) { kur = false; kk = []; gizli = []; kanalTur = []; onizleme = null; sek = null; seh = null; yenilik = "diger"; kayit = null; icerik = null; }
+      liste.push({ id: ad, alan_adi: ad, altyapi: alt, sektor: sek, sehir: seh,
         ilk_gorulme: ilk, etiketler: [], kurumsal_iletisim: kur ? "dogrulandi" : "dogrulanmadi", on_izleme: onizleme, kanal_turleri: kanalTur, kurumsal_kanallar: kk,
-        iletisim_sayfasi_url: "https://" + ad + "/iletisim", iletisim_sayfasi_mi: true, gizli_kanallar: gizli, yenilik: yenilik, kayit_tarihi: kayit, ilk_icerik_tarihi: icerik });
+        iletisim_sayfasi_url: sh ? null : "https://" + ad + "/iletisim", iletisim_sayfasi_mi: !sh, gizli_kanallar: gizli, yenilik: yenilik, kayit_tarihi: kayit, ilk_icerik_tarihi: icerik });
     }
     /* örnek kapsamı garanti: kişi ifadeli (gizli) kanal en az bir mağazada */
-    if (!liste.some(function (m) { return m.gizli_kanallar.length; })) { liste[3].kurumsal_kanallar = []; liste[3].on_izleme = null; liste[3].kurumsal_iletisim = "dogrulanmadi"; liste[3].gizli_kanallar = [{ tur: "eposta", alt: "kisi" }]; }
-    /* sentetik "mağaza değil" siteler (hizmet/kurum): gizle anahtarını göstermek için */
-    for (var k = 0; k < 9; k++) { var c = JSON.parse(JSON.stringify(liste[k])), a2 = "ornek-kurum-00" + (k + 1) + ".example"; c.id = a2; c.alan_adi = a2; c.sektor = "magaza-degil"; c.iletisim_sayfasi_url = "https://" + a2 + "/iletisim"; c.ilk_gorulme = gunEkle(bugun, -(k % 3)); liste.push(c); }
+    if (!liste.some(function (m) { return m.gizli_kanallar.length; })) { var g1 = liste.slice(3).filter(function (m) { return m.altyapi !== "Shopify"; })[0]; g1.kurumsal_kanallar = []; g1.on_izleme = null; g1.kurumsal_iletisim = "dogrulanmadi"; g1.gizli_kanallar = [{ tur: "eposta", alt: "kisi" }]; }
+    /* sentetik "mağaza değil" siteler (hizmet/kurum): gizle anahtarını göstermek için. Shopify'dan kopyalanmaz (orada sektör bilinmez). */
+    var ornekler = liste.filter(function (m) { return m.altyapi !== "Shopify"; });
+    for (var k = 0; k < 9; k++) { var c = JSON.parse(JSON.stringify(ornekler[k])), a2 = "ornek-kurum-00" + (k + 1) + ".example"; c.id = a2; c.alan_adi = a2; c.sektor = "magaza-degil"; c.iletisim_sayfasi_url = "https://" + a2 + "/iletisim"; c.ilk_gorulme = gunEkle(bugun, -(k % 3)); liste.push(c); }
     return liste;
   }
   function tumu() { var b = bugunIso(); if (!MAG || BUGUN !== b) { BUGUN = b; MAG = veriUret(b); } return MAG; }
