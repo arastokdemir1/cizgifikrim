@@ -254,6 +254,11 @@ html{scroll-padding-top:6.5rem}
 .ikili ul{margin-top:1.5rem}.ikili li{padding:.75rem 0;border-top:1px solid rgb(128 128 128/.35)}
 .uzun{display:grid;grid-template-columns:5fr 7fr;gap:1.5rem clamp(2rem,6vw,6rem);padding-bottom:clamp(4.5rem,8vw,7.5rem)}
 .uzun p{font-size:1.25rem;line-height:1.6;max-width:34em}.uzun p + p{margin-top:1.25rem}
+.hizmet{padding-block:clamp(2rem,4vw,3.5rem);border-top:1px solid var(--cizgi)}
+.hizmet + .adimlar{padding-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--cizgi)}
+.hizmet strong{display:block;font-weight:500;font-size:.9375rem;color:var(--sol)}
+.adimlar.bes li p{margin-top:0;color:inherit}
+@media (min-width:1001px){.adimlar.bes ol{grid-template-columns:repeat(5,1fr);gap:1.5rem}}
 .dortlu{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5%;width:92%}
 .dortlu img{width:100%;border-radius:.375rem}
 .satir .dortlu{grid-template-columns:1fr 1fr;width:50%;gap:.5rem}

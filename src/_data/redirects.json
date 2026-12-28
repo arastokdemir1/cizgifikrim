@@ -447,11 +447,6 @@
       "status": 301
     },
     {
-      "from": "/tr/hizmetler/",
-      "to": "/tr/projeler/web-siteleri/",
-      "status": 301
-    },
-    {
       "from": "/tr/urunler/",
       "to": "/tr/projeler/",
       "status": 301
