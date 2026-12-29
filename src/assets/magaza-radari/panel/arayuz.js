@@ -506,7 +506,7 @@ function csvBilgiYukle() {
 function csvIndirTikla() {
   var C = PN.csv; if (C.yuk === "indiriliyor") return; C.yuk = "indiriliyor"; C.son = ""; C.hata = ""; ciz();
   API.csvIndir(sorgu(C, {})).then(function (t) { var ay = C.bilgi && C.bilgi.ay ? C.bilgi.ay : "";
-    var ok = csvKaydet(t, "magaza-radari" + (ay ? "-" + ay : "") + ".csv"), bs = API.csvBaslik ? API.csvBaslik() : null; C.yuk = "hazir"; C.sonPlan = false;
+    var ok = csvKaydet(t, "magaza-kesif" + (ay ? "-" + ay : "") + ".csv"), bs = API.csvBaslik ? API.csvBaslik() : null; C.yuk = "hazir"; C.sonPlan = false;
       if (!ok) C.son = "Dosya oluşturulamadı. Süzgeci daraltıp yeniden deneyin.";
       else if (bs && bs.doldu) { C.son = (bs.indirilen != null ? bs.indirilen.toLocaleString("tr-TR") : "Seçilen") + " mağaza indirildi, hakkınız doldu."; C.sonPlan = true; bildir(C.son); }
       else { C.son = "CSV indirildi" + (bs && bs.indirilen != null ? " (" + bs.indirilen.toLocaleString("tr-TR") + " mağaza)." : "."); bildir("CSV indirildi."); }
