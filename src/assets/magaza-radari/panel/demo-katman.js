@@ -1,4 +1,4 @@
-/* Mağaza Radarı: DEMO KATMANI (demo-katman.js) — tek dosya, bağımlılık yok.
+/* Mağaza Keşif: DEMO KATMANI (demo-katman.js) — tek dosya, bağımlılık yok.
    Panel JS'inden ÖNCE yüklenir. Panelin /api/* çağrılarını tarayıcı içinde cevaplar; ağa HİÇBİR istek göndermez.
    Panel dosyası (air-26b index.html) DEĞİŞMEZ; demo yalnız bu katmanın yüklenmesiyle açılır (window.__MR_DEMO).
    Veri: sabit tohumlu sentetik küme (ornek-magaza-NNN.example); tarihler tarayıcının bugününe göre göreli (liste bayatlamaz).
@@ -26,7 +26,7 @@
   var SEKTOR = ["moda", "kozmetik", "ev", "gıda", "elektronik", "spor", "bebek", "takı"];
   var SEHIR = ["İstanbul", "İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Kocaeli", "Konya", "Eskişehir", null];
   var ROL = ["info", "destek", "satis", "iletisim", "musteri"];
-  var YENILIK_TANIM = "Yeni mağaza: alan adı, radarın tespitinden en fazla 60 gün önce kaydedilmiş mağazadır. Muhtemelen yeni: mağaza içi ilk içerik tarihi son 60 gün içinde olan mağazadır. Tarihler kamuya açık kayıtlardan alınır; kesinlik garanti edilmez.";
+  var YENILIK_TANIM = "Yeni mağaza: alan adı, tespitimizden en fazla 60 gün önce kaydedilmiş mağazadır. Muhtemelen yeni: mağaza içi ilk içerik tarihi son 60 gün içinde olan mağazadır. Tarihler kamuya açık kayıtlardan alınır; kesinlik garanti edilmez.";
   var KANALLAR = ["eposta", "telefon", "whatsapp", "adres"];
   var SIRALA = ["ilk_gorulme:desc", "ilk_gorulme:asc", "alan_adi:asc", "alan_adi:desc", "altyapi:asc", "sektor:asc", "sehir:asc"];
   var N = 140, GUN_ARALIK = 45;
@@ -89,7 +89,7 @@
   }
   function planlar() { return { planlar: [
     { anahtar: "baslangic", ad: "Başlangıç", tutar: 249, erken_tutar: null, satin_al_linki: null },
-    { anahtar: "radar", ad: "Radar", tutar: 399, eski_tutar: 749, erken_tutar: null, satin_al_linki: null },
+    { anahtar: "radar", ad: "Keşif", tutar: 399, eski_tutar: 749, erken_tutar: null, satin_al_linki: null },
     { anahtar: "ajans", ad: "Ajans", tutar: 1499, erken_tutar: null, satin_al_linki: null }] }; }
   function yasal() { var m = "Bu bir örnek görünümdür; yasal metinler hesap açılırken gösterilir."; return { kvkk_aydinlatma: { etiket: "Örnek", baslik: "KVKK aydınlatma metni", metin: m, url: "https://cizgifikrim.net/magaza-radari/gizlilik-kvkk/" }, kosullar: { etiket: "Örnek", baslik: "Mesafeli satış ve abonelik koşulları", metin: m, url: "https://cizgifikrim.net/magaza-radari/mesafeli-satis-sozlesmesi/" } }; }
   function csvDurum() { var b = BUGUN; return { ay: b.slice(0, 7), limit: 10000, kullanilan: 1240, kalan: 8760 }; }

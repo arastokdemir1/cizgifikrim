@@ -150,7 +150,7 @@ function yigilBar(parcalar, toplam) {
 function menuGruplari() {
   var uo = T.ben ? MR.uyeOzet(T.ben) : null;
   if (!uo || !uo.erisim) return [{ g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "plan", ad: "Plan seçimi", ik: "liste" }, gbMenuOge()].concat(yoneticiMi() ? [gbYonMenuOge()] : []) }];
-  return [{ g: "Radar", o: [{ r: "", ad: "Genel Bakış", ik: "panel" }, { r: "yeni", ad: "Yeni Mağazalar", ik: "radar" }, { r: "magazalar", ad: "Mağazalar", ik: "tablo" }] },
+  return [{ g: "Keşif", o: [{ r: "", ad: "Genel Bakış", ik: "panel" }, { r: "yeni", ad: "Yeni Mağazalar", ik: "radar" }, { r: "magazalar", ad: "Mağazalar", ik: "tablo" }] },
     { g: "Çalışma", o: [{ r: "listeler", ad: "Listeler", ik: "liste", yakinda: true }, { r: "alarmlar", ad: "Alarmlar", ik: "zil", yakinda: true }, { r: "disa-aktar", ad: "Dışa Aktar", ik: "indir" }] },
     { g: "Entegrasyon", o: [{ r: "mcp", ad: "MCP / Yapay zekâ", kisa: "MCP", ik: "mcp", yakinda: true }] },
     { g: "Hesap", o: [{ r: "hesap", ad: "Üyelik", ik: "kisi" }, { r: "ayarlar", ad: "Ayarlar", ik: "ayar" }, gbMenuOge()].concat(yoneticiMi() ? [{ r: "yonetici", ad: "Yönetici", ik: "ayar" }, gbYonMenuOge()] : []) }];
@@ -160,8 +160,8 @@ function kabukDurum() { APP.setAttribute("data-dar", S.dar ? "1" : "0"); APP.set
 function yanCiz() {
   var cur = T.rota[0], p = paket();
   koy(YAN, 
-    h("div", { "class": "yan-ust" }, h("button", { "class": "logo", type: "button", style: "border:0", "aria-label": S.dar ? "Menüyü genişlet" : "Mağaza Radarı", title: S.dar ? "Menüyü genişlet" : "", onclick: function () { if (S.dar) darDegis(); } }, logoImg()),
-      h("div", { "class": "calisma" }, h("b", null, "Mağaza Radarı"), h("span", null, "Radar paneli")),
+    h("div", { "class": "yan-ust" }, h("button", { "class": "logo", type: "button", style: "border:0", "aria-label": S.dar ? "Menüyü genişlet" : "Mağaza Keşif", title: S.dar ? "Menüyü genişlet" : "", onclick: function () { if (S.dar) darDegis(); } }, logoImg()),
+      h("div", { "class": "calisma" }, h("b", null, "Mağaza Keşif"), h("span", null, "Keşif paneli")),
       h("button", { "class": "ikon-btn daralt", type: "button", id: "daralt", "aria-label": "Menüyü daralt", title: "Menüyü daralt", onclick: function () { darDegis(); var b = document.getElementById("genislet"); if (b) b.focus(); } }, ikon("sol")),
       h("button", { "class": "ikon-btn menu-ac", type: "button", "aria-label": "Menüyü kapat", onclick: function () { T.menu = false; kabukDurum(); } }, ikon("kapat"))),
     h("div", { "class": "genislet-kap" }, h("button", { "class": "ikon-btn", type: "button", id: "genislet", "aria-label": "Menüyü genişlet", title: "Menüyü genişlet", onclick: function () { darDegis(); var b = document.getElementById("daralt"); if (b) b.focus(); } }, ikon("sag"))),
@@ -179,7 +179,7 @@ function ustCiz() {
   var cur = T.rota[0], ad = (menuDuz().filter(function (o) { return o.r === cur; })[0] || ({ ad: ({ plan: "Plan seçimi", yonetici: "Yönetici", giris: "Giriş", "geri-bildirim": "Geri bildirim", "geri-bildirimler": "Geri bildirimler", kaynaklar: "Kaynaklar" })[cur] || "Genel Bakış" })).ad;
   koy(UST, 
     h("button", { "class": "ikon-btn menu-ac", type: "button", id: "menu-ac", "aria-label": "Menüyü aç", "aria-expanded": String(T.menu), onclick: function () { T.menu = !T.menu; kabukDurum(); } }, ikon("menu")),
-    h("nav", { "class": "kirinti", "aria-label": "Konum" }, h("span", null, "Mağaza Radarı"), h("span", { "class": "ayr" }, "/"), h("b", { id: "kirinti-son" }, ad)),
+    h("nav", { "class": "kirinti", "aria-label": "Konum" }, h("span", null, "Mağaza Keşif"), h("span", { "class": "ayr" }, "/"), h("b", { id: "kirinti-son" }, ad)),
     h("button", { "class": "ara-dugme", type: "button", id: "ara-ac", onclick: paletAc, "aria-label": "Ara ve komut paleti, kısayol Ctrl veya Komut ile K" }, ikon("ara"), h("span", null, "Ara veya komut yaz"), h("kbd", null, "⌘K")),
     h("button", { "class": "ikon-btn", type: "button", id: "tema-dugme", "aria-label": "Tema: " + TEMA_AD[S.tema] + ". Değiştirmek için basın", title: "Tema: " + TEMA_AD[S.tema], onclick: temaDegis }, ikon("ay")),
     T.ben ? h("button", { "class": "btn kucuk cikis-ust", type: "button", id: "cikis-ust", "aria-label": "Çıkış yap", title: "Çıkış yap", onclick: cikisYap }, ikon("cikis"), h("span", { "class": "cikis-yazi" }, "Çıkış yap")) : null,
@@ -271,7 +271,7 @@ function listeYukle(k) {
   (k === "mag" ? API.panelMagazalar(q) : API.panelYeni(q)).then(function (d) { if (L.sira !== sira) return; L.veri = d; L.yuk = "hazir"; ciz(); }, function (e) { if (L.sira !== sira) return; panelHata(e, L); });
 }
 var YENI_VARSAYILAN = "yeni_ve_muhtemelen_yeni";
-var YENI_TANIM = "Yeni mağaza: alan adı, radarın tespitinden en fazla 60 gün önce kaydedilmiş mağazadır. Muhtemelen yeni: mağaza içi ilk içerik tarihi son 60 gün içinde olan mağazadır. Tarihler kamuya açık kayıtlardan alınır; kesinlik garanti edilmez.";
+var YENI_TANIM = "Yeni mağaza: alan adı, tespitimizden en fazla 60 gün önce kaydedilmiş mağazadır. Muhtemelen yeni: mağaza içi ilk içerik tarihi son 60 gün içinde olan mağazadır. Tarihler kamuya açık kayıtlardan alınır; kesinlik garanti edilmez.";
 function listeYenile(k) { var L = listeK(k); L.yuk = ""; L.veri = null; ciz(); }
 /* Tarih alanı: gg.aa.yyyy metin girişi; süzgece ISO (yyyy-aa-gg) gider. */
 function trTarihIso(t) {
@@ -435,7 +435,7 @@ function listeGovde(k) {
   if (L.yuk === "yukleniyor") return iskeletler(4);
   if (L.yuk === "hata") return h("div", { "class": "kart bos", role: "alert", id: "liste-hata" }, h("h2", null, "Liste yüklenemedi"), h("p", null, L.hata, " Yeniden dene düğmesine basın."), h("button", { "class": "btn ana", type: "button", id: "yeniden", onclick: function () { listeYenile(k); } }, "Yeniden dene"));
   var d = L.veri || { magazalar: [], toplam: 0 };
-  if (k === "yeni" && L.tur === "diger") return [h("section", { "class": "kart yigin", id: "diger-kart" }, h("h2", null, "Radara eklenen diğer mağazalar"), h("p", { "class": "sayi-buyuk mono", id: "diger-say" }, d.toplam.toLocaleString("tr-TR")), h("p", { "class": "muted" }, "Bu mağazalar yeni ya da muhtemelen yeni olarak sunulmaz; liste burada gösterilmez. Bu mağazalara Mağazalar sayfasından ulaşabilirsiniz."), h("a", { "class": "btn", href: "#/magazalar", id: "diger-git" }, "Mağazalar sayfasına git")), veriZamanNot(d.veri_zamani)];
+  if (k === "yeni" && L.tur === "diger") return [h("section", { "class": "kart yigin", id: "diger-kart" }, h("h2", null, "Listeye eklenen diğer mağazalar"), h("p", { "class": "sayi-buyuk mono", id: "diger-say" }, d.toplam.toLocaleString("tr-TR")), h("p", { "class": "muted" }, "Bu mağazalar yeni ya da muhtemelen yeni olarak sunulmaz; liste burada gösterilmez. Bu mağazalara Mağazalar sayfasından ulaşabilirsiniz."), h("a", { "class": "btn", href: "#/magazalar", id: "diger-git" }, "Mağazalar sayfasına git")), veriZamanNot(d.veri_zamani)];
   if (!d.magazalar.length) return bosKutu("Sonuç yok", k === "yeni" ? "Bu tarih aralığında ve süzgeçlerle yeni mağaza görünmüyor. Aralığı genişletmeyi deneyin." : "Bu süzgeçlerle eşleşen mağaza yok. Süzgeçleri gevşetmeyi deneyin.", h("button", { "class": "btn", type: "button", onclick: function () { Object.keys(L.f).forEach(function (a) { L.f[a] = ""; }); L.sayfa = 1; L.yuk = ""; ciz(); } }, "Süzgeçleri temizle"));
   return [h("div", { "class": "liste-ust" }, h("p", { "class": "muted", id: "sonuc-say", role: "status" }, "Sonuç: " + d.toplam.toLocaleString("tr-TR") + " mağaza" + (typeof d.kurumsal_eposta_sayisi === "number" ? " · E-postası olan: " + d.kurumsal_eposta_sayisi.toLocaleString("tr-TR") : ""), (k === "yeni" && d.baslangic ? h("span", { "class": "tarih-aralik" }, " · " + MR.trTarih(d.baslangic) + " – " + MR.trTarih(d.bitis)) : null)), kvkkAcilir(), gorunumAnahtar()),
     magaListe(k, d.magazalar), sayfalama(L, d.toplam, d.boyut || S.boyut), veriZamanNot(d.veri_zamani)];
@@ -443,7 +443,7 @@ function listeGovde(k) {
 var KISA_SEKME = { yeni_ve_muhtemelen_yeni: "Tümü", yeni: "Yeni", muhtemelen_yeni: "Muhtemelen", diger: "Diğer" };
 function yeniSekmeler() {
   var L = listeK("yeni"), say = (L.sayilar || {}), tur = L.tur || YENI_VARSAYILAN;
-  var S0 = [[YENI_VARSAYILAN, "Yeni ve muhtemelen yeni", (say.yeni != null && say.muhtemelen_yeni != null) ? say.yeni + say.muhtemelen_yeni : null], ["yeni", "Yeni", say.yeni], ["muhtemelen_yeni", "Muhtemelen yeni", say.muhtemelen_yeni], ["diger", "Radara eklenen diğer", say.diger]];
+  var S0 = [[YENI_VARSAYILAN, "Yeni ve muhtemelen yeni", (say.yeni != null && say.muhtemelen_yeni != null) ? say.yeni + say.muhtemelen_yeni : null], ["yeni", "Yeni", say.yeni], ["muhtemelen_yeni", "Muhtemelen yeni", say.muhtemelen_yeni], ["diger", "Listeye eklenen diğer", say.diger]];
   return h("div", { "class": "segment", role: "group", "aria-label": "Mağaza türü", id: "yeni-sekmeler" }, S0.map(function (x) {
     return h("button", { "class": "sekme", type: "button", "aria-label": x[1] + (x[2] != null ? " " + x[2] : ""), "data-tur": x[0], "aria-pressed": String(tur === x[0]), onclick: function () { L.tur = x[0]; L.sayfa = 1; L.yuk = ""; L.veri = null; ciz(); } }, h("span", { "class": "et-uzun" }, x[1]), h("span", { "class": "et-kisa", "aria-hidden": "true" }, KISA_SEKME[x[0]] || x[1]), x[2] != null ? h("span", { "class": "muted mono" }, " " + Number(x[2]).toLocaleString("tr-TR")) : null);
   }));
@@ -452,7 +452,7 @@ function ekranYeni() {
   filtreYukle(); durumYukle(); var L = listeK("yeni"); if (!L.tur) L.tur = YENI_VARSAYILAN;
   var d = L.veri, tanim = (d && d.tanim) || YENI_TANIM;
   if (d && d.sayilar) L.sayilar = d.sayilar;
-  return [baslik("Yeni Mağazalar", "Seçili aralıkta radara eklenen mağazalar (varsayılan son 7 gün).", h("button", { "class": "btn", type: "button", id: "yenile", onclick: function () { listeYenile("yeni"); } }, "Yenile")),
+  return [baslik("Yeni Mağazalar", "Seçili aralıkta listeye eklenen mağazalar (varsayılan son 7 gün).", h("button", { "class": "btn", type: "button", id: "yenile", onclick: function () { listeYenile("yeni"); } }, "Yenile")),
     
     d && d.yenilik_bilinmiyor ? h("div", { "class": "bant bilgi", role: "status", id: "yenilik-yok" }, "Yenilik bilgisi bu veri kopyasında henüz hazır değil; mağazalar yeni olarak işaretlenmiyor.") : null,
     mnSerit(d), h("div", { "class": "yeni-ust" }, yeniSekmeler(), bilgiAcilir(tanim, "yeni-tanim")), suzgecBar("yeni"), listeGovde("yeni")];
@@ -484,7 +484,7 @@ function ekranGenel() {
   var d = G.veri, k = d.kpi || {}, seri = d.seri || [], adet = seri.map(function (x) { return x.adet; }), son7 = adet.slice(-7);
   var dag = d.dagilim || {}; SPARK_GUN = seri.map(function (x) { return x.gun; });
   function hb(a, alan) { var top = MR.topla(a.map(function (x) { return x.adet; })); return a.length ? hbListe(a.slice(0, 8).map(function (x) { return { ad: x.ad, et: alan === "sektor" ? sektorAd(x.ad) : x.ad, n: x.adet }; }), top, null, alan) : h("p", { "class": "muted" }, "Veri yok."); }
-  return [baslik("Genel Bakış", "Radarın son durumu.", h("button", { "class": "btn", type: "button", id: "gb-yenile", onclick: function () { G.yuk = ""; G.veri = null; ciz(); } }, "Yenile")), rehberKart(), mnSerit(d),
+  return [baslik("Genel Bakış", "Listenin son durumu.", h("button", { "class": "btn", type: "button", id: "gb-yenile", onclick: function () { G.yuk = ""; G.veri = null; ciz(); } }, "Yenile")), rehberKart(), mnSerit(d),
     h("div", { "class": "kpi-izgara kpi6" }, kpiKart("Bugün yeni mağaza", k.bugun_yeni, null, "", son7), kpiKart("Bu hafta (7 gün)", k.son7_yeni, MR.degisimHaftalik(k.son7_yeni, k.onceki7_yeni), "%", son7), kpiKart("Son 30 gün", k.son30_yeni, null, "", adet.length > 1 ? adet : [0, 0]), kpiKart("Doğrulanmış mağaza", k.toplam_magaza != null ? Number(k.toplam_magaza).toLocaleString("tr-TR") : null, null, "", son7, d.veri_zamani ? "güncelleme " + trZaman(d.veri_zamani).replace(/^(\d{2}\.\d{2})\.\d{4}/, "$1") : ""), kpiKart("E-posta veya telefonu olan", k.kurumsal_iletisimli != null ? Number(k.kurumsal_iletisimli).toLocaleString("tr-TR") : null, null, "", son7), kpiKart("E-postası olan", k.kurumsal_eposta_magaza != null ? Number(k.kurumsal_eposta_magaza).toLocaleString("tr-TR") : null, null, "", son7)),
     h("div", { "class": "izgara2" }, h("section", { "class": "kart" }, kartBas("Son 30 günde yeni mağaza"), seri.length ? barGrafik(adet, seri.map(function (x) { return etiketTr(x.gun); }), "Son 30 gün", seri.map(function (x) { return x.gun; })) : h("p", { "class": "muted" }, "Veri yok."), h("p", { "class": "muted", style: "font-size:13px" }, "Toplam " + MR.topla(adet) + " mağaza")),
       h("section", { "class": "kart" }, kartBas("Altyapı dağılımı (son 30 günde yeni)"), hb(dag.altyapi || [], "altyapi"))),
@@ -493,7 +493,7 @@ function ekranGenel() {
     veriZamanNot(d.veri_zamani)];
 }
 function ekranYakinda(ad, aciklama) { return [baslik(ad, aciklama), h("section", { "class": "kart bos", id: "yakinda" }, h("h2", null, ad + " yakında"), h("p", null, "Bu bölüm ilk sürümde yok. Hazır olduğunda burada açılacak."), h("a", { "class": "btn ana", href: "#/magazalar" }, "Mağazalara git"))]; }
-function ekranMcp() { return ekranYakinda("MCP / Yapay zekâ", "Radar verisine yapay zekâ uygulamalarından bağlanma."); }
+function ekranMcp() { return ekranYakinda("MCP / Yapay zekâ", "Mağaza Keşif verisine yapay zekâ uygulamalarından bağlanma."); }
 /* Dışa aktar (CSV) */
 function csvKaydet(metin, ad) {
   try { var m = metin.charCodeAt(0) === 0xFEFF ? metin : "﻿" + metin, b = new g.Blob([m], { type: "text/csv;charset=utf-8" }), u = g.URL.createObjectURL(b), a = h("a", { href: u, download: ad });
@@ -707,7 +707,7 @@ var GIRIS0 = function () { return { mod: "giris", e: "", k: false, s: false, hat
 function girisSifirla() { T.giris = GIRIS0(); T.sf = null; }
 function temaDugme() { return h("button", { "class": "ikon-btn giris-tema", type: "button", id: "giris-tema", "aria-label": "Tema: " + TEMA_AD[S.tema] + ". Değiştirmek için basın", onclick: function () { temaDegis(); ciz(); } }, ikon("ay")); }
 function logoImg() { return sv("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, sv("path", { d: "M15.25 3.75H5.25A1.5 1.5 0 0 0 3.75 5.25V18.75A1.5 1.5 0 0 0 5.25 20.25H18.75A1.5 1.5 0 0 0 20.25 18.75V8.75" }), sv("circle", { cx: "20.25", cy: "3.75", r: "1.5", "class": "nokta" })); }
-function markaSatir() { return h("div", { "class": "giris-marka" }, h("span", { "class": "logo", "aria-hidden": "true" }, logoImg()), h("b", null, "Mağaza Radarı")); }
+function markaSatir() { return h("div", { "class": "giris-marka" }, h("span", { "class": "logo", "aria-hidden": "true" }, logoImg()), h("b", null, "Mağaza Keşif")); }
 function radarIll() {
   var svg = sv("svg", { viewBox: "0 0 320 320", "aria-hidden": "true", focusable: "false", fill: "none" });
   [144, 108, 72, 36].forEach(function (r) { svg.appendChild(sv("circle", { "class": "halka", cx: "160", cy: "160", r: String(r) })); });
@@ -719,7 +719,7 @@ function radarIll() {
   return h("div", { "class": "radar-ill", "aria-hidden": "true" }, svg);
 }
 function degerPanel() {
-  return h("aside", { "class": "giris-deger", "aria-label": "Mağaza Radarı" }, radarIll(), h("p", { "class": "deger-baslik" }, "Yeni mağazalar radarınızda."));
+  return h("aside", { "class": "giris-deger", "aria-label": "Mağaza Keşif" }, radarIll(), h("p", { "class": "deger-baslik" }, "Yeni mağazalar listenizde."));
 }
 function kartSarmal(baslikMetin, govde, anahtar) {
   var ilk = !T.girisGoruldu; T.girisGoruldu = true;
@@ -1140,7 +1140,7 @@ function ekranGeriBildirim() {
   var konuSec = h("div", { "class": "gb-konular", role: "group", "aria-label": "Konu (isteğe bağlı)" }, Object.keys(KONU_AD).map(function (k) { return h("button", { "class": "chip gb-konu", type: "button", "data-konu": k, "aria-pressed": String(GB.konu === k), onclick: function () { GB.konu = GB.konu === k ? "" : k; T.odak = ["data-konu", k]; ciz(); } }, KONU_AD[k]); }));
   var liste = GB.mesajlar.length ? h("div", { "class": "gb-liste", id: "gb-liste", role: "log", "aria-label": "Yazışma", tabindex: "0" },
     GB.sonraki != null ? h("button", { "class": "btn kucuk gb-eski", type: "button", id: "gb-eski", disabled: GB.eskiYuk ? true : null, onclick: gbEski }, GB.eskiYuk ? "Yükleniyor…" : "Daha eski mesajlar") : null,
-    GB.mesajlar.map(function (m) { return m.yon === "uye" ? gbBalon(m, true, null) : gbBalon(m, false, "Mağaza Radarı"); }),
+    GB.mesajlar.map(function (m) { return m.yon === "uye" ? gbBalon(m, true, null) : gbBalon(m, false, "Mağaza Keşif"); }),
     GB.durum === "cozuldu" ? h("p", { "class": "gb-durum muted" }, "Bu konuşma çözüldü olarak işaretli. Yeni mesaj yazarsanız yeniden açılır.") : null)
     : h("div", { "class": "gb-bos", id: "gb-bos" }, ikon("sohbet"), h("p", null, "Fikir, hata ya da soru… Bize yazın, buradan cevaplarız."));
   return [bas, h("section", { "class": "kart gb-kart" }, liste,
