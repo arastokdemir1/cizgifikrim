@@ -495,6 +495,51 @@
       "from": "/blog/etiket/veri/",
       "to": "/tr/blog/",
       "status": 301
+    },
+    {
+      "from": "/magaza-radari/demo/",
+      "to": "/magaza-kesif/demo/panel/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/demo/panel/",
+      "to": "/magaza-kesif/demo/panel/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/gizlilik-kvkk/",
+      "to": "/magaza-kesif/gizlilik-kvkk/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/hakkimizda/",
+      "to": "/magaza-kesif/hakkimizda/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/iletisim/",
+      "to": "/magaza-kesif/iletisim/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/",
+      "to": "/magaza-kesif/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/iptal-iade-kosullari/",
+      "to": "/magaza-kesif/iptal-iade-kosullari/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/mesafeli-satis-sozlesmesi/",
+      "to": "/magaza-kesif/mesafeli-satis-sozlesmesi/",
+      "status": 301
+    },
+    {
+      "from": "/magaza-radari/teslimat-kosullari/",
+      "to": "/magaza-kesif/teslimat-kosullari/",
+      "status": 301
     }
   ]
 }

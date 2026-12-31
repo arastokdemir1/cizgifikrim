@@ -8,7 +8,7 @@
   var BETIK = null; try { BETIK = g.document && g.document.currentScript; } catch (e) { BETIK = null; }
   function oz(a, v) { try { var x = BETIK && BETIK.getAttribute(a); return x ? x : v; } catch (e) { return v; } }
   var AYAR = {
-    kayitUrl: oz("data-kayit-url", "/magaza-radari/#hesap"),     /* "Hesap oluştur" bağlantısı (üst pencere) */
+    kayitUrl: oz("data-kayit-url", "/magaza-kesif/#hesap"),     /* "Hesap oluştur" bağlantısı (üst pencere) */
     baslangic: oz("data-baslangic", "magazalar"),                /* açılış sayfası: genel | yeni | magazalar | disa-aktar | plan | hesap | ayarlar */
     onek: "mrdemo:",                                             /* depolama anahtarı öneki (gerçek panelle çakışmaz) */
     gecikmeMs: 90                                                /* iskelet görünsün diye küçük yapay gecikme */
@@ -91,7 +91,7 @@
     { anahtar: "baslangic", ad: "Başlangıç", tutar: null, erken_tutar: null, satin_al_linki: null },
     { anahtar: "radar", ad: "Keşif", tutar: null, erken_tutar: null, satin_al_linki: null },
     { anahtar: "ajans", ad: "Ajans", tutar: null, erken_tutar: null, satin_al_linki: null }] }; }
-  function yasal() { var m = "Bu bir örnek görünümdür; yasal metinler hesap açılırken gösterilir."; return { kvkk_aydinlatma: { etiket: "Örnek", baslik: "KVKK aydınlatma metni", metin: m, url: "https://cizgifikrim.net/magaza-radari/gizlilik-kvkk/" }, kosullar: { etiket: "Örnek", baslik: "Mesafeli satış ve abonelik koşulları", metin: m, url: "https://cizgifikrim.net/magaza-radari/mesafeli-satis-sozlesmesi/" } }; }
+  function yasal() { var m = "Bu bir örnek görünümdür; yasal metinler hesap açılırken gösterilir."; return { kvkk_aydinlatma: { etiket: "Örnek", baslik: "KVKK aydınlatma metni", metin: m, url: "https://cizgifikrim.net/magaza-kesif/gizlilik-kvkk/" }, kosullar: { etiket: "Örnek", baslik: "Mesafeli satış ve abonelik koşulları", metin: m, url: "https://cizgifikrim.net/magaza-kesif/mesafeli-satis-sozlesmesi/" } }; }
   function csvDurum() { var b = BUGUN; return { ay: b.slice(0, 7), limit: 10000, kullanilan: 1240, kalan: 8760 }; }
 
   function dag(l, a) { var o = {}; l.forEach(function (m) { if (m[a]) o[m[a]] = (o[m[a]] || 0) + 1; }); return Object.keys(o).map(function (k) { return { ad: k, adet: o[k] }; }).sort(function (x, y) { return y.adet - x.adet || (x.ad < y.ad ? -1 : 1); }); }

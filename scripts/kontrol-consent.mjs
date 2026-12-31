@@ -8,10 +8,10 @@ import { arg, dosyalar, Rapor } from './ortak.mjs';
 const site = arg('site', '_site');
 const r = new Rapor(`Form / yasal metin tutarlılığı (${site})`);
 let say = 0;
-// İstisna: /magaza-radari/ ayrı bir ürünün tanıtım sayfasıdır; kendi erken kayıt formu (Supabase radar_kayit RPC'si) ve kendi KVKK
+// İstisna: /magaza-kesif/ ayrı bir ürünün tanıtım sayfasıdır; kendi erken kayıt formu (Supabase radar_kayit RPC'si) ve kendi KVKK
 // aydınlatma penceresi vardır. Vitrinin "form yok" kuralı ve gizlilik/koşullar metni bu sayfayı kapsamaz. Yalnız <form> serbest;
 // vitrin form/dil betikleri (lead-form.js, language.js, data-lead) bu sayfada da yasak.
-const FORM_ISTISNA = new Set(['magaza-radari/index.html', 'contact/index.html', 'tr/iletisim/index.html']);
+const FORM_ISTISNA = new Set(['magaza-kesif/index.html', 'contact/index.html', 'tr/iletisim/index.html']);
 for (const f of dosyalar(site).filter((x) => x.endsWith('.html'))) {
   const g = path.relative(site, f).split(path.sep).join('/');
   if (KORUNAN_KLASORLER.some((k) => g.startsWith(k + '/'))) continue;

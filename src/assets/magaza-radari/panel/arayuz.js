@@ -752,7 +752,7 @@ function sifreAlan(id, etiket, otoTamam, ipucu, epostaId) {
   return h("div", { "class": "alan" }, h("label", { "for": id }, etiket), h("div", { "class": "sifre-satir" }, giris, dugme), capsEl, ipucuEl);
 }
 function sifreDeger(id) { var x = doc.getElementById(id); return x ? String(x.value || "") : ""; }
-var YASAL_URL = { kvkk_aydinlatma: "https://cizgifikrim.net/magaza-radari/gizlilik-kvkk/", kosullar: "https://cizgifikrim.net/magaza-radari/mesafeli-satis-sozlesmesi/" };
+var YASAL_URL = { kvkk_aydinlatma: "https://cizgifikrim.net/magaza-kesif/gizlilik-kvkk/", kosullar: "https://cizgifikrim.net/magaza-kesif/mesafeli-satis-sozlesmesi/" };
 function onayKutusu(G, id, anahtar, metin, ac, yk) {
   var y = T.yasal && T.yasal[yk], url = y && httpsMi(y.url) ? y.url : YASAL_URL[yk];
   return h("div", { "class": "onay" }, h("label", { "class": "onay-satir", "for": id }, h("input", { type: "checkbox", id: id, checked: G[anahtar], onchange: function (e) { G[anahtar] = !!e.target.checked; } }), h("span", null, metin)),
