@@ -32,9 +32,9 @@ function gizliAltTur(m, tur) {
 var KANALLAR = { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp" };
 var GRUPLAR = { kurumsal: "İletişim bilgisi var", diger: "Yalnız iletişim sayfası" };
 var PAKETLER = {
-  baslangic: { ad: "Başlangıç", fiyat: 249, csv: 2000, kullanici: 1, ozellik: ["Ayda en fazla 2.000 mağaza indirme", "Yeni mağazalar panelinizde", "CSV (Excel'de açılır)", "1 kullanıcı", "E-posta desteği", "İstediğiniz ay iptal"] },
-  radar: { ad: "Keşif", fiyat: 749, csv: 10000, kullanici: 1, ozellik: ["Ayda en fazla 10.000 mağaza indirme", "Yeni mağazalar panelinizde", "CSV (Excel'de açılır)", "1 kullanıcı", "E-posta desteği", "İstediğiniz ay iptal"] },
-  ajans: { ad: "Ajans", fiyat: 1499, csv: null, kullanici: 3, ozellik: ["Sınırsız mağaza indirme", "Yeni mağazalar panelinizde", "CSV (Excel'de açılır)", "3 kullanıcı", "Öncelikli destek", "İstediğiniz ay iptal"] }
+  baslangic: { ad: "Başlangıç", csv: 2000, kullanici: 1, ozellik: ["Ayda en fazla 2.000 mağaza indirme", "Yeni mağazalar panelinizde", "CSV (Excel'de açılır)", "1 kullanıcı", "E-posta desteği", "İstediğiniz ay iptal"] },
+  radar: { ad: "Keşif", csv: 10000, kullanici: 1, ozellik: ["Ayda en fazla 10.000 mağaza indirme", "Yeni mağazalar panelinizde", "CSV (Excel'de açılır)", "1 kullanıcı", "E-posta desteği", "İstediğiniz ay iptal"] },
+  ajans: { ad: "Ajans", csv: null, kullanici: 3, ozellik: ["Sınırsız mağaza indirme", "Yeni mağazalar panelinizde", "CSV (Excel'de açılır)", "3 kullanıcı", "Öncelikli destek", "İstediğiniz ay iptal"] }
 };
 function kat(s) { return String(s == null ? "" : s).toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c").replace(/̇/g, ""); }
 function gunFark(a, b) { return Math.round((new Date(a + "T00:00:00Z") - new Date(b + "T00:00:00Z")) / 86400000); }

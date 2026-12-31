@@ -979,7 +979,6 @@ function ekranPlan() {
     var k = MR.PAKETLER[id], f = fiyatFor(id), mv = id === mevcut, er = !surer && id === erkenPlan, sc = !surer && id === secili && !er, vur = sc || (er && (!secili || secili === id));
     return h("article", { "class": "kart paket" + (id === "radar" ? " onerilen" : "") + (vur ? " secili" : ""), "data-paket": id, "data-secilen": sc ? "1" : null, "data-erken-paket": er ? "1" : null },
       h("h2", null, h("span", null, k.ad), er ? h("span", { "class": "chip kurumsal", id: "erken-paket" }, "Erken kayıtta seçtiğiniz paket") : null, sc ? h("span", { "class": "chip kurumsal", id: "secilen-paket" }, "Seçtiğiniz paket") : null, f.liste ? h("span", { "class": "chip erken" }, "Şimdilik indirimli") : null, mv ? h("span", { "class": "chip kurumsal" }, "Mevcut plan") : null),
-      h("div", { "class": "fiyat" }, f.liste ? h("s", { "class": "eski-fiyat", "aria-label": "Eski fiyat " + tl(f.liste) }, tl(f.liste)) : null, f.liste ? " " : null, h("span", { "class": "yeni-fiyat" }, tl(f.tutar)), h("small", null, " / ay")),
       h("ul", null, k.ozellik.map(function (o) { return h("li", null, "✓ " + o); })),
       (surer && !mv) ? h("button", { "class": "btn ana", type: "button", "data-ode": id, disabled: true, "aria-label": k.ad + " planı (üyelik sürerken plan değiştirilemez)" }, "Plan değiştirilemez")
         : satinAlDugme(id, (mv && surer) ? "Yenile" : "Satın al", true));
@@ -1020,7 +1019,7 @@ function ekranHesap() {
   var bit = trKisa(o.bitis), yk = !!T.abonelikYuk, pl = b.plan || (son && son.plan) || "", fy = pl ? fiyatFor(pl) : null;
   function yenileDugme(ad, ana) {
     if (!pl) return h("a", { "class": "btn ana", href: "#/plan", id: "hesap-yenile" }, "Plan seç");
-    return satinAlDugme(pl, ad + ": " + MR.PAKETLER[pl].ad + ", " + tl(fy.tutar), ana !== false, "hesap-yenile");
+    return satinAlDugme(pl, ad + ": " + MR.PAKETLER[pl].ad, ana !== false, "hesap-yenile");
   }
   function iptalBlok() {
     if (!T.iptalOnay) return h("button", { "class": "btn kucuk", type: "button", id: "hesap-iptal", onclick: function () { T.iptalOnay = true; T.abonelikHata = ""; T.odak = ["id", "iptal-evet"]; ciz(); } }, "Aboneliği iptal et");
@@ -1037,7 +1036,7 @@ function ekranHesap() {
     govde = [h("div", { "class": "bant", role: "status", id: "durum-bant" }, kontrol ? "Ödeme sayfasını açtınız. Ödemeniz Shopier'de tamamlanınca üyeliğiniz otomatik açılır." : (pl ? "Ödeme bekliyor: henüz bir ödeme alınmadı. Panele erişim ödemeden sonra açılır." : "Henüz plan seçmediniz. Panele erişim, plan seçip ödeme yaptıktan sonra açılır.")),
       h("ol", { "class": "adimlar" }, h("li", null, "Planınızı seçin."), h("li", null, "Shopier ödeme sayfasında ödemeyi yapın."), h("li", null, "Ödemeniz alınınca üyeliğiniz birkaç dakika içinde otomatik açılır ve panele erişiminiz başlar.")),
       not, epostaUyari(), izle,
-      son ? h("div", { "class": "ozet-kutu", id: "son-odeme" }, h("b", null, "Seçtiğiniz plan"), h("div", { "class": "muted" }, MR.PAKETLER[son.plan].ad + " · " + tl(son.tutar))) : null,
+      son ? h("div", { "class": "ozet-kutu", id: "son-odeme" }, h("b", null, "Seçtiğiniz plan"), h("div", { "class": "muted" }, MR.PAKETLER[son.plan].ad)) : null,
       h("div", { "class": "yatay" }, pl ? yenileDugme("Satın al") : null,
         h("a", { "class": "btn" + (pl ? "" : " ana"), href: "#/plan", id: "plan-sec" }, pl ? "Planı değiştir" : "Plan seç"))];
   } else if (b.durum === "aktif") {
@@ -1369,7 +1368,7 @@ function siparisSatir(x) {
     h("div", { "class": "sip-ust" }, h("b", { "class": "mono" }, "Sipariş " + String(x.siparis_no || id)), h("span", { "class": "chip uyari" }, MR.ESLESME_NEDEN[x.neden] || "Eşleşmedi")),
     h("div", { "class": "muted" }, "Ürün " + String(x.urun_id || "-") + " · " + tl(x.tutar) + " · " + trZaman(x.zaman)),
     h("div", { "class": "muted" }, "Alıcı: " + (MR.epostaMaske(x.eposta || x.alici_eposta) || "-")),
-    x.neden === "kupon_yetkisiz" ? h("div", { "class": "onay" }, h("label", { "class": "onay-satir", "for": "kupon-asma-" + id }, h("input", { type: "checkbox", id: "kupon-asma-" + id, checked: S0.kupon, onchange: function (e) { S0.kupon = !!e.target.checked; S0.onay = false; ciz(); } }), h("span", null, "Kupon kuralını aş: bu hesabın erken kayıt hakkı yok ya da 12 ay doldu. 399 TL siparişi yine de kabul ediyorum."))) : null,
+    x.neden === "kupon_yetkisiz" ? h("div", { "class": "onay" }, h("label", { "class": "onay-satir", "for": "kupon-asma-" + id }, h("input", { type: "checkbox", id: "kupon-asma-" + id, checked: S0.kupon, onchange: function (e) { S0.kupon = !!e.target.checked; S0.onay = false; ciz(); } }), h("span", null, "Kupon kuralını aş: bu hesabın erken kayıt hakkı yok ya da 12 ay doldu. Eski fiyatlı siparişi yine de kabul ediyorum."))) : null,
     h("div", { "class": "sip-form" }, hesapSec,
       secili === "__yaz" ? h("input", { type: "email", id: "esles-yaz-" + id, "aria-label": id + " için hesap e-postası", autocomplete: "off", value: S0.yaz, oninput: function (e) { S0.yaz = e.target.value; S0.onay = false; } }) : null, planSec,
       S0.onay ? h("span", { "class": "yatay" }, h("button", { "class": "btn kucuk ana", type: "button", "data-esles-onay": id, disabled: S0.yuk ? true : null, "aria-label": id + " siparişini " + MR.epostaMaske(eposta) + " hesabına bağla", onclick: function () { siparisEslestir(id, guncel(), S0.plan, x.neden === "kupon_yetkisiz" && S0.kupon); } }, S0.yuk ? "Bağlanıyor…" : "Evet, " + MR.PAKETLER[S0.plan].ad + " için bağla"),

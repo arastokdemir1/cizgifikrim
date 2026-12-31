@@ -88,9 +88,9 @@
       kupon_kodu: null, kupon_gecerli_bitis: null, erken_fiyat: null, bekleyen_odeme: null, indirme: { kullanilan: 1240, limit: 10000, ay: ay, ay_bitis: ayB } };
   }
   function planlar() { return { planlar: [
-    { anahtar: "baslangic", ad: "Başlangıç", tutar: 249, erken_tutar: null, satin_al_linki: null },
-    { anahtar: "radar", ad: "Keşif", tutar: 749, eski_tutar: null, erken_tutar: null, satin_al_linki: null },
-    { anahtar: "ajans", ad: "Ajans", tutar: 1499, erken_tutar: null, satin_al_linki: null }] }; }
+    { anahtar: "baslangic", ad: "Başlangıç", tutar: null, erken_tutar: null, satin_al_linki: null },
+    { anahtar: "radar", ad: "Keşif", tutar: null, erken_tutar: null, satin_al_linki: null },
+    { anahtar: "ajans", ad: "Ajans", tutar: null, erken_tutar: null, satin_al_linki: null }] }; }
   function yasal() { var m = "Bu bir örnek görünümdür; yasal metinler hesap açılırken gösterilir."; return { kvkk_aydinlatma: { etiket: "Örnek", baslik: "KVKK aydınlatma metni", metin: m, url: "https://cizgifikrim.net/magaza-radari/gizlilik-kvkk/" }, kosullar: { etiket: "Örnek", baslik: "Mesafeli satış ve abonelik koşulları", metin: m, url: "https://cizgifikrim.net/magaza-radari/mesafeli-satis-sozlesmesi/" } }; }
   function csvDurum() { var b = BUGUN; return { ay: b.slice(0, 7), limit: 10000, kullanilan: 1240, kalan: 8760 }; }
 
