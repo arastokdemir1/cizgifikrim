@@ -75,7 +75,7 @@
   /* ---------- API cevapları ---------- */
   function hata(durum, kod, mesaj) { return { durum: durum, govde: { hata: kod, mesaj: mesaj } }; }
   function tamam(j) { return { durum: 200, govde: j }; }
-  var DEMO_MESAJ = "Örnek görünüm. Bu işlem hesap açınca çalışır.";
+  var DEMO_MESAJ = "Örnek görünüm. Bu işlem yalnız üyelerde çalışır.";
   function vz() { return new Date(Date.now() - 36 * 60000).toISOString().replace(/\.\d+Z$/, "Z"); }
   function ornekGeriBildirim() {
     var t = function (dk) { return new Date(Date.now() - dk * 60000).toISOString().replace(/\.\d+Z$/, "Z"); };
@@ -244,7 +244,7 @@
       var a = d.createElement("a"); a.href = AYAR.kayitUrl; a.target = "_top"; a.textContent = "Erken kayıt"; st(a, ST_DUGME); odak(a); ak.appendChild(a);
       var k = d.createElement("button"); k.type = "button"; k.setAttribute("aria-label", "Notu kapat"); k.textContent = "Kapat"; st(k, ST_DUGME); odak(k); k.addEventListener("click", function () { notuKapat(); }); ak.appendChild(k);
     }
-    NOT_EL.firstChild.textContent = metin || "Örnek görünüm: hesap açınca çalışır.";
+    NOT_EL.firstChild.textContent = metin || "Örnek görünüm: yalnız üyelerde çalışır.";
     if (!NOT_EL.parentNode) d.body.appendChild(NOT_EL);
     var z = ++NOT_ZAMAN; g.setTimeout(function () { if (z === NOT_ZAMAN) notuKapat(); }, 7000);
   }
