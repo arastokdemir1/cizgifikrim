@@ -89,7 +89,7 @@
   }
   function planlar() { return { planlar: [
     { anahtar: "baslangic", ad: "Başlangıç", tutar: 249, erken_tutar: null, satin_al_linki: null },
-    { anahtar: "radar", ad: "Keşif", tutar: 399, eski_tutar: 749, erken_tutar: null, satin_al_linki: null },
+    { anahtar: "radar", ad: "Keşif", tutar: 749, eski_tutar: null, erken_tutar: null, satin_al_linki: null },
     { anahtar: "ajans", ad: "Ajans", tutar: 1499, erken_tutar: null, satin_al_linki: null }] }; }
   function yasal() { var m = "Bu bir örnek görünümdür; yasal metinler hesap açılırken gösterilir."; return { kvkk_aydinlatma: { etiket: "Örnek", baslik: "KVKK aydınlatma metni", metin: m, url: "https://cizgifikrim.net/magaza-radari/gizlilik-kvkk/" }, kosullar: { etiket: "Örnek", baslik: "Mesafeli satış ve abonelik koşulları", metin: m, url: "https://cizgifikrim.net/magaza-radari/mesafeli-satis-sozlesmesi/" } }; }
   function csvDurum() { var b = BUGUN; return { ay: b.slice(0, 7), limit: 10000, kullanilan: 1240, kalan: 8760 }; }
@@ -241,7 +241,7 @@
       NOT_EL = d.createElement("div"); NOT_EL.className = "mrd-not"; st(NOT_EL, ST_NOT); NOT_EL.setAttribute("role", "status"); NOT_EL.setAttribute("aria-live", "polite");
       var y = d.createElement("span"); y.className = "mrd-yazi"; st(y, { flex: "1 1 220px" }); NOT_EL.appendChild(y);
       var ak = d.createElement("span"); ak.className = "mrd-act"; st(ak, { display: "flex", flex: "none", "margin-left": "auto" }); NOT_EL.appendChild(ak);
-      var a = d.createElement("a"); a.href = AYAR.kayitUrl; a.target = "_top"; a.textContent = "Hesap oluştur"; st(a, ST_DUGME); odak(a); ak.appendChild(a);
+      var a = d.createElement("a"); a.href = AYAR.kayitUrl; a.target = "_top"; a.textContent = "Erken kayıt"; st(a, ST_DUGME); odak(a); ak.appendChild(a);
       var k = d.createElement("button"); k.type = "button"; k.setAttribute("aria-label", "Notu kapat"); k.textContent = "Kapat"; st(k, ST_DUGME); odak(k); k.addEventListener("click", function () { notuKapat(); }); ak.appendChild(k);
     }
     NOT_EL.firstChild.textContent = metin || "Örnek görünüm: hesap açınca çalışır.";
@@ -253,9 +253,9 @@
     var d = g.document; if (!d) return;
     ["cikis-ust", "cikis"].forEach(function (id) {
       var e = d.getElementById(id); if (!e) return;
-      if (e.getAttribute("aria-label") !== "Hesap oluştur") { e.setAttribute("aria-label", "Hesap oluştur"); e.setAttribute("title", "Hesap oluştur"); }
-      var y = e.querySelector(".cikis-yazi"); if (y && y.textContent !== "Hesap oluştur") y.textContent = "Hesap oluştur";
-      if (id === "cikis" && !e.getAttribute("data-mrd")) { e.setAttribute("data-mrd", "1"); var t = e.lastChild; if (t && t.nodeType === 3) t.nodeValue = "Hesap oluştur"; }
+      if (e.getAttribute("aria-label") !== "Erken kayıt") { e.setAttribute("aria-label", "Erken kayıt"); e.setAttribute("title", "Erken kayıt"); }
+      var y = e.querySelector(".cikis-yazi"); if (y && y.textContent !== "Erken kayıt") y.textContent = "Erken kayıt";
+      if (id === "cikis" && !e.getAttribute("data-mrd")) { e.setAttribute("data-mrd", "1"); var t = e.lastChild; if (t && t.nodeType === 3) t.nodeValue = "Erken kayıt"; }
     });
   }
   function domKur() {
